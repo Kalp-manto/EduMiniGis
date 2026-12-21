@@ -8,7 +8,7 @@
       "cities": [
         {
           "code": "CHN.002.001",
-          "name": "Beijing Municipality"
+          "name": "北京市"
         }
       ]
     },
@@ -18,7 +18,7 @@
       "cities": [
         {
           "code": "CHN.027.001",
-          "name": "Tianjin Municipality"
+          "name": "天津市"
         }
       ]
     },
@@ -28,47 +28,47 @@
       "cities": [
         {
           "code": "CHN.010.001",
-          "name": "Baoding"
+          "name": "保定市"
         },
         {
           "code": "CHN.010.002",
-          "name": "Cangzhou"
+          "name": "沧州市"
         },
         {
           "code": "CHN.010.003",
-          "name": "Chengde"
+          "name": "承德市"
         },
         {
           "code": "CHN.010.004",
-          "name": "Handan"
+          "name": "邯郸市"
         },
         {
           "code": "CHN.010.005",
-          "name": "Hengshui"
+          "name": "衡水市"
         },
         {
           "code": "CHN.010.006",
-          "name": "Langfang"
+          "name": "廊坊市"
         },
         {
           "code": "CHN.010.007",
-          "name": "Qinhuangdao"
+          "name": "秦皇岛市"
         },
         {
           "code": "CHN.010.008",
-          "name": "Shijiazhuang"
+          "name": "石家庄市"
         },
         {
           "code": "CHN.010.009",
-          "name": "Tangshan"
+          "name": "唐山市"
         },
         {
           "code": "CHN.010.010",
-          "name": "Xingtai"
+          "name": "邢台市"
         },
         {
           "code": "CHN.010.011",
-          "name": "Zhangjiakou"
+          "name": "张家口市"
         }
       ]
     },
@@ -78,47 +78,47 @@
       "cities": [
         {
           "code": "CHN.025.001",
-          "name": "Changzhi"
+          "name": "长治市"
         },
         {
           "code": "CHN.025.002",
-          "name": "Datong"
+          "name": "大同市"
         },
         {
           "code": "CHN.025.003",
-          "name": "Jincheng"
+          "name": "晋城市"
         },
         {
           "code": "CHN.025.004",
-          "name": "Jinzhong"
+          "name": "晋中市"
         },
         {
           "code": "CHN.025.005",
-          "name": "Linfen"
+          "name": "临汾市"
         },
         {
           "code": "CHN.025.006",
-          "name": "Lüliang"
+          "name": "吕梁市"
         },
         {
           "code": "CHN.025.007",
-          "name": "Shuozhou"
+          "name": "朔州市"
         },
         {
           "code": "CHN.025.008",
-          "name": "Taiyuan"
+          "name": "太原市"
         },
         {
           "code": "CHN.025.009",
-          "name": "Xinzhou"
+          "name": "忻州市"
         },
         {
           "code": "CHN.025.010",
-          "name": "Yangquan"
+          "name": "阳泉市"
         },
         {
           "code": "CHN.025.011",
-          "name": "Yuncheng"
+          "name": "运城市"
         }
       ]
     },
@@ -128,51 +128,51 @@
       "cities": [
         {
           "code": "CHN.015.001",
-          "name": "Alxa League"
+          "name": "阿拉善盟"
         },
         {
           "code": "CHN.015.002",
-          "name": "Baotou"
+          "name": "包头市"
         },
         {
           "code": "CHN.015.003",
-          "name": "Bayannur"
+          "name": "巴彦淖尔市"
         },
         {
           "code": "CHN.015.004",
-          "name": "Chifeng"
+          "name": "赤峰市"
         },
         {
           "code": "CHN.015.005",
-          "name": "Hinggan League"
+          "name": "兴安盟"
         },
         {
           "code": "CHN.015.006",
-          "name": "Hohhot"
+          "name": "呼和浩特市"
         },
         {
           "code": "CHN.015.007",
-          "name": "Hulunbuir"
+          "name": "呼伦贝尔市"
         },
         {
           "code": "CHN.015.008",
-          "name": "Ordos"
+          "name": "鄂尔多斯市"
         },
         {
           "code": "CHN.015.009",
-          "name": "Tongliao"
+          "name": "通辽市"
         },
         {
           "code": "CHN.015.010",
-          "name": "Ulanqab"
+          "name": "乌兰察布市"
         },
         {
           "code": "CHN.015.011",
-          "name": "Wuhai"
+          "name": "乌海市"
         },
         {
           "code": "CHN.015.012",
-          "name": "Xilingol League"
+          "name": "锡林郭勒盟"
         }
       ]
     },
@@ -182,59 +182,59 @@
       "cities": [
         {
           "code": "CHN.019.001",
-          "name": "Anshan"
+          "name": "鞍山市"
         },
         {
           "code": "CHN.019.002",
-          "name": "Benxi"
+          "name": "本溪市"
         },
         {
           "code": "CHN.019.003",
-          "name": "Chaoyang"
+          "name": "朝阳市"
         },
         {
           "code": "CHN.019.004",
-          "name": "Dalian"
+          "name": "大连市"
         },
         {
           "code": "CHN.019.005",
-          "name": "Dandong"
+          "name": "丹东市"
         },
         {
           "code": "CHN.019.006",
-          "name": "Fushun"
+          "name": "抚顺市"
         },
         {
           "code": "CHN.019.007",
-          "name": "Fuxin"
+          "name": "阜新市"
         },
         {
           "code": "CHN.019.008",
-          "name": "Huludao"
+          "name": "葫芦岛市"
         },
         {
           "code": "CHN.019.009",
-          "name": "Jinzhou"
+          "name": "锦州市"
         },
         {
           "code": "CHN.019.010",
-          "name": "Liaoyang"
+          "name": "辽阳市"
         },
         {
           "code": "CHN.019.011",
-          "name": "Panjin"
+          "name": "盘锦市"
         },
         {
           "code": "CHN.019.012",
-          "name": "Shenyang"
+          "name": "沈阳市"
         },
         {
           "code": "CHN.019.013",
-          "name": "Tieling"
+          "name": "铁岭市"
         },
         {
           "code": "CHN.019.014",
-          "name": "Yingkou"
+          "name": "营口市"
         }
       ]
     },
@@ -244,39 +244,39 @@
       "cities": [
         {
           "code": "CHN.018.001",
-          "name": "Baicheng"
+          "name": "白城市"
         },
         {
           "code": "CHN.018.002",
-          "name": "Baishan"
+          "name": "白山市"
         },
         {
           "code": "CHN.018.003",
-          "name": "Changchun"
+          "name": "长春市"
         },
         {
           "code": "CHN.018.004",
-          "name": "Jilin"
+          "name": "吉林市"
         },
         {
           "code": "CHN.018.005",
-          "name": "Liaoyuan"
+          "name": "辽源市"
         },
         {
           "code": "CHN.018.006",
-          "name": "Siping"
+          "name": "四平市"
         },
         {
           "code": "CHN.018.007",
-          "name": "Songyuan"
+          "name": "松原市"
         },
         {
           "code": "CHN.018.008",
-          "name": "Tonghua"
+          "name": "通化市"
         },
         {
           "code": "CHN.018.009",
-          "name": "Yanbian Korean Autonomous Prefecture"
+          "name": "延边朝鲜族自治州"
         }
       ]
     },
@@ -286,55 +286,55 @@
       "cities": [
         {
           "code": "CHN.011.001",
-          "name": "Daqing"
+          "name": "大庆市"
         },
         {
           "code": "CHN.011.002",
-          "name": "Daxinganling Prefecture"
+          "name": "大兴安岭地区"
         },
         {
           "code": "CHN.011.003",
-          "name": "Harbin"
+          "name": "哈尔滨市"
         },
         {
           "code": "CHN.011.004",
-          "name": "Hegang"
+          "name": "鹤岗市"
         },
         {
           "code": "CHN.011.005",
-          "name": "Heihe"
+          "name": "黑河市"
         },
         {
           "code": "CHN.011.006",
-          "name": "Jiamusi"
+          "name": "佳木斯市"
         },
         {
           "code": "CHN.011.007",
-          "name": "Jixi"
+          "name": "鸡西市"
         },
         {
           "code": "CHN.011.008",
-          "name": "Mudanjiang"
+          "name": "牡丹江市"
         },
         {
           "code": "CHN.011.009",
-          "name": "Qiqihar"
+          "name": "齐齐哈尔市"
         },
         {
           "code": "CHN.011.010",
-          "name": "Qitaihe"
+          "name": "七台河市"
         },
         {
           "code": "CHN.011.011",
-          "name": "Shuangyashan"
+          "name": "双鸭山市"
         },
         {
           "code": "CHN.011.012",
-          "name": "Suihua"
+          "name": "绥化市"
         },
         {
           "code": "CHN.011.013",
-          "name": "Yichun"
+          "name": "伊春市"
         }
       ]
     },
@@ -344,7 +344,7 @@
       "cities": [
         {
           "code": "CHN.024.001",
-          "name": "Shanghai Municipality"
+          "name": "上海市"
         }
       ]
     },
@@ -354,55 +354,55 @@
       "cities": [
         {
           "code": "CHN.016.001",
-          "name": "Changzhou"
+          "name": "常州市"
         },
         {
           "code": "CHN.016.002",
-          "name": "Huai'An"
+          "name": "淮安市"
         },
         {
           "code": "CHN.016.003",
-          "name": "Lianyungang"
+          "name": "连云港市"
         },
         {
           "code": "CHN.016.004",
-          "name": "Nanjing"
+          "name": "南京市"
         },
         {
           "code": "CHN.016.005",
-          "name": "Nantong"
+          "name": "南通市"
         },
         {
           "code": "CHN.016.006",
-          "name": "Suqian"
+          "name": "宿迁市"
         },
         {
           "code": "CHN.016.007",
-          "name": "Suzhou"
+          "name": "苏州市"
         },
         {
           "code": "CHN.016.008",
-          "name": "Taizhou"
+          "name": "泰州市"
         },
         {
           "code": "CHN.016.009",
-          "name": "Wuxi"
+          "name": "无锡市"
         },
         {
           "code": "CHN.016.010",
-          "name": "Xuzhou"
+          "name": "徐州市"
         },
         {
           "code": "CHN.016.011",
-          "name": "Yancheng"
+          "name": "盐城市"
         },
         {
           "code": "CHN.016.012",
-          "name": "Yangzhou"
+          "name": "扬州市"
         },
         {
           "code": "CHN.016.013",
-          "name": "Zhenjiang"
+          "name": "镇江市"
         }
       ]
     },
@@ -412,47 +412,47 @@
       "cities": [
         {
           "code": "CHN.031.001",
-          "name": "Hangzhou"
+          "name": "杭州市"
         },
         {
           "code": "CHN.031.002",
-          "name": "Huzhou"
+          "name": "湖州市"
         },
         {
           "code": "CHN.031.003",
-          "name": "Jiaxing"
+          "name": "嘉兴市"
         },
         {
           "code": "CHN.031.004",
-          "name": "Jinhua"
+          "name": "金华市"
         },
         {
           "code": "CHN.031.005",
-          "name": "Lishui"
+          "name": "丽水市"
         },
         {
           "code": "CHN.031.006",
-          "name": "Ningbo"
+          "name": "宁波市"
         },
         {
           "code": "CHN.031.007",
-          "name": "Quzhou"
+          "name": "衢州市"
         },
         {
           "code": "CHN.031.008",
-          "name": "Shaoxing"
+          "name": "绍兴市"
         },
         {
           "code": "CHN.031.009",
-          "name": "Taizhou"
+          "name": "台州市"
         },
         {
           "code": "CHN.031.010",
-          "name": "Wenzhou"
+          "name": "温州市"
         },
         {
           "code": "CHN.031.011",
-          "name": "Zhoushan"
+          "name": "舟山市"
         }
       ]
     },
@@ -462,67 +462,67 @@
       "cities": [
         {
           "code": "CHN.001.001",
-          "name": "Anqing"
+          "name": "安庆市"
         },
         {
           "code": "CHN.001.002",
-          "name": "Bengbu"
+          "name": "蚌埠市"
         },
         {
           "code": "CHN.001.003",
-          "name": "Bozhou"
+          "name": "亳州市"
         },
         {
           "code": "CHN.001.004",
-          "name": "Chizhou"
+          "name": "池州市"
         },
         {
           "code": "CHN.001.005",
-          "name": "Chuzhou"
+          "name": "滁州市"
         },
         {
           "code": "CHN.001.006",
-          "name": "Fuyang"
+          "name": "阜阳市"
         },
         {
           "code": "CHN.001.007",
-          "name": "Hefei"
+          "name": "合肥市"
         },
         {
           "code": "CHN.001.008",
-          "name": "Huaibei"
+          "name": "淮北市"
         },
         {
           "code": "CHN.001.009",
-          "name": "Huainan"
+          "name": "淮南市"
         },
         {
           "code": "CHN.001.010",
-          "name": "Huangshan"
+          "name": "黄山市"
         },
         {
           "code": "CHN.001.011",
-          "name": "Lu'An"
+          "name": "六安市"
         },
         {
           "code": "CHN.001.012",
-          "name": "Ma'Anshan"
+          "name": "马鞍山市"
         },
         {
           "code": "CHN.001.013",
-          "name": "Suzhou"
+          "name": "宿州市"
         },
         {
           "code": "CHN.001.014",
-          "name": "Tongling"
+          "name": "铜陵市"
         },
         {
           "code": "CHN.001.015",
-          "name": "Wuhu"
+          "name": "芜湖市"
         },
         {
           "code": "CHN.001.016",
-          "name": "Xuancheng"
+          "name": "宣城市"
         }
       ]
     },
@@ -532,39 +532,39 @@
       "cities": [
         {
           "code": "CHN.004.001",
-          "name": "Fuzhou"
+          "name": "福州市"
         },
         {
           "code": "CHN.004.002",
-          "name": "Longyan"
+          "name": "龙岩市"
         },
         {
           "code": "CHN.004.003",
-          "name": "Nanping"
+          "name": "南平市"
         },
         {
           "code": "CHN.004.004",
-          "name": "Ningde"
+          "name": "宁德市"
         },
         {
           "code": "CHN.004.005",
-          "name": "Putian"
+          "name": "莆田市"
         },
         {
           "code": "CHN.004.006",
-          "name": "Quanzhou"
+          "name": "泉州市"
         },
         {
           "code": "CHN.004.007",
-          "name": "Sanming"
+          "name": "三明市"
         },
         {
           "code": "CHN.004.008",
-          "name": "Xiamen"
+          "name": "厦门市"
         },
         {
           "code": "CHN.004.009",
-          "name": "Zhangzhou"
+          "name": "漳州市"
         }
       ]
     },
@@ -574,47 +574,47 @@
       "cities": [
         {
           "code": "CHN.017.001",
-          "name": "Fuzhou"
+          "name": "抚州市"
         },
         {
           "code": "CHN.017.002",
-          "name": "Ganzhou"
+          "name": "赣州市"
         },
         {
           "code": "CHN.017.003",
-          "name": "Ji'An"
+          "name": "吉安市"
         },
         {
           "code": "CHN.017.004",
-          "name": "Jingdezhen"
+          "name": "景德镇市"
         },
         {
           "code": "CHN.017.005",
-          "name": "Jiujiang"
+          "name": "九江市"
         },
         {
           "code": "CHN.017.006",
-          "name": "Nanchang"
+          "name": "南昌市"
         },
         {
           "code": "CHN.017.007",
-          "name": "Pingxiang"
+          "name": "萍乡市"
         },
         {
           "code": "CHN.017.008",
-          "name": "Shangrao"
+          "name": "上饶市"
         },
         {
           "code": "CHN.017.009",
-          "name": "Xinyu"
+          "name": "新余市"
         },
         {
           "code": "CHN.017.010",
-          "name": "Yichun"
+          "name": "宜春市"
         },
         {
           "code": "CHN.017.011",
-          "name": "Yingtan"
+          "name": "鹰潭市"
         }
       ]
     },
@@ -624,71 +624,71 @@
       "cities": [
         {
           "code": "CHN.023.001",
-          "name": "Binzhou"
+          "name": "滨州市"
         },
         {
           "code": "CHN.023.002",
-          "name": "Dezhou"
+          "name": "德州市"
         },
         {
           "code": "CHN.023.003",
-          "name": "Dongying"
+          "name": "东营市"
         },
         {
           "code": "CHN.023.004",
-          "name": "Heze"
+          "name": "菏泽市"
         },
         {
           "code": "CHN.023.005",
-          "name": "Jinan"
+          "name": "济南市"
         },
         {
           "code": "CHN.023.006",
-          "name": "Jining"
+          "name": "济宁市"
         },
         {
           "code": "CHN.023.007",
-          "name": "Laiwu"
+          "name": "莱芜市"
         },
         {
           "code": "CHN.023.008",
-          "name": "Liaocheng"
+          "name": "聊城市"
         },
         {
           "code": "CHN.023.009",
-          "name": "Linyi"
+          "name": "临沂市"
         },
         {
           "code": "CHN.023.010",
-          "name": "Qingdao"
+          "name": "青岛市"
         },
         {
           "code": "CHN.023.011",
-          "name": "Rizhao"
+          "name": "日照市"
         },
         {
           "code": "CHN.023.012",
-          "name": "Tai'An"
+          "name": "泰安市"
         },
         {
           "code": "CHN.023.013",
-          "name": "Weifang"
+          "name": "潍坊市"
         },
         {
           "code": "CHN.023.014",
-          "name": "Weihai"
+          "name": "威海市"
         },
         {
           "code": "CHN.023.015",
-          "name": "Yantai"
+          "name": "烟台市"
         },
         {
           "code": "CHN.023.016",
-          "name": "Zaozhuang"
+          "name": "枣庄市"
         },
         {
           "code": "CHN.023.017",
-          "name": "Zibo"
+          "name": "淄博市"
         }
       ]
     },
@@ -698,75 +698,75 @@
       "cities": [
         {
           "code": "CHN.012.001",
-          "name": "Anyang"
+          "name": "安阳市"
         },
         {
           "code": "CHN.012.002",
-          "name": "Hebi"
+          "name": "鹤壁市"
         },
         {
           "code": "CHN.012.003",
-          "name": "Jiaozuo"
+          "name": "焦作市"
         },
         {
           "code": "CHN.012.004",
-          "name": "Jiyuan"
+          "name": "济源市"
         },
         {
           "code": "CHN.012.005",
-          "name": "Kaifeng"
+          "name": "开封市"
         },
         {
           "code": "CHN.012.006",
-          "name": "Luohe"
+          "name": "漯河市"
         },
         {
           "code": "CHN.012.007",
-          "name": "Luoyang"
+          "name": "洛阳市"
         },
         {
           "code": "CHN.012.008",
-          "name": "Nanyang"
+          "name": "南阳市"
         },
         {
           "code": "CHN.012.009",
-          "name": "Pingdingshan"
+          "name": "平顶山市"
         },
         {
           "code": "CHN.012.010",
-          "name": "Puyang"
+          "name": "濮阳市"
         },
         {
           "code": "CHN.012.011",
-          "name": "Sanmenxia"
+          "name": "三门峡市"
         },
         {
           "code": "CHN.012.012",
-          "name": "Shangqiu"
+          "name": "商丘市"
         },
         {
           "code": "CHN.012.013",
-          "name": "Xinxiang"
+          "name": "新乡市"
         },
         {
           "code": "CHN.012.014",
-          "name": "Xinyang"
+          "name": "信阳市"
         },
         {
           "code": "CHN.012.015",
-          "name": "Xuchang"
+          "name": "许昌市"
         },
         {
           "code": "CHN.012.016",
-          "name": "Zhengzhou"
+          "name": "郑州市"
         },
         {
           "code": "CHN.012.017",
-          "name": "Zhoukou"
+          "name": "周口市"
         },
         {
           "code": "CHN.012.018",
-          "name": "Zhumadian"
+          "name": "驻马店市"
         }
       ]
     },
@@ -776,71 +776,71 @@
       "cities": [
         {
           "code": "CHN.013.001",
-          "name": "Enshi Tujia And Miao Autonomous Prefecture"
+          "name": "恩施土家族苗族自治州"
         },
         {
           "code": "CHN.013.002",
-          "name": "Ezhou"
+          "name": "鄂州市"
         },
         {
           "code": "CHN.013.003",
-          "name": "Huanggang"
+          "name": "黄冈市"
         },
         {
           "code": "CHN.013.004",
-          "name": "Huangshi"
+          "name": "黄石市"
         },
         {
           "code": "CHN.013.005",
-          "name": "Jingmen"
+          "name": "荆门市"
         },
         {
           "code": "CHN.013.006",
-          "name": "Jingzhou"
+          "name": "荆州市"
         },
         {
           "code": "CHN.013.007",
-          "name": "Qianjiang"
+          "name": "潜江市"
         },
         {
           "code": "CHN.013.008",
-          "name": "Shennongjia Forestry District"
+          "name": "神农架林区"
         },
         {
           "code": "CHN.013.009",
-          "name": "Shiyan"
+          "name": "十堰市"
         },
         {
           "code": "CHN.013.010",
-          "name": "Suizhou"
+          "name": "随州市"
         },
         {
           "code": "CHN.013.011",
-          "name": "Tianmen"
+          "name": "天门市"
         },
         {
           "code": "CHN.013.012",
-          "name": "Wuhan"
+          "name": "武汉市"
         },
         {
           "code": "CHN.013.013",
-          "name": "Xiangyang"
+          "name": "襄阳市"
         },
         {
           "code": "CHN.013.014",
-          "name": "Xianning"
+          "name": "咸宁市"
         },
         {
           "code": "CHN.013.015",
-          "name": "Xiantao"
+          "name": "仙桃市"
         },
         {
           "code": "CHN.013.016",
-          "name": "Xiaogan"
+          "name": "孝感市"
         },
         {
           "code": "CHN.013.017",
-          "name": "Yichang"
+          "name": "宜昌市"
         }
       ]
     },
@@ -850,59 +850,59 @@
       "cities": [
         {
           "code": "CHN.014.001",
-          "name": "Changde"
+          "name": "常德市"
         },
         {
           "code": "CHN.014.002",
-          "name": "Changsha"
+          "name": "长沙市"
         },
         {
           "code": "CHN.014.003",
-          "name": "Chenzhou"
+          "name": "郴州市"
         },
         {
           "code": "CHN.014.004",
-          "name": "Hengyang"
+          "name": "衡阳市"
         },
         {
           "code": "CHN.014.005",
-          "name": "Huaihua"
+          "name": "怀化市"
         },
         {
           "code": "CHN.014.006",
-          "name": "Loudi"
+          "name": "娄底市"
         },
         {
           "code": "CHN.014.007",
-          "name": "Shaoyang"
+          "name": "邵阳市"
         },
         {
           "code": "CHN.014.008",
-          "name": "Xiangtan"
+          "name": "湘潭市"
         },
         {
           "code": "CHN.014.009",
-          "name": "Xiangxi Tujia And Miao Autonomous Prefecture"
+          "name": "湘西土家族苗族自治州"
         },
         {
           "code": "CHN.014.010",
-          "name": "Yiyang"
+          "name": "益阳市"
         },
         {
           "code": "CHN.014.011",
-          "name": "Yongzhou"
+          "name": "永州市"
         },
         {
           "code": "CHN.014.012",
-          "name": "Yueyang"
+          "name": "岳阳市"
         },
         {
           "code": "CHN.014.013",
-          "name": "Zhangjiajie"
+          "name": "张家界市"
         },
         {
           "code": "CHN.014.014",
-          "name": "Zhuzhou"
+          "name": "株洲市"
         }
       ]
     },
@@ -912,87 +912,87 @@
       "cities": [
         {
           "code": "CHN.006.001",
-          "name": "Chaozhou"
+          "name": "潮州市"
         },
         {
           "code": "CHN.006.002",
-          "name": "Dongguan"
+          "name": "东莞市"
         },
         {
           "code": "CHN.006.003",
-          "name": "Foshan"
+          "name": "佛山市"
         },
         {
           "code": "CHN.006.004",
-          "name": "Guangzhou"
+          "name": "广州市"
         },
         {
           "code": "CHN.006.005",
-          "name": "Heyuan"
+          "name": "河源市"
         },
         {
           "code": "CHN.006.006",
-          "name": "Huizhou"
+          "name": "惠州市"
         },
         {
           "code": "CHN.006.007",
-          "name": "Jiangmen"
+          "name": "江门市"
         },
         {
           "code": "CHN.006.008",
-          "name": "Jieyang"
+          "name": "揭阳市"
         },
         {
           "code": "CHN.006.009",
-          "name": "Maoming"
+          "name": "茂名市"
         },
         {
           "code": "CHN.006.010",
-          "name": "Meizhou"
+          "name": "梅州市"
         },
         {
           "code": "CHN.006.011",
-          "name": "Qingyuan"
+          "name": "清远市"
         },
         {
           "code": "CHN.006.012",
-          "name": "Shantou"
+          "name": "汕头市"
         },
         {
           "code": "CHN.006.013",
-          "name": "Shanwei"
+          "name": "汕尾市"
         },
         {
           "code": "CHN.006.014",
-          "name": "Shaoguan"
+          "name": "韶关市"
         },
         {
           "code": "CHN.006.015",
-          "name": "Shenzhen"
+          "name": "深圳市"
         },
         {
           "code": "CHN.006.016",
-          "name": "Yangjiang"
+          "name": "阳江市"
         },
         {
           "code": "CHN.006.017",
-          "name": "Yunfu"
+          "name": "云浮市"
         },
         {
           "code": "CHN.006.018",
-          "name": "Zhanjiang"
+          "name": "湛江市"
         },
         {
           "code": "CHN.006.019",
-          "name": "Zhaoqing"
+          "name": "肇庆市"
         },
         {
           "code": "CHN.006.020",
-          "name": "Zhongshan"
+          "name": "中山市"
         },
         {
           "code": "CHN.006.021",
-          "name": "Zhuhai"
+          "name": "珠海市"
         }
       ]
     },
@@ -1002,59 +1002,59 @@
       "cities": [
         {
           "code": "CHN.007.001",
-          "name": "Baise"
+          "name": "百色市"
         },
         {
           "code": "CHN.007.002",
-          "name": "Beihai"
+          "name": "北海市"
         },
         {
           "code": "CHN.007.003",
-          "name": "Chongzuo"
+          "name": "崇左市"
         },
         {
           "code": "CHN.007.004",
-          "name": "Fangchenggang"
+          "name": "防城港市"
         },
         {
           "code": "CHN.007.005",
-          "name": "Guigang"
+          "name": "贵港市"
         },
         {
           "code": "CHN.007.006",
-          "name": "Guilin"
+          "name": "桂林市"
         },
         {
           "code": "CHN.007.007",
-          "name": "Hechi"
+          "name": "河池市"
         },
         {
           "code": "CHN.007.008",
-          "name": "Hezhou"
+          "name": "贺州市"
         },
         {
           "code": "CHN.007.009",
-          "name": "Laibin"
+          "name": "来宾市"
         },
         {
           "code": "CHN.007.010",
-          "name": "Liuzhou"
+          "name": "柳州市"
         },
         {
           "code": "CHN.007.011",
-          "name": "Nanning"
+          "name": "南宁市"
         },
         {
           "code": "CHN.007.012",
-          "name": "Qinzhou"
+          "name": "钦州市"
         },
         {
           "code": "CHN.007.013",
-          "name": "Wuzhou"
+          "name": "梧州市"
         },
         {
           "code": "CHN.007.014",
-          "name": "Yulin"
+          "name": "玉林市"
         }
       ]
     },
@@ -1064,75 +1064,75 @@
       "cities": [
         {
           "code": "CHN.009.001",
-          "name": "Baisha Li Autonomous County"
+          "name": "白沙黎族自治县"
         },
         {
           "code": "CHN.009.002",
-          "name": "Baoting Li And Miao Autonomous County"
+          "name": "保亭黎族苗族自治县"
         },
         {
           "code": "CHN.009.003",
-          "name": "Changjiang Li Autonomous County"
+          "name": "昌江黎族自治县"
         },
         {
           "code": "CHN.009.004",
-          "name": "Chengmai County"
+          "name": "澄迈县"
         },
         {
           "code": "CHN.009.005",
-          "name": "Danzhou"
+          "name": "儋州市"
         },
         {
           "code": "CHN.009.006",
-          "name": "Ding'An County"
+          "name": "定安县"
         },
         {
           "code": "CHN.009.007",
-          "name": "Dongfang City"
+          "name": "东方市"
         },
         {
           "code": "CHN.009.008",
-          "name": "Haikou"
+          "name": "海口市"
         },
         {
           "code": "CHN.009.009",
-          "name": "Ledong Li Autonomous County"
+          "name": "乐东黎族自治县"
         },
         {
           "code": "CHN.009.010",
-          "name": "Lingao County"
+          "name": "临高县"
         },
         {
           "code": "CHN.009.011",
-          "name": "Lingshui Li Autonomous County"
+          "name": "陵水黎族自治县"
         },
         {
           "code": "CHN.009.012",
-          "name": "Qionghai City"
+          "name": "琼海市"
         },
         {
           "code": "CHN.009.013",
-          "name": "Qiongzhong Li And Miao Autonomous County"
+          "name": "琼中黎族苗族自治县"
         },
         {
           "code": "CHN.009.014",
-          "name": "Sansha"
+          "name": "文昌市"
         },
         {
           "code": "CHN.009.015",
-          "name": "Sanya"
+          "name": "三亚市"
         },
         {
           "code": "CHN.009.016",
-          "name": "Tunchang County"
+          "name": "屯昌县"
         },
         {
           "code": "CHN.009.017",
-          "name": "Wanning City"
+          "name": "万宁市"
         },
         {
           "code": "CHN.009.018",
-          "name": "Wuzhishan City"
+          "name": "五指山市"
         }
       ]
     },
@@ -1142,7 +1142,7 @@
       "cities": [
         {
           "code": "CHN.003.001",
-          "name": "Chongqing Municipality"
+          "name": "重庆市"
         }
       ]
     },
@@ -1152,87 +1152,87 @@
       "cities": [
         {
           "code": "CHN.026.001",
-          "name": "Bazhong"
+          "name": "巴中市"
         },
         {
           "code": "CHN.026.002",
-          "name": "Chengdu"
+          "name": "成都市"
         },
         {
           "code": "CHN.026.003",
-          "name": "Dazhou"
+          "name": "达州市"
         },
         {
           "code": "CHN.026.004",
-          "name": "Deyang"
+          "name": "德阳市"
         },
         {
           "code": "CHN.026.005",
-          "name": "Garzê Tibetan Autonomous Prefecture"
+          "name": "甘孜藏族自治州"
         },
         {
           "code": "CHN.026.006",
-          "name": "Guang'An"
+          "name": "广安市"
         },
         {
           "code": "CHN.026.007",
-          "name": "Guangyuan"
+          "name": "广元市"
         },
         {
           "code": "CHN.026.008",
-          "name": "Leshan"
+          "name": "乐山市"
         },
         {
           "code": "CHN.026.009",
-          "name": "Liangshan Yi Autonomous Prefecture"
+          "name": "凉山彝族自治州"
         },
         {
           "code": "CHN.026.010",
-          "name": "Luzhou"
+          "name": "泸州市"
         },
         {
           "code": "CHN.026.011",
-          "name": "Meishan"
+          "name": "眉山市"
         },
         {
           "code": "CHN.026.012",
-          "name": "Mianyang"
+          "name": "绵阳市"
         },
         {
           "code": "CHN.026.013",
-          "name": "Nanchong"
+          "name": "南充市"
         },
         {
           "code": "CHN.026.014",
-          "name": "Neijiang"
+          "name": "内江市"
         },
         {
           "code": "CHN.026.015",
-          "name": "Ngawa Tibetan And Qiang Autonomous Prefecture"
+          "name": "阿坝藏族羌族自治州"
         },
         {
           "code": "CHN.026.016",
-          "name": "Panzhihua"
+          "name": "攀枝花市"
         },
         {
           "code": "CHN.026.017",
-          "name": "Suining"
+          "name": "遂宁市"
         },
         {
           "code": "CHN.026.018",
-          "name": "Ya'An"
+          "name": "雅安市"
         },
         {
           "code": "CHN.026.019",
-          "name": "Yibin"
+          "name": "宜宾市"
         },
         {
           "code": "CHN.026.020",
-          "name": "Zigong"
+          "name": "自贡市"
         },
         {
           "code": "CHN.026.021",
-          "name": "Ziyang"
+          "name": "资阳市"
         }
       ]
     },
@@ -1242,39 +1242,39 @@
       "cities": [
         {
           "code": "CHN.008.001",
-          "name": "Anshun"
+          "name": "安顺市"
         },
         {
           "code": "CHN.008.002",
-          "name": "Bijie"
+          "name": "毕节市"
         },
         {
           "code": "CHN.008.003",
-          "name": "Guiyang"
+          "name": "贵阳市"
         },
         {
           "code": "CHN.008.004",
-          "name": "Liupanshui"
+          "name": "六盘水市"
         },
         {
           "code": "CHN.008.005",
-          "name": "Qiandongnan Miao And Dong Autonomous Prefecture"
+          "name": "黔东南苗族侗族自治州"
         },
         {
           "code": "CHN.008.006",
-          "name": "Qiannan Buyi And Miao Autonomous Prefecture"
+          "name": "黔南布依族苗族自治州"
         },
         {
           "code": "CHN.008.007",
-          "name": "Qianxinan Buyi And Miao Autonomous Prefecture"
+          "name": "黔西南布依族苗族自治州"
         },
         {
           "code": "CHN.008.008",
-          "name": "Tongren"
+          "name": "铜仁市"
         },
         {
           "code": "CHN.008.009",
-          "name": "Zunyi"
+          "name": "遵义市"
         }
       ]
     },
@@ -1284,67 +1284,67 @@
       "cities": [
         {
           "code": "CHN.030.001",
-          "name": "Baoshan"
+          "name": "保山市"
         },
         {
           "code": "CHN.030.002",
-          "name": "Chuxiong Yi Autonomous Prefecture"
+          "name": "楚雄彝族自治州"
         },
         {
           "code": "CHN.030.003",
-          "name": "Dali Bai Autonomous Prefecture"
+          "name": "大理白族自治州"
         },
         {
           "code": "CHN.030.004",
-          "name": "Dehong Dai And Jingpo Autonomous Prefecture"
+          "name": "德宏傣族景颇族自治州"
         },
         {
           "code": "CHN.030.005",
-          "name": "Dêqên Tibetan Autonomous Prefecture"
+          "name": "迪庆藏族自治州"
         },
         {
           "code": "CHN.030.006",
-          "name": "Honghe Hani And Yi Autonomous Prefecture"
+          "name": "红河哈尼族彝族自治州"
         },
         {
           "code": "CHN.030.007",
-          "name": "Kunming"
+          "name": "昆明市"
         },
         {
           "code": "CHN.030.008",
-          "name": "Lijiang"
+          "name": "丽江市"
         },
         {
           "code": "CHN.030.009",
-          "name": "Lincang"
+          "name": "临沧市"
         },
         {
           "code": "CHN.030.010",
-          "name": "Nujiang Lisu Autonomous Prefecture"
+          "name": "怒江傈僳族自治州"
         },
         {
           "code": "CHN.030.011",
-          "name": "Pu'Er"
+          "name": "普洱市"
         },
         {
           "code": "CHN.030.012",
-          "name": "Qujing"
+          "name": "曲靖市"
         },
         {
           "code": "CHN.030.013",
-          "name": "Wenshan Zhuang And Miao Autonomous Prefecture"
+          "name": "文山壮族苗族自治州"
         },
         {
           "code": "CHN.030.014",
-          "name": "Xishuangbanna Dai Autonomous Prefecture"
+          "name": "西双版纳傣族自治州"
         },
         {
           "code": "CHN.030.015",
-          "name": "Yuxi"
+          "name": "玉溪市"
         },
         {
           "code": "CHN.030.016",
-          "name": "Zhaotong"
+          "name": "昭通市"
         }
       ]
     },
@@ -1354,31 +1354,31 @@
       "cities": [
         {
           "code": "CHN.028.001",
-          "name": "Lhasa"
+          "name": "拉萨市"
         },
         {
           "code": "CHN.028.002",
-          "name": "Lhoka"
+          "name": "山南市"
         },
         {
           "code": "CHN.028.003",
-          "name": "Nagqu Prefecture"
+          "name": "那曲市"
         },
         {
           "code": "CHN.028.004",
-          "name": "Ngari Prefecture"
+          "name": "阿里地区"
         },
         {
           "code": "CHN.028.005",
-          "name": "Nyingchi"
+          "name": "林芝市"
         },
         {
           "code": "CHN.028.006",
-          "name": "Qamdo"
+          "name": "昌都市"
         },
         {
           "code": "CHN.028.007",
-          "name": "Xigazê"
+          "name": "日喀则市"
         }
       ]
     },
@@ -1388,43 +1388,43 @@
       "cities": [
         {
           "code": "CHN.022.001",
-          "name": "Ankang"
+          "name": "安康市"
         },
         {
           "code": "CHN.022.002",
-          "name": "Baoji"
+          "name": "宝鸡市"
         },
         {
           "code": "CHN.022.003",
-          "name": "Hanzhong"
+          "name": "汉中市"
         },
         {
           "code": "CHN.022.004",
-          "name": "Shangluo"
+          "name": "商洛市"
         },
         {
           "code": "CHN.022.005",
-          "name": "Tongchuan"
+          "name": "铜川市"
         },
         {
           "code": "CHN.022.006",
-          "name": "Weinan"
+          "name": "渭南市"
         },
         {
           "code": "CHN.022.007",
-          "name": "Xi'An"
+          "name": "西安市"
         },
         {
           "code": "CHN.022.008",
-          "name": "Xianyang"
+          "name": "咸阳市"
         },
         {
           "code": "CHN.022.009",
-          "name": "Yan'An"
+          "name": "延安市"
         },
         {
           "code": "CHN.022.010",
-          "name": "Yulin"
+          "name": "榆林市"
         }
       ]
     },
@@ -1434,59 +1434,59 @@
       "cities": [
         {
           "code": "CHN.005.001",
-          "name": "Baiyin"
+          "name": "白银市"
         },
         {
           "code": "CHN.005.002",
-          "name": "Dingxi"
+          "name": "定西市"
         },
         {
           "code": "CHN.005.003",
-          "name": "Gannan Tibetan Autonomous Prefecture"
+          "name": "甘南藏族自治州"
         },
         {
           "code": "CHN.005.004",
-          "name": "Jiayuguan"
+          "name": "嘉峪关市"
         },
         {
           "code": "CHN.005.005",
-          "name": "Jinchang"
+          "name": "金昌市"
         },
         {
           "code": "CHN.005.006",
-          "name": "Jiuquan"
+          "name": "酒泉市"
         },
         {
           "code": "CHN.005.007",
-          "name": "Lanzhou"
+          "name": "兰州市"
         },
         {
           "code": "CHN.005.008",
-          "name": "Linxia Hui Autonomous Prefecture"
+          "name": "临夏回族自治州"
         },
         {
           "code": "CHN.005.009",
-          "name": "Longnan"
+          "name": "陇南市"
         },
         {
           "code": "CHN.005.010",
-          "name": "Pingliang"
+          "name": "平凉市"
         },
         {
           "code": "CHN.005.011",
-          "name": "Qingyang"
+          "name": "庆阳市"
         },
         {
           "code": "CHN.005.012",
-          "name": "Tianshui"
+          "name": "天水市"
         },
         {
           "code": "CHN.005.013",
-          "name": "Wuwei"
+          "name": "武威市"
         },
         {
           "code": "CHN.005.014",
-          "name": "Zhangye"
+          "name": "张掖市"
         }
       ]
     },
@@ -1496,35 +1496,35 @@
       "cities": [
         {
           "code": "CHN.021.001",
-          "name": "Golog Tibetan Autonomous Prefecture"
+          "name": "果洛藏族自治州"
         },
         {
           "code": "CHN.021.002",
-          "name": "Haibei Tibetan Autonomous Prefecture"
+          "name": "海北藏族自治州"
         },
         {
           "code": "CHN.021.003",
-          "name": "Haidong"
+          "name": "海东市"
         },
         {
           "code": "CHN.021.004",
-          "name": "Hainan Tibetan Autonomous Prefecture"
+          "name": "海南藏族自治州"
         },
         {
           "code": "CHN.021.005",
-          "name": "Haixi Mongolian Autonomous Prefecture"
+          "name": "海西蒙古族藏族自治州"
         },
         {
           "code": "CHN.021.006",
-          "name": "Huangnan Tibetan Autonomous Prefecture"
+          "name": "黄南藏族自治州"
         },
         {
           "code": "CHN.021.007",
-          "name": "Xining"
+          "name": "西宁市"
         },
         {
           "code": "CHN.021.008",
-          "name": "Yushu Tibetan Autonomous Prefecture"
+          "name": "玉树藏族自治州"
         }
       ]
     },
@@ -1534,23 +1534,23 @@
       "cities": [
         {
           "code": "CHN.020.001",
-          "name": "Guyuan"
+          "name": "固原市"
         },
         {
           "code": "CHN.020.002",
-          "name": "Shizuishan"
+          "name": "石嘴山市"
         },
         {
           "code": "CHN.020.003",
-          "name": "Wuzhong"
+          "name": "吴忠市"
         },
         {
           "code": "CHN.020.004",
-          "name": "Yinchuan"
+          "name": "银川市"
         },
         {
           "code": "CHN.020.005",
-          "name": "Zhongwei"
+          "name": "中卫市"
         }
       ]
     },
@@ -1560,63 +1560,63 @@
       "cities": [
         {
           "code": "CHN.029.001",
-          "name": "Aksu Prefecture"
+          "name": "阿克苏地区"
         },
         {
           "code": "CHN.029.002",
-          "name": "Altay Prefecture"
+          "name": "阿勒泰地区"
         },
         {
           "code": "CHN.029.003",
-          "name": "Bayingolin Mongolia Autonomous Prefecture"
+          "name": "巴音郭楞蒙古自治州"
         },
         {
           "code": "CHN.029.004",
-          "name": "Bortala Mongol Autonomous Prefecture"
+          "name": "博尔塔拉蒙古自治州"
         },
         {
           "code": "CHN.029.005",
-          "name": "Changji Hui Autonomous Prefecture"
+          "name": "昌吉回族自治州"
         },
         {
           "code": "CHN.029.006",
-          "name": "Hami"
+          "name": "哈密市"
         },
         {
           "code": "CHN.029.007",
-          "name": "Hotan Prefecture"
+          "name": "和田地区"
         },
         {
           "code": "CHN.029.008",
-          "name": "Ili Kazak Autonomous Prefecture"
+          "name": "伊犁哈萨克自治州"
         },
         {
           "code": "CHN.029.009",
-          "name": "Karamay"
+          "name": "克拉玛依市"
         },
         {
           "code": "CHN.029.010",
-          "name": "Kashi Prefecture"
+          "name": "喀什地区"
         },
         {
           "code": "CHN.029.011",
-          "name": "Kizilsu Kirgiz Autonomous Prefecture"
+          "name": "克孜勒苏柯尔克孜自治州"
         },
         {
           "code": "CHN.029.012",
-          "name": "Shihezi"
+          "name": "石河子市"
         },
         {
           "code": "CHN.029.013",
-          "name": "Tarbagatay Prefecture"
+          "name": "塔城地区"
         },
         {
           "code": "CHN.029.014",
-          "name": "Turpan"
+          "name": "吐鲁番市"
         },
         {
           "code": "CHN.029.015",
-          "name": "Ürümqi"
+          "name": "乌鲁木齐市"
         }
       ]
     },
@@ -1628,12 +1628,118 @@
     {
       "code": "810000",
       "name": "香港特别行政区",
-      "cities": []
+      "cities": [
+        {
+          "code": "810001",
+          "name": "中西区"
+        },
+        {
+          "code": "810002",
+          "name": "湾仔区"
+        },
+        {
+          "code": "810003",
+          "name": "东区"
+        },
+        {
+          "code": "810004",
+          "name": "南区"
+        },
+        {
+          "code": "810005",
+          "name": "油尖旺区"
+        },
+        {
+          "code": "810006",
+          "name": "深水埗区"
+        },
+        {
+          "code": "810007",
+          "name": "九龙城区"
+        },
+        {
+          "code": "810008",
+          "name": "黄大仙区"
+        },
+        {
+          "code": "810009",
+          "name": "观塘区"
+        },
+        {
+          "code": "810010",
+          "name": "荃湾区"
+        },
+        {
+          "code": "810011",
+          "name": "屯门区"
+        },
+        {
+          "code": "810012",
+          "name": "元朗区"
+        },
+        {
+          "code": "810013",
+          "name": "北区"
+        },
+        {
+          "code": "810014",
+          "name": "大埔区"
+        },
+        {
+          "code": "810015",
+          "name": "西贡区"
+        },
+        {
+          "code": "810016",
+          "name": "沙田区"
+        },
+        {
+          "code": "810017",
+          "name": "葵青区"
+        },
+        {
+          "code": "810018",
+          "name": "离岛区"
+        }
+      ]
     },
     {
       "code": "820000",
       "name": "澳门特别行政区",
-      "cities": []
+      "cities": [
+        {
+          "code": "820001",
+          "name": "花地玛堂区"
+        },
+        {
+          "code": "820002",
+          "name": "花王堂区"
+        },
+        {
+          "code": "820003",
+          "name": "望德堂区"
+        },
+        {
+          "code": "820004",
+          "name": "大堂区"
+        },
+        {
+          "code": "820005",
+          "name": "风顺堂区"
+        },
+        {
+          "code": "820006",
+          "name": "嘉模堂区"
+        },
+        {
+          "code": "820007",
+          "name": "路凼填海区"
+        },
+        {
+          "code": "820008",
+          "name": "圣方济各堂区"
+        }
+      ]
     }
   ]
 }

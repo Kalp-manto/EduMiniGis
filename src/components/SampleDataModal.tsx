@@ -9,7 +9,7 @@
  *  - 我的数据库：用户自建数据库（浏览器 IndexedDB），可增删数据并加载到地图；
  *  - 数据文件仍然只在用户点「加载」时 fetch 单条 url；清单按需加载并缓存。
  *
- * 开源版不包含来源受限的行政区衍生数据，相关条目会标注「开源版未提供」。
+ * 开源版不包含占位条目与来源受限的行政区衍生数据；每个尺度只显示该尺度专属的数据。
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { ThemedIcon } from '../ui/FlatIcon';
@@ -345,8 +345,8 @@ function TestDataNotice() {
     <div className="mt-2 rounded-lg border border-outline-variant bg-surface-container-low px-3 py-2 text-[11px] leading-relaxed text-on-surface-variant">
       <span className="font-medium text-on-surface">数据声明：</span>
       AI 处理生成的示例数据不保证真实性与科学性；内部测试数据仅供参考；
-      Natural Earth / USGS / CHELSA / WorldCover 等公开来源按原始来源与许可标注。
-      开源版不包含来源受限的行政区衍生数据，相关条目会标注「开源版未提供」。
+      Natural Earth / USGS / HydroSHEDS 等公开来源按原始来源与许可标注。
+      开源版仅保留可直接加载的条目，不包含占位数据或来源受限的行政区衍生数据。
     </div>
   );
 }
@@ -863,17 +863,59 @@ export default function SampleDataModal({
   };
 
   const provinceCodesOfEntry = (entry: RegularEntry): string[] => {
-    if (entry.origin === 'builtin') return entry.dataset.provinceCodes ?? [];
+    if (entry.origin === 'builtin') {
+      if (entry.dataset.regionLevel !== 'province') return [];
+      return entry.dataset.provinceCodes ?? [];
+    }
     return entryRegionTags(entry)
+      .filter((tag) => tag.level === 'province')
       .map((tag) => tag.code)
       .filter((code) => /^\d{6}$/.test(code));
+  };
+
+  const isNationalEntry = (entry: RegularEntry): boolean => {
+    if (entry.origin === 'builtin') {
+      return (
+        entry.dataset.regionLevel === 'national' ||
+        (!entry.dataset.regionLevel && (entry.dataset.provinceCodes?.length ?? 0) === 0)
+      );
+    }
+    return entryRegionTags(entry).length === 0;
+  };
+
+  const matchesProvinceLevel = (entry: RegularEntry, province: SampleProvinceSelection): boolean => {
+    if (entry.origin === 'builtin') {
+      return (
+        entry.dataset.regionLevel === 'province' &&
+        (entry.dataset.provinceCodes ?? []).includes(province.code)
+      );
+    }
+    return entryRegionTags(entry).some(
+      (tag) => tag.level === 'province' && (tag.code === province.code || tag.name === province.name),
+    );
+  };
+
+  const matchesCityLevel = (entry: RegularEntry, city: SampleCitySelection): boolean => {
+    if (entry.origin === 'builtin') {
+      const cityTags = entryRegionTags(entry).filter((tag) => tag.level === 'city');
+      if (cityTags.length > 0) {
+        return cityTags.some((tag) => tag.code === city.code || tag.name === city.name);
+      }
+      return (
+        entry.dataset.regionLevel === 'city' &&
+        (entry.dataset.provinceCodes ?? []).includes(city.provinceCode) &&
+        entry.dataset.name.includes(city.name)
+      );
+    }
+    return entryRegionTags(entry).some(
+      (tag) => tag.level === 'city' && (tag.code === city.code || tag.name === city.name),
+    );
   };
 
   const nationalAvailableCount = useMemo(
     () =>
       regularEntries.filter(
-        (entry) =>
-          !entry.dataset.openSourceUnavailable && provinceCodesOfEntry(entry).length === 0,
+        (entry) => !entry.dataset.openSourceUnavailable && isNationalEntry(entry),
       ).length,
     [regularEntries],
   );
@@ -887,7 +929,9 @@ export default function SampleDataModal({
     }
     for (const entry of regularEntries) {
       for (const tag of entryRegionTags(entry)) {
-        if (/^\d{6}$/.test(tag.code) && tag.name) names.set(tag.code, tag.name);
+        if (tag.level === 'province' && /^\d{6}$/.test(tag.code) && tag.name) {
+          names.set(tag.code, tag.name);
+        }
       }
     }
     const records = new Map<string, SampleProvince>();
@@ -925,11 +969,10 @@ export default function SampleDataModal({
       .map((record) => ({
         ...record,
         name: names.get(record.code) ?? record.name,
-        availableCount: record.availableCount + nationalAvailableCount,
         cities: citiesByCode.get(record.code) ?? record.cities,
       }))
       .sort((a, b) => a.code.localeCompare(b.code));
-  }, [regularEntries, nationalAvailableCount, regionTree]);
+  }, [regularEntries, regionTree]);
 
   const categoryOptions = useMemo(() => {
     const counts = new Map<string, number>();
@@ -947,26 +990,12 @@ export default function SampleDataModal({
     const kw = keyword.trim().toLowerCase();
     return regularEntries.filter((entry) => {
       if (categoryFilter !== 'all' && entry.dataset.category !== categoryFilter) return false;
-      if (selectedProvince) {
-        const codes = provinceCodesOfEntry(entry);
-        if (codes.length > 0 && !codes.includes(selectedProvince.code)) return false;
-      }
       if (selectedCity) {
-        const cityTags = entryRegionTags(entry).filter((tag) => tag.level === 'city');
-        if (cityTags.length > 0) {
-          if (
-            !cityTags.some(
-              (tag) => tag.code === selectedCity.code || tag.name === selectedCity.name,
-            )
-          ) {
-            return false;
-          }
-        } else if (
-          entry.dataset.regionLevel === 'city' &&
-          !entry.dataset.name.includes(selectedCity.name)
-        ) {
-          return false;
-        }
+        if (!matchesCityLevel(entry, selectedCity)) return false;
+      } else if (selectedProvince) {
+        if (!matchesProvinceLevel(entry, selectedProvince)) return false;
+      } else if (!isNationalEntry(entry)) {
+        return false;
       }
       return !kw || matchesKeyword(entry.dataset, kw);
     });
@@ -1145,11 +1174,9 @@ export default function SampleDataModal({
           <span className="font-medium text-on-surface">
             {selectedCity ? `${selectedProvinceInfo.name} · ${selectedCity.name}` : selectedProvinceInfo.name}
           </span>
-          ：开放 {selectedProvinceInfo.availableCount} 条
-          {selectedProvinceInfo.localCount > 0
-            ? `，其中本省专属 ${selectedProvinceInfo.localCount} 条。`
-            : '（均为全国/通用数据；该地区专属的开源数据暂未提供）。'}{' '}
-          标注「开源版未提供」的条目不会发起网络请求。
+          ：当前尺度数据 {filteredRegular.length} 条。
+          {selectedProvinceInfo.localCount === 0 &&
+            ' 当前开源版未提供该地区专属数据；全国尺度数据只在“全国”筛选下显示。'}
         </div>
       )}
 
@@ -1433,7 +1460,7 @@ export default function SampleDataModal({
           ))}
           <span className="ml-auto text-[11px] text-on-surface-variant">
             {tab === 'regular'
-              ? '使用全国 / 省 / 市分级筛选表格；不含任何地图，未随开源版提供的条目会明确标注'
+              ? '使用全国 / 省 / 市分级筛选表格；每个尺度只显示该尺度专属数据，不含任何地图'
               : tab === 'scenario'
                 ? '按地区分栏目，栏目内分矢量 / 栅格'
                 : '本地自建数据库，数据不上传服务器'}

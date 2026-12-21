@@ -12,7 +12,7 @@ MiniGIS 与教学站源代码按 **GNU Affero General Public License v3.0 only�
 
 | 资源 | 来源与性质 | 使用要求 |
 | --- | --- | --- |
-| `public/demo-data/region-tree.json` | 仅含行政区名称与代码的纯文本筛选索引，不含几何、边界或坐标；市级名称与代码来自 HDX / UN OCHA *China – Subnational Administrative Boundaries* COD-AB v01（2024-02-22） | 市级名称/代码遵循 HDX 数据集 CC BY-IGO 3.0 许可，来源：https://data.humdata.org/dataset/cod-ab-chn ；`adm2_pcode` 是数据集内部代码，不是 GB/T 2260 行政区划代码；索引仅用于界面筛选 |
+| `public/demo-data/region-tree.json` | 仅含行政区名称与代码的纯文本筛选索引，不含几何、边界或坐标；市级名称与代码依据 HDX / UN OCHA *China – Subnational Administrative Boundaries* COD-AB v01（2024-02-22）整理，英文名称已对照转为中文名 | 市级名称/代码遵循 HDX 数据集 CC BY-IGO 3.0 许可，来源：https://data.humdata.org/dataset/cod-ab-chn ；`adm2_pcode` 是数据集内部代码，不是 GB/T 2260 行政区划代码；索引仅用于界面筛选 |
 | `web_learn/public/figures/` | 人教版高中地理选修 7 教材章首页及插图（41 张），已排除未随包提供的插图 | 教材正文与插图的权利归原权利人；公开再分发依据见 [web_learn/NOTICE.md](./web_learn/NOTICE.md)，下游单独复制、商用或修改前仍应自行核对授权范围 |
 | `web_learn/public/frontier/` | 前沿专题外部机构图片（5 个文件） | 来源、署名与使用说明见 [web_learn/NOTICE.md](./web_learn/NOTICE.md)；仅用于教学评论和来源说明，不代表相关机构背书 |
 | `public/case-study/` | 项目制作与 AI 辅助的教学情景插图（封面、角色、徽章、任务点等） | 仅用于教学情景演示，不代表真实人物、机构或测绘成果；其中未启用情景的图片随原始界面保留 |
