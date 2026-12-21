@@ -69,14 +69,20 @@ export const ACTION_META: Record<AssistantActionId, ActionMeta> = {
       '影像',
       '卫片',
       '航拍',
-      'landsat',
+      'imagery',
       '蓝色弹珠',
       '自然色',
       '晕渲',
+      '山体阴影',
+      'hillshade',
       '地形底图',
       '地形图',
       'relief',
       'topo',
+      '道路',
+      '街道',
+      'street',
+      'road',
       '关闭底图',
       '无底图',
     ],
@@ -775,9 +781,12 @@ export const ANALYSIS_TOOL_IDS: RightPanel[] = [
 
 export const BASEMAP_IDS: string[] = [
   'none',
-  'nasa-landsat',
+  'esri-imagery',
   'nasa-blue-marble',
   'nasa-blue-marble-relief',
+  'esri-roads',
+  'esri-shaded-relief',
+  'esri-hillshade',
 ];
 
 /** 章节 → 带编号的按钮文案 */

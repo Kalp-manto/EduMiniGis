@@ -98,6 +98,7 @@ export function InsetMap({
   const mapRef = useRef<L.Map | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
   const basemapLayerRef = useRef<L.TileLayer | null>(null);
+  const basemapOverlayRef = useRef<L.TileLayer | null>(null);
   const fastLineLayersRef = useRef<FastLineCanvasLayer[]>([]);
   const onViewChangeRef = useRef(onViewChange);
   onViewChangeRef.current = onViewChange;
@@ -144,6 +145,7 @@ export function InsetMap({
       mapRef.current = null;
       layerGroupRef.current = null;
       basemapLayerRef.current = null;
+      basemapOverlayRef.current = null;
     };
     // 初始中心/缩放只用于首帧，后续由下方 effect 同步
   }, []);
@@ -167,6 +169,10 @@ export function InsetMap({
       map.removeLayer(basemapLayerRef.current);
       basemapLayerRef.current = null;
     }
+    if (basemapOverlayRef.current) {
+      map.removeLayer(basemapOverlayRef.current);
+      basemapOverlayRef.current = null;
+    }
     if (!basemapVisible) return;
     const basemap = getBasemapById(basemapId || DEFAULT_BASEMAP_ID) || getBasemapById(DEFAULT_BASEMAP_ID);
     if (!basemap || basemap.id === 'none') return;
@@ -185,6 +191,21 @@ export function InsetMap({
     tile.addTo(map);
     tile.bringToBack();
     basemapLayerRef.current = tile;
+    if (basemap.overlayUrl) {
+      const overlay = L.tileLayer(basemap.overlayUrl, {
+        attribution: basemap.overlayAttribution ?? '',
+        maxZoom: basemap.maxZoom ?? 19,
+        minZoom: basemap.minZoom ?? 0,
+        subdomains: basemap.subdomains || 'abc',
+        tileSize: basemap.tileSize ?? 256,
+        noWrap: true,
+        keepBuffer: 2,
+        updateWhenIdle: true,
+        updateWhenZooming: false,
+      });
+      overlay.addTo(map);
+      basemapOverlayRef.current = overlay;
+    }
   }, [basemapId, basemapVisible]);
 
   // 业务图层：矢量 / 栅格 / DEM，按小窗口自己的可见清单渲染

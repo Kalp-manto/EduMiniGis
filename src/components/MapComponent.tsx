@@ -474,8 +474,9 @@ export default function MapComponent({
     >
   >(new Map());
 
-  // 底图图层
+  // 底图与叠加层（如地形底图上的透明道路网）
   const basemapLayerRef = useRef<L.TileLayer | null>(null);
+  const basemapOverlayRef = useRef<L.TileLayer | null>(null);
 
   // 编辑图层组 - 所有可编辑要素都在这里
   const drawnItemsRef = useRef<L.FeatureGroup>(new L.FeatureGroup());
@@ -1285,10 +1286,14 @@ export default function MapComponent({
     // 切换底图前校正视口尺寸：若此前尺寸缓存已过期，新底图也能立即铺满整个容器
     map.invalidateSize({ animate: false });
 
-    // 移除旧底图
+    // 移除旧底图与叠加层
     if (basemapLayerRef.current) {
       map.removeLayer(basemapLayerRef.current);
       basemapLayerRef.current = null;
+    }
+    if (basemapOverlayRef.current) {
+      map.removeLayer(basemapOverlayRef.current);
+      basemapOverlayRef.current = null;
     }
     // 为画布添加/移除 basemap-imagery 类用于样式适配
     if (basemapId !== 'none' && (basemap.category === 'imagery')) {
@@ -1323,6 +1328,24 @@ export default function MapComponent({
     // 置于最底层，避免覆盖矢量与栅格
     tileLayer.bringToBack();
     basemapLayerRef.current = tileLayer;
+
+    // 可选的透明叠加层（如道路网），同样不含行政界线
+    if (basemap.overlayUrl) {
+      const overlayLayer = L.tileLayer(basemap.overlayUrl, {
+        attribution: basemap.overlayAttribution ?? '',
+        maxZoom: basemap.maxZoom ?? 19,
+        minZoom: basemap.minZoom ?? 0,
+        subdomains: basemap.subdomains || 'abc',
+        tileSize: basemap.tileSize ?? 256,
+        noWrap: true,
+        keepBuffer: 2,
+        updateWhenIdle: true,
+        updateWhenZooming: false,
+      });
+      retainPrevTilesWhileLoading(overlayLayer);
+      overlayLayer.addTo(map);
+      basemapOverlayRef.current = overlayLayer;
+    }
 
     // 影像模式下为容器加 class，便于矢量要素自动加深描边
     if (isImageryBasemap(basemap.id)) {

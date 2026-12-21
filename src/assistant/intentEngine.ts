@@ -278,8 +278,11 @@ export function parseBasemap(seg: string): string | undefined {
   const t = seg.toLowerCase();
   if (/关闭底图|无底图|不要底图|去掉底图/.test(t)) return 'none';
   if (/蓝色弹珠.*自然色|自然色.*蓝色弹珠|blue.?marble(?!.*relief)/.test(t)) return 'nasa-blue-marble';
-  if (/蓝色弹珠.*晕渲|晕渲|地形底图|地形图|relief|topo/.test(t)) return 'nasa-blue-marble-relief';
-  if (/卫星|影像|卫片|航拍|landsat/.test(t)) return 'nasa-landsat';
+  if (/蓝色弹珠.*晕渲/.test(t)) return 'nasa-blue-marble-relief';
+  if (/山体阴影|hillshade/.test(t)) return 'esri-hillshade';
+  if (/地形底图|地形图|地形晕渲|晕渲|relief|topo/.test(t)) return 'esri-shaded-relief';
+  if (/道路|街道|street|road/.test(t)) return 'esri-roads';
+  if (/卫星|影像|卫片|航拍|imagery/.test(t)) return 'esri-imagery';
   return undefined;
 }
 
