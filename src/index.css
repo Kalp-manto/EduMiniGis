@@ -155,7 +155,7 @@ body {
   color: var(--color-primary) !important;
 }
 
-/* Esri 等底图署名必须保留，但右下角版权条要避让底部状态栏，避免遮挡工具点击 */
+/* 底图署名必须保留，但右下角版权条要避让底部状态栏，避免遮挡工具点击 */
 .leaflet-bottom.leaflet-right {
   bottom: calc(var(--app-status-h, 34px) + 2px) !important;
 }

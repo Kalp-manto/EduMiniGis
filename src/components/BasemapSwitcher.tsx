@@ -10,8 +10,6 @@ import {
   DEFAULT_BASEMAP_ID,
   getStoredBasemapId,
   setStoredBasemapId,
-  getStoredTiandituToken,
-  setStoredTiandituToken,
   groupBasemapsByCategory,
   type BasemapSource,
   type BasemapCategory,
@@ -31,31 +29,21 @@ interface BasemapSwitcherProps {
   onClose: () => void;
   currentBasemapId: string;
   onBasemapChange: (id: string) => void;
-  onTiandituTokenChange?: (token: string) => void;
 }
 
 /**
  * 底图切换器（居中模态）
  *
  * 由顶栏「底图」长按打开，显示在屏幕中央并覆盖地图管理器 / 分析工具等面板。
- * 支持矢量街道 / 遥感影像 / 地形地貌三类共 11 种底图。
+ * 开源版仅提供关闭底图与无行政界线的 NASA 卫星影像底图。
  */
 export default function BasemapSwitcher({
   open,
   onClose,
   currentBasemapId,
   onBasemapChange,
-  onTiandituTokenChange,
 }: BasemapSwitcherProps) {
   const [activeCategory, setActiveCategory] = useState<BasemapCategory>('imagery');
-  const [tiandituToken, setTiandituToken] = useState<string>('');
-  const [showTokenInput, setShowTokenInput] = useState(false);
-
-  // 初始加载存储的天地图 token
-  useEffect(() => {
-    const stored = getStoredTiandituToken();
-    if (stored) setTiandituToken(stored);
-  }, []);
 
   // 持久化当前底图
   useEffect(() => {
@@ -79,14 +67,15 @@ export default function BasemapSwitcher({
     ...grouped,
     vector: (grouped.vector || []).filter((b) => b.id !== 'none'),
   };
+  const availableCategories = (['imagery', 'vector', 'terrain'] as BasemapCategory[]).filter(
+    (category) => (filteredGrouped[category]?.length ?? 0) > 0,
+  );
+  const displayCategory = availableCategories.includes(activeCategory)
+    ? activeCategory
+    : availableCategories[0] ?? 'imagery';
 
   const handleSelect = useCallback(
     (basemap: BasemapSource) => {
-      // 天地图需要 token
-      if (basemap.requireToken && !tiandituToken.trim()) {
-        setShowTokenInput(true);
-        return;
-      }
       onBasemapChange(basemap.id);
       diagnosisBus.emit({
         projectId: 'basemap',
@@ -97,16 +86,8 @@ export default function BasemapSwitcher({
       });
       onClose();
     },
-    [onBasemapChange, onClose, tiandituToken],
+    [onBasemapChange, onClose],
   );
-
-  const handleSaveToken = useCallback(() => {
-    if (tiandituToken.trim()) {
-      setStoredTiandituToken(tiandituToken.trim());
-      onTiandituTokenChange?.(tiandituToken.trim());
-      setShowTokenInput(false);
-    }
-  }, [tiandituToken, onTiandituTokenChange]);
 
   if (!open) return null;
 
@@ -135,15 +116,15 @@ export default function BasemapSwitcher({
           </button>
         </div>
 
-        {/* 类别切换 */}
+        {/* 类别切换：仅显示当前有可用底图的类别 */}
         <div className="flex border-b border-outline-variant bg-surface-container">
-          {(['imagery', 'vector', 'terrain'] as BasemapCategory[]).map((cat) => (
+          {availableCategories.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => setActiveCategory(cat)}
               className={`flex-1 px-3 py-2 text-xs font-medium transition ${
-                activeCategory === cat
+                displayCategory === cat
                   ? 'bg-primary text-primary-foreground'
                   : 'text-on-surface-variant hover:bg-surface-container-high'
               }`}
@@ -193,7 +174,7 @@ export default function BasemapSwitcher({
             </button>
           )}
           <div className="border-t border-outline-variant my-1" />
-          {filteredGrouped[activeCategory].map((basemap) => {
+          {(filteredGrouped[displayCategory] ?? []).map((basemap) => {
             const isActive = basemap.id === currentBasemapId;
             return (
               <button
@@ -216,9 +197,6 @@ export default function BasemapSwitcher({
                           <polyline points="20 6 9 17 4 12" />
                         </svg>
                       )}
-                      {basemap.requireToken && !tiandituToken && (
-                        <ThemedIcon name="key" emoji="🔑" size={12} className="text-warning" />
-                      )}
                     </div>
                     <div className="text-xs text-on-surface-variant truncate">{basemap.description}</div>
                   </div>
@@ -228,74 +206,15 @@ export default function BasemapSwitcher({
           })}
         </div>
 
-        {/* 天地图 token 提示 */}
-        {activeCategory === 'imagery' && (
-          <div className="border-t border-outline-variant p-3 bg-surface-container">
-            {!showTokenInput ? (
-              <button
-                type="button"
-                onClick={() => setShowTokenInput(true)}
-                className="w-full text-xs text-primary hover:text-primary/80 hover:underline text-left"
-              >
-                {tiandituToken ? (
-                  <>
-                    <ThemedIcon name="check" emoji="✓" size={12} className="inline-block align-[-1px] mr-1" />
-                    已配置天地图 Token（点击修改）
-                  </>
-                ) : (
-                  <>
-                    <ThemedIcon name="key" emoji="🔑" size={12} className="inline-block align-[-1px] mr-1" />
-                    配置天地图 Token（用于天地图底图）
-                  </>
-                )}
-              </button>
-            ) : (
-              <div className="space-y-2">
-                <input
-                  type="text"
-                  value={tiandituToken}
-                  onChange={(e) => setTiandituToken(e.target.value)}
-                  placeholder="请输入天地图 API Token"
-                  className="w-full px-2 py-1 text-xs bg-surface text-on-surface border border-outline rounded focus:outline-none focus:ring-2 focus:ring-primary"
-                />
-                <div className="flex gap-1">
-                  <button
-                    type="button"
-                    onClick={handleSaveToken}
-                    className="flex-1 px-2 py-1 text-xs bg-primary text-primary-foreground rounded hover:bg-primary/90"
-                  >
-                    保存
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setShowTokenInput(false)}
-                    className="px-2 py-1 text-xs bg-surface-container-high text-on-surface rounded hover:bg-surface-container-highest"
-                  >
-                    取消
-                  </button>
-                </div>
-                <a
-                  href="https://console.tianditu.gov.cn/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs text-primary hover:underline block"
-                >
-                  → 申请天地图 Token
-                </a>
-              </div>
-            )}
-          </div>
-        )}
       </div>
     </div>,
     document.body,
   );
 }
 
-/** 工具：从 localStorage 读取上次使用的底图 ID，无则用默认 */
+/** 工具：从 localStorage 读取上次使用的底图 ID，无或已下线则用默认 */
 export function getInitialBasemapId(): string {
   const stored = getStoredBasemapId();
-  // 迁移：旧版本默认底图为 osm（部分网络不可达），视为「未主动选择」，升级为新默认
-  if (stored === 'osm') return DEFAULT_BASEMAP_ID;
-  return stored || DEFAULT_BASEMAP_ID;
+  if (stored && BUILTIN_BASEMAPS.some((basemap) => basemap.id === stored)) return stored;
+  return DEFAULT_BASEMAP_ID;
 }

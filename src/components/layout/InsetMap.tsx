@@ -12,9 +12,7 @@ import type { Layer, Symbol } from '../../types';
 import { getSymbolForGeometry } from '../../types';
 import {
   DEFAULT_BASEMAP_ID,
-  applyToken,
   getBasemapById,
-  getLabelLayerById,
 } from '../../utils/basemaps';
 import { renderDEMToImage } from '../../utils/demRenderer';
 import {
@@ -31,7 +29,6 @@ export interface InsetMapProps {
   zoom: number;
   basemapId?: string;
   basemapVisible?: boolean;
-  tiandituToken?: string;
   onViewChange: (center: [number, number], zoom: number) => void;
 }
 
@@ -95,14 +92,12 @@ export function InsetMap({
   zoom,
   basemapId,
   basemapVisible = true,
-  tiandituToken,
   onViewChange,
 }: InsetMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
   const basemapLayerRef = useRef<L.TileLayer | null>(null);
-  const labelsLayerRef = useRef<L.TileLayer | null>(null);
   const fastLineLayersRef = useRef<FastLineCanvasLayer[]>([]);
   const onViewChangeRef = useRef(onViewChange);
   onViewChangeRef.current = onViewChange;
@@ -149,7 +144,6 @@ export function InsetMap({
       mapRef.current = null;
       layerGroupRef.current = null;
       basemapLayerRef.current = null;
-      labelsLayerRef.current = null;
     };
     // 初始中心/缩放只用于首帧，后续由下方 effect 同步
   }, []);
@@ -165,7 +159,7 @@ export function InsetMap({
     }
   }, [center, zoom]);
 
-  // 底图与注记：跟随主界面当前底图，但仅在附图内部渲染
+  // 底图：跟随主界面当前底图，但仅在附图内部渲染
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -173,18 +167,14 @@ export function InsetMap({
       map.removeLayer(basemapLayerRef.current);
       basemapLayerRef.current = null;
     }
-    if (labelsLayerRef.current) {
-      map.removeLayer(labelsLayerRef.current);
-      labelsLayerRef.current = null;
-    }
     if (!basemapVisible) return;
     const basemap = getBasemapById(basemapId || DEFAULT_BASEMAP_ID) || getBasemapById(DEFAULT_BASEMAP_ID);
     if (!basemap || basemap.id === 'none') return;
-    const token = tiandituToken || '';
-    const tile = L.tileLayer(applyToken(basemap.url, token), {
+    const tile = L.tileLayer(basemap.url, {
       attribution: basemap.attribution,
       maxZoom: basemap.maxZoom ?? 19,
       minZoom: basemap.minZoom ?? 0,
+      maxNativeZoom: basemap.maxNativeZoom,
       subdomains: basemap.subdomains || 'abc',
       tileSize: basemap.tileSize ?? 256,
       noWrap: true,
@@ -195,22 +185,7 @@ export function InsetMap({
     tile.addTo(map);
     tile.bringToBack();
     basemapLayerRef.current = tile;
-
-    if (basemap.needsLabels && basemap.labelsLayerId) {
-      const labelSrc = getLabelLayerById(basemap.labelsLayerId);
-      if (labelSrc) {
-        const labels = L.tileLayer(applyToken(labelSrc.url, token), {
-          attribution: labelSrc.attribution,
-          maxZoom: labelSrc.maxZoom ?? 19,
-          subdomains: labelSrc.subdomains || 'abc',
-          noWrap: true,
-          pane: 'overlayPane',
-        });
-        labels.addTo(map);
-        labelsLayerRef.current = labels;
-      }
-    }
-  }, [basemapId, basemapVisible, tiandituToken]);
+  }, [basemapId, basemapVisible]);
 
   // 业务图层：矢量 / 栅格 / DEM，按小窗口自己的可见清单渲染
   useEffect(() => {

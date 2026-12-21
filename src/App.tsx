@@ -58,7 +58,7 @@ import { runOrchestrationAction } from './assistant/orchestrationActions';
 import { runToolAction } from './assistant/toolActions';
 import { runPlantSuitability } from './services/plantSuitabilityService';
 import { buildSlopeAspectLayers } from './services/terrainService';
-import { getBasemapById, getStoredTiandituToken } from './utils/basemaps';
+import { getBasemapById } from './utils/basemaps';
 import { useAppStore } from './hooks/useAppStore';
 import { loadFile } from './utils/dataLoader';
 import { suggestContourInterval } from './utils/demRenderer';
@@ -479,7 +479,6 @@ export default function App() {
   const [showCenterCrosshair, setShowCenterCrosshair] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [basemapId, setBasemapId] = useState<string>(() => getInitialBasemapId());
-  const [tiandituToken, setTiandituTokenState] = useState<string>(() => getStoredTiandituToken() || '');
 
   // 布局视图状态
   const [layoutOpen, setLayoutOpen] = useState(false);
@@ -2777,7 +2776,6 @@ export default function App() {
           zoomToLayerId={zoomToLayerId}
           basemapId={basemapId}
           basemapVisible={basemapVisible}
-          tiandituToken={tiandituToken}
           pointDrawStyle={store.pointDrawStyle}
           onFeatureCreated={handleFeatureCreated}
           onFeatureUpdated={handleFeatureUpdated}
@@ -2921,7 +2919,6 @@ export default function App() {
           open={basemapPickerOpen}
           currentBasemapId={basemapId}
           onBasemapChange={setBasemapId}
-          onTiandituTokenChange={setTiandituTokenState}
           onClose={() => setBasemapPickerOpen(false)}
         />
 
@@ -3349,7 +3346,6 @@ export default function App() {
             onApplySymbology={(layerId, symbology) => store.updateLayer(layerId, { symbology: symbology ?? undefined })}
             basemapId={basemapId}
             basemapVisible={basemapVisible}
-            tiandituToken={tiandituToken}
           />
         </LazyBoundary>
       )}

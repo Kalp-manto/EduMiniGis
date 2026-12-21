@@ -65,7 +65,6 @@ interface LayoutViewProps {
   /** 附图地图沿用当前底图 */
   basemapId?: string;
   basemapVisible?: boolean;
-  tiandituToken?: string;
 }
 
 const CORNER_STYLES: Record<CornerPos, React.CSSProperties> = {
@@ -289,7 +288,6 @@ export default function LayoutView({
   onApplySymbology,
   basemapId,
   basemapVisible,
-  tiandituToken,
 }: LayoutViewProps) {
   const paperRef = useRef<HTMLDivElement>(null);
   const mapSlotRef = useRef<HTMLDivElement>(null);
@@ -1012,7 +1010,7 @@ export default function LayoutView({
         metadata: { source: 'user' },
       });
     } catch {
-      alert('PNG 导出失败（在线底图可能存在跨域限制）。请使用"打印"功能，浏览器中可另存为 PDF/图片。');
+      alert('PNG 导出失败（在线卫星影像底图可能存在跨域限制）。请使用"打印"功能，浏览器中可另存为 PDF/图片。');
     } finally {
       setExporting(false);
     }
@@ -2334,7 +2332,6 @@ export default function LayoutView({
                     zoom={miniWindow.zoom}
                     basemapId={basemapId}
                     basemapVisible={basemapVisible}
-                    tiandituToken={tiandituToken}
                     onViewChange={(center, zoom) => patchMiniWindow({ center, zoom })}
                   />
                 </div>

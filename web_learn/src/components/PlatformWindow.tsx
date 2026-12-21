@@ -52,7 +52,7 @@ const SECTION_PRESETS: Record<string, SectionPreset> = {
         },
         label: '载入高程、地表覆盖、研究区、主河道线与情景点位（7 点）',
       },
-      { action: 'switch-basemap', slots: { basemapId: 'esri-imagery' }, label: '切换卫星影像底图' },
+      { action: 'switch-basemap', slots: { basemapId: 'nasa-landsat' }, label: '切换卫星影像底图' },
       {
         action: 'zoom-location',
         slots: { lat: 29.4725, lng: 119.2963, zoom: 13, regionName: '建德事故点' },
@@ -73,7 +73,7 @@ const SECTION_PRESETS: Record<string, SectionPreset> = {
         slots: { datasetIds: ['china-population-ai-test'] },
         label: '载入中国人口 AI 模拟测试数据（非真实统计）',
       },
-      { action: 'switch-basemap', slots: { basemapId: 'carto-light' }, label: '切换浅色底图' },
+      { action: 'switch-basemap', slots: { basemapId: 'nasa-blue-marble' }, label: '切换自然色卫星影像底图' },
       {
         action: 'zoom-location',
         slots: { lat: 35, lng: 105, zoom: 4, regionName: '中国全图' },
@@ -115,7 +115,7 @@ const SECTION_PRESETS: Record<string, SectionPreset> = {
         },
         label: '载入主河道、居民点、建成区、道路与洪水参考点',
       },
-      { action: 'switch-basemap', slots: { basemapId: 'esri-imagery' }, label: '切换卫星影像底图' },
+      { action: 'switch-basemap', slots: { basemapId: 'nasa-landsat' }, label: '切换卫星影像底图' },
       {
         action: 'zoom-location',
         slots: { lat: 29.57, lng: 103.75, zoom: 10, regionName: '乐山三江汇流' },
@@ -148,7 +148,7 @@ const SECTION_PRESETS: Record<string, SectionPreset> = {
         },
         label: '载入调查区边界、DEM、土地利用、模拟土壤类型与质地',
       },
-      { action: 'switch-basemap', slots: { basemapId: 'esri-imagery' }, label: '切换卫星影像底图' },
+      { action: 'switch-basemap', slots: { basemapId: 'nasa-landsat' }, label: '切换卫星影像底图' },
       {
         action: 'zoom-location',
         slots: { lat: 30.3828, lng: 119.5337, zoom: 11, regionName: '天目山山核桃调查区' },
@@ -181,7 +181,7 @@ const SECTION_PRESETS: Record<string, SectionPreset> = {
         },
         label: '载入研究区、候选地块、道路、地铁站、现有门店、需求点、居住区与限制区（OpenStreetMap 整理）',
       },
-      { action: 'switch-basemap', slots: { basemapId: 'carto-light' }, label: '切换浅色底图' },
+      { action: 'switch-basemap', slots: { basemapId: 'nasa-blue-marble' }, label: '切换自然色卫星影像底图' },
       {
         action: 'zoom-location',
         slots: { lat: 31.3012, lng: 121.5063, zoom: 14, regionName: '五角场—大学路片区' },

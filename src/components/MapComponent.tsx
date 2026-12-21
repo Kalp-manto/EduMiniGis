@@ -34,8 +34,6 @@ import { diagnosisBus, createThrottledEmit } from '../utils/diagnosisEventBus';
 import { renderDEMToImage, sampleElevation } from '../utils/demRenderer';
 import {
   getBasemapById,
-  getLabelLayerById,
-  applyToken,
   isImageryBasemap,
   DEFAULT_BASEMAP_ID,
 } from '../utils/basemaps';
@@ -286,7 +284,6 @@ interface MapComponentProps {
   basemapId?: string;
   /** 底图瓦片是否显示（顶栏「底图」单击开关；不影响底图类型记忆） */
   basemapVisible?: boolean;
-  tiandituToken?: string;
   /** 当前点绘制样式 id（点样式库） */
   pointDrawStyle?: string;
   /** 当前激活的子图层 ID（新绘制要素归属该子图层） */
@@ -418,7 +415,6 @@ export default function MapComponent({
   projectId,
   basemapId = DEFAULT_BASEMAP_ID,
   basemapVisible = true,
-  tiandituToken,
   pointDrawStyle = 'default',
   activeSubLayerId = null,
   onFeatureCreated,
@@ -478,9 +474,8 @@ export default function MapComponent({
     >
   >(new Map());
 
-  // 底图与注记图层
+  // 底图图层
   const basemapLayerRef = useRef<L.TileLayer | null>(null);
-  const labelsLayerRef = useRef<L.TileLayer | null>(null);
 
   // 编辑图层组 - 所有可编辑要素都在这里
   const drawnItemsRef = useRef<L.FeatureGroup>(new L.FeatureGroup());
@@ -1287,19 +1282,13 @@ export default function MapComponent({
     const basemap = getBasemapById(basemapId) || getBasemapById(DEFAULT_BASEMAP_ID);
     if (!basemap) return;
 
-    const token = tiandituToken || '';
-
     // 切换底图前校正视口尺寸：若此前尺寸缓存已过期，新底图也能立即铺满整个容器
     map.invalidateSize({ animate: false });
 
-    // 移除旧底图与注记
+    // 移除旧底图
     if (basemapLayerRef.current) {
       map.removeLayer(basemapLayerRef.current);
       basemapLayerRef.current = null;
-    }
-    if (labelsLayerRef.current) {
-      map.removeLayer(labelsLayerRef.current);
-      labelsLayerRef.current = null;
     }
     // 为画布添加/移除 basemap-imagery 类用于样式适配
     if (basemapId !== 'none' && (basemap.category === 'imagery')) {
@@ -1313,12 +1302,12 @@ export default function MapComponent({
       return;
     }
 
-    // 添加新底图
-    const url = applyToken(basemap.url, token);
-    const tileLayer = L.tileLayer(url, {
+    // 添加新底图（仅无行政界线的卫星影像）
+    const tileLayer = L.tileLayer(basemap.url, {
       attribution: basemap.attribution,
       maxZoom: basemap.maxZoom ?? 19,
       minZoom: basemap.minZoom ?? 0,
+      maxNativeZoom: basemap.maxNativeZoom,
       subdomains: basemap.subdomains || 'abc',
       tileSize: basemap.tileSize ?? 256,
       // 禁止经度方向世界副本平铺，避免缩小后出现多个水平拼接的重复影像
@@ -1335,31 +1324,13 @@ export default function MapComponent({
     tileLayer.bringToBack();
     basemapLayerRef.current = tileLayer;
 
-    // 影像底图叠加注记
-    if (basemap.needsLabels && basemap.labelsLayerId) {
-      const labelSrc = getLabelLayerById(basemap.labelsLayerId);
-      if (labelSrc) {
-        const labelUrl = applyToken(labelSrc.url, token);
-        const labelLayer = L.tileLayer(labelUrl, {
-          attribution: labelSrc.attribution,
-          maxZoom: labelSrc.maxZoom ?? 19,
-          subdomains: labelSrc.subdomains || 'abc',
-          noWrap: true,
-          pane: 'overlayPane',
-        });
-        retainPrevTilesWhileLoading(labelLayer);
-        labelLayer.addTo(map);
-        labelsLayerRef.current = labelLayer;
-      }
-    }
-
     // 影像模式下为容器加 class，便于矢量要素自动加深描边
     if (isImageryBasemap(basemap.id)) {
       mapRef.current?.classList.add('basemap-imagery');
     } else {
       mapRef.current?.classList.remove('basemap-imagery');
     }
-  }, [basemapId, basemapVisible, tiandituToken]);
+  }, [basemapId, basemapVisible]);
 
   // ========== 地图级经纬线（非布局视图也可开启） ==========
   const rebuildMapGraticule = useCallback(() => {
