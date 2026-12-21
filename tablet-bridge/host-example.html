@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>虚拟平板接收端 · 最小宿主示例</title>
+    <style>
+      :root {
+        --bg: #f5f6f2;
+        --panel: #ffffff;
+        --line: #dbe3d6;
+        --text: #1d2a1d;
+        --muted: #61705f;
+        --jade: #14532d;
+        --amber: #b7791f;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 14px/1.6 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif; }
+      .layout { display: flex; height: 100%; min-height: 0; }
+      .gis { flex: 1 1 auto; min-width: 0; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+      .gis iframe { flex: 1 1 auto; width: 100%; min-height: 0; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+      .tips { flex: 0 0 auto; border: 1px solid var(--line); background: #f7faf4; color: var(--muted); border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.6; }
+      .tips.warn { background: #fdf3e1; border-color: #e8cfa8; color: #8a5a12; }
+      .pad { width: 380px; flex: 0 0 auto; border-left: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; min-height: 0; }
+      .pad-head { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+      .pad-head h1 { margin: 0; font-size: 15px; }
+      .pad-head .status { margin-top: 4px; font-size: 12px; color: var(--muted); }
+      .pad-head .status.connected { color: var(--jade); }
+      .list { flex: 1 1 auto; overflow: auto; padding: 10px 14px 20px; }
+      .empty { color: var(--muted); font-size: 13px; padding: 20px 0; }
+      .item { border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+      .item-head { display: flex; align-items: center; gap: 8px; }
+      .tag { font-size: 11px; padding: 1px 8px; border-radius: 999px; background: #e8efe4; color: var(--jade); }
+      .tag.map { background: #fdf3e1; color: var(--amber); }
+      .item-title { flex: 1 1 auto; font-weight: 600; font-size: 13px; }
+      .del { border: 0; background: transparent; color: #b91c1c; cursor: pointer; font-size: 12px; }
+      .meta { color: var(--muted); font-size: 12px; margin-top: 4px; }
+      .score { font-size: 22px; font-weight: 700; color: var(--jade); margin-top: 6px; }
+      .comment { margin-top: 6px; font-size: 12px; color: #33402f; background: #f7faf4; border-left: 3px solid var(--jade); padding: 6px 8px; border-radius: 4px; white-space: pre-wrap; }
+      .thumb { width: 100%; border-radius: 8px; margin-top: 8px; border: 1px solid var(--line); }
+      .hint { margin-top: 6px; color: var(--muted); font-size: 11px; }
+      .sections { margin-top: 6px; font-size: 12px; color: #3a4738; }
+      .sections span { display: inline-block; margin-right: 10px; }
+      @media (max-width: 860px) { .layout { flex-direction: column; } .pad { width: 100%; height: 45%; border-left: 0; border-top: 1px solid var(--line); } .gis { height: 55%; } }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <section class="gis">
+        <div class="tips" id="tips">
+          使用方式：请通过本地 HTTP 服务打开本页，不要直接双击文件。例如在「适配代码」目录执行
+          <strong>python -m http.server 8090</strong>，再访问
+          <strong>http://localhost:8090/host-example.html</strong>。默认 GIS 地址为
+          http://localhost:5000/（需先启动 GIS 开发服务器），也可用
+          <strong>?gis=https://你的GIS地址</strong> 指定。
+        </div>
+        <iframe id="gis-frame" allow="fullscreen" title="GIS 平台"></iframe>
+      </section>
+      <aside class="pad">
+        <div class="pad-head">
+          <h1>虚拟平板 · 接收端示例</h1>
+          <div class="status" id="status">等待 GIS 平台就绪…</div>
+        </div>
+        <div class="list" id="list"><div class="empty">暂无数据。请在左侧 GIS 完成任务后，打开「学习诊断 → 🎯 情景评价」页签，或任务完成后的徽章页，点击「📤 导出到平板」；地图请在「布局视图」工具栏点击「📤 导出布局到平板」。</div></div>
+      </aside>
+    </div>
+
+    <!-- file:// 打开时浏览器会拦截 ESM 模块，给出明确提示 -->
+    <script>
+      if (location.protocol === 'file:') {
+        const tips = document.getElementById('tips');
+        if (tips) {
+          tips.classList.add('warn');
+          tips.textContent = '⚠ 当前以 file:// 方式打开：浏览器会拦截模块脚本，GIS 不会加载。请在「适配代码」目录执行 python -m http.server 8090，再访问 http://localhost:8090/host-example.html';
+        }
+      }
+    </script>
+
+    <!-- 说明：tabletReceiver.js 由 tabletReceiver.ts 编译得到（esbuild，ESM）。 -->
+    <script type="module">
+      import { createTabletReceiver } from './tabletReceiver.js';
+
+      const params = new URLSearchParams(location.search);
+      const gisUrl = params.get('gis') || 'http://localhost:5000/';
+      const frame = document.getElementById('gis-frame');
+      const listEl = document.getElementById('list');
+      const statusEl = document.getElementById('status');
+
+      frame.src = gisUrl;
+
+      const receiver = createTabletReceiver({
+        // 生产环境务必写死 GIS 平台的真实 origin，不要使用通配
+        allowedOrigins: [new URL(gisUrl, location.href).origin],
+        maxItems: 12,
+        onChange: () => render(),
+        onWarn: (msg) => console.warn('[host]', msg),
+      });
+
+      receiver.start();
+      // attachFrame 内部会注册 load 监听并在 iframe 已就绪时立即补发一次握手
+      receiver.attachFrame(frame);
+
+      function fmtTime(ts) {
+        const d = new Date(ts);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      }
+
+      async function render() {
+        const items = receiver.getItems();
+        statusEl.textContent = receiver.isConnected()
+          ? `已连接 GIS 平台 · 已接收 ${items.length} 条`
+          : '等待 GIS 平台就绪…';
+        statusEl.className = receiver.isConnected() ? 'status connected' : 'status';
+
+        if (!items.length) {
+          listEl.innerHTML = '<div class="empty">暂无数据。请在左侧 GIS 完成任务后，打开「学习诊断 → 🎯 情景评价」页签，或任务完成后的徽章页，点击「📤 导出到平板」；地图请在「布局视图」工具栏点击「📤 导出布局到平板」。</div>';
+          return;
+        }
+
+        listEl.textContent = '';
+        for (const item of items) {
+          const card = document.createElement('div');
+          card.className = 'item';
+
+          const head = document.createElement('div');
+          head.className = 'item-head';
+          const tag = document.createElement('span');
+          tag.className = item.kind === 'map' ? 'tag map' : 'tag';
+          tag.textContent = item.kind === 'map' ? '地图布局' : '情景评价';
+          const title = document.createElement('div');
+          title.className = 'item-title';
+          title.textContent = item.title;
+          const del = document.createElement('button');
+          del.className = 'del';
+          del.textContent = '删除';
+          del.onclick = async () => {
+            await receiver.removeItem(item.id);
+            render();
+          };
+          head.append(tag, title, del);
+          card.append(head);
+
+          const meta = document.createElement('div');
+          meta.className = 'meta';
+          meta.textContent = `接收时间：${fmtTime(item.receivedAt)}`;
+          card.append(meta);
+
+          const hint = document.createElement('div');
+          hint.className = 'hint';
+          hint.textContent = `消息 ID：${item.id}`;
+          card.append(hint);
+
+          if (item.kind === 'evaluation' && item.evaluation) {
+            const record = item.evaluation.record;
+            const score = document.createElement('div');
+            score.className = 'score';
+            score.textContent = record ? `${record.total} 分 · ${item.evaluation.labels?.grade ?? ''} · ${item.evaluation.labels?.tier ?? ''}` : '暂无完整评分';
+            card.append(score);
+
+            if (record) {
+              const sections = document.createElement('div');
+              sections.className = 'sections';
+              sections.innerHTML = record.sections
+                .map((s) => `<span>${s.label}：${s.score}/${s.max}</span>`)
+                .join('');
+              card.append(sections);
+
+              if (record.aiComment) {
+                const comment = document.createElement('div');
+                comment.className = 'comment';
+                comment.textContent = record.aiComment;
+                card.append(comment);
+              }
+
+              const behavior = document.createElement('div');
+              behavior.className = 'hint';
+              behavior.textContent = `答对 ${record.summary.questionsCorrect}/${record.summary.questionsTotal} · 耗时 ${Math.round(record.durationSec / 60)} 分钟 · 9 因子权重与区划统计已包含在负载中`;
+              card.append(behavior);
+            }
+          }
+
+          if (item.kind === 'map' && item.map) {
+            const dims = document.createElement('div');
+            dims.className = 'meta';
+            dims.textContent = `图片 ${item.map.width}×${item.map.height} · 图层 ${item.map.layers.length} 个`;
+            card.append(dims);
+
+            if (item.map.hasImage) {
+              const url = await receiver.getImage(item.id);
+              if (url) {
+                const img = document.createElement('img');
+                img.className = 'thumb';
+                img.alt = item.title;
+                img.src = url;
+                card.append(img);
+              }
+            }
+          }
+
+          listEl.append(card);
+        }
+      }
+
+      render();
+    </script>
+  </body>
+</html>

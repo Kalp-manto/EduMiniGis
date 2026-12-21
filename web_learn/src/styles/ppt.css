@@ -1,0 +1,393 @@
+/* ==========================================================================
+   PPT 版式（v3）
+   在 flow.css 之后加载，用同一套网格覆盖杂志式版式：
+   - 统一页边距、正文起始线与图区位置；
+   - 固定版式：纯文字页 / 图文左右分栏页 / 整图页 / 表格页；
+   - 插图一律按原始比例等比缩放，不裁切、不拉伸；
+   - 引文卡、思考题、活动卡、术语说明回到正文流，规整排版。
+   ========================================================================== */
+
+.flow {
+  --content: 1080px;
+  --page-pad: 40px;
+  --grid-gap: 32px;
+  --body-size: 18px;
+  --body-lh: 1.72;
+}
+
+.flow-doc {
+  max-width: calc(var(--content) + var(--page-pad) * 2);
+  padding: calc(var(--flow-top) + 16px) var(--page-pad) 104px;
+}
+
+.flow-body { display: block; width: 100%; }
+.flow-body .flow-row:last-child { margin-bottom: 0; }
+
+/* 小节之间用留白与细线分隔，不占整屏，正文自然接续 */
+.flow-article + .flow-article {
+  margin-top: 30px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* ------------------------------ 标题区 ------------------------------ */
+.flow-article-head {
+  grid-template-columns: 56px minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: start;
+  padding: 0 0 12px;
+  margin: 0 0 18px;
+  border-top: none;
+  border-bottom: 1px solid var(--line-soft);
+}
+.flow-article-head .flow-ordinal {
+  grid-column: 1;
+  text-align: left;
+  padding: 5px 0 0;
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.flow-article-meta { font-size: 10px; letter-spacing: 0.1em; margin: 0 0 4px; }
+.flow-article-head h3 { font-size: 26px; line-height: 1.35; }
+
+/* ------------------------------ 行与分栏 ------------------------------ */
+.flow-row { display: block; margin: 0 0 14px; }
+.flow-row.has-heading { margin-top: 8px; }
+.flow-row.is-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  column-gap: var(--grid-gap);
+  align-items: start;
+}
+.flow-split-text { min-width: 0; }
+.flow-split-text > *:last-child { margin-bottom: 0; }
+.flow-split-figure { min-width: 0; }
+
+/* ------------------------------ 字体层级 ------------------------------ */
+.flow-p {
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  margin: 0 0 12px;
+  text-align: justify;
+}
+.flow-lead {
+  font-size: 19px;
+  line-height: 1.72;
+  margin: 0 0 14px;
+  padding-left: 14px;
+  border-left: 3px solid var(--sec);
+}
+.flow-subheading {
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 16px 0 8px;
+  padding-left: 12px;
+}
+.flow-list { gap: 6px; margin: 0 0 12px; }
+.flow-list li { font-size: 17.5px; line-height: 1.76; }
+
+/* ------------------------------ 卡片：标题条 + 语义图标 + 对比底色 ------------------------------ */
+.flow-note,
+.flow-quote {
+  position: relative;
+  margin: 18px 0 20px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--sec) 26%, var(--line-soft));
+  border-left: 4px solid var(--sec);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--sec) 7%, rgba(255, 253, 248, 0.78));
+  box-shadow: 0 14px 30px -28px rgba(30, 33, 28, 0.55);
+}
+.flow-note-label,
+.flow-quote-tag {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 9px 18px;
+  border: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--sec) 20%, transparent);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--sec) 13%, rgba(255, 253, 248, 0.92));
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, var(--sec) 70%, #1e211c);
+}
+.flow-note-label::before,
+.flow-quote-tag::before {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  background: var(--sec);
+  content: "";
+}
+.flow-note.is-task { border-style: solid; }
+.flow-note.is-task .flow-note-label::before { width: 10px; height: 4px; }
+.flow-quote-tag::before { width: 3px; height: 11px; }
+.flow-note p {
+  margin: 0;
+  padding: 14px 18px 16px;
+  font-size: 16.5px;
+  line-height: 1.8;
+}
+.flow-quote blockquote {
+  margin: 0;
+  padding: 14px 18px 0;
+  font-size: 17.5px;
+  line-height: 1.8;
+  text-align: left;
+}
+.flow-quote cite {
+  margin: 0;
+  padding: 8px 18px 16px;
+  line-height: 1.5;
+}
+
+/* 侧栏里的卡片：同一结构，收一档字号 */
+.flow-note.is-aside .flow-note-label,
+.flow-quote.is-aside .flow-quote-tag { margin-bottom: 0; padding: 7px 14px; font-size: 11px; }
+.flow-note.is-aside p { padding: 11px 14px 13px; font-size: 13.5px; line-height: 1.85; }
+.flow-quote.is-aside blockquote { padding: 11px 14px 0; font-size: 15px; line-height: 1.85; }
+.flow-quote.is-aside cite { padding: 6px 14px 12px; font-size: 10.5px; }
+
+.flow-timeline li { padding-bottom: 10px; }
+.flow-timeline-title { font-size: 14.5px; }
+.flow-timeline-text { font-size: 13px; line-height: 1.65; }
+
+/* ------------------------------ 表格页 ------------------------------ */
+.flow-table-wrap { border-radius: 10px; }
+.flow-table-wrap table { font-size: 15px; line-height: 1.7; }
+.flow-table-wrap th,
+.flow-table-wrap td { padding: 8px 12px; }
+
+/* ------------------------------ 图区：等比缩放，不裁切不拉伸 ------------------------------ */
+.flow-row { --media-max: clamp(160px, 24vh, 240px); }
+.flow-row.is-split { --media-max: clamp(160px, 22vh, 220px); }
+.flow-row.is-pair,
+.flow-row.is-plate { --media-max: clamp(110px, 15vh, 150px); }
+
+.flow-figure { margin: 0; width: 100%; }
+.flow-figure-media,
+.flow-figure.is-main .flow-figure-media,
+.flow-figure.is-wide .flow-figure-media,
+.flow-figure.is-split .flow-figure-media,
+.flow-figure.is-bleed .flow-figure-media,
+.flow-figure.is-side .flow-figure-media,
+.flow-figure.is-plate .flow-figure-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  aspect-ratio: auto;
+  max-height: var(--fig-cap, var(--media-max));
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.flow-figure-media img,
+.flow-figure.is-main .flow-figure-media img,
+.flow-figure.is-wide .flow-figure-media img,
+.flow-figure.is-split .flow-figure-media img,
+.flow-figure.is-bleed .flow-figure-media img,
+.flow-figure.is-side .flow-figure-media img,
+.flow-figure.is-plate .flow-figure-media img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: var(--fig-cap, var(--media-max));
+  object-fit: contain;
+  border-radius: 10px;
+  background: #fff;
+  outline: 1px solid rgba(30, 33, 28, 0.1);
+  outline-offset: -1px;
+  box-shadow: 0 10px 24px -20px rgba(30, 33, 28, 0.5);
+}
+
+.flow-figure figcaption { padding: 8px 2px 0; }
+.flow-figure.is-side figcaption,
+.flow-figure.is-plate figcaption { padding-top: 6px; }
+.flow-figure.is-bleed figcaption { padding: 8px 2px 0; }
+.flow-figure-head { gap: 8px; }
+.flow-figure-title { font-size: 14px; }
+.flow-figure-src { font-size: 10px; }
+.flow-figure-caption {
+  font-size: 13.5px;
+  line-height: 1.7;
+  margin-top: 4px;
+  max-width: none;
+}
+.flow-figure.is-side .flow-figure-title,
+.flow-figure.is-plate .flow-figure-title { font-size: 12.5px; }
+.flow-figure.is-side .flow-figure-caption,
+.flow-figure.is-plate .flow-figure-caption { font-size: 12.5px; line-height: 1.65; }
+
+/* 并置与三联：同一套等宽栏 */
+.flow-pair { gap: 24px; }
+.flow-plate { gap: 20px; }
+
+/* 轮播：图在上、说明在下，保持整齐的图文版块 */
+.flow-carousel {
+  display: block;
+  margin: 0;
+}
+.flow-carousel-stage {
+  height: var(--fig-cap, clamp(170px, 22vh, 220px));
+  border-radius: 12px;
+}
+.flow-carousel-caption {
+  margin-top: 10px;
+  padding: 12px 16px;
+  border-radius: 10px;
+}
+.flow-carousel-hint { margin: 8px 0 0; padding-top: 8px; }
+
+/* 章末：四节回顾，让最后一屏有实内容，不做纯留白收尾 */
+.flow-end-recap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 18px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.flow-end-recap button {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: rgba(255, 253, 248, 0.72);
+  text-align: left;
+}
+.flow-end-recap button:hover { border-color: var(--accent); }
+.flow-end-recap-num {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--accent);
+}
+.flow-end-recap-body { display: flex; flex-direction: column; gap: 3px; }
+.flow-end-recap-title { font-size: 14.5px; font-weight: 600; line-height: 1.4; }
+.flow-end-recap-meta { font-size: 11px; line-height: 1.4; color: var(--ink-3); }
+
+/* ------------------------------ 响应式网格 ------------------------------ */
+@media (max-width: 1279px) {
+  .flow { --content: 1000px; --page-pad: 32px; }
+}
+@media (max-width: 1023px) {
+  .flow { --content: 100%; --page-pad: 28px; --body-size: 17px; --grid-gap: 20px; }
+  .flow-doc { padding-left: 56px; }
+  .flow-row.is-split { grid-template-columns: 1fr; }
+  .flow-plate { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .flow-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+/* 1000px 正文刚好铺满时，左侧平台条会压住首字，这里补出与窄屏一致的让位 */
+@media (min-width: 1024px) and (max-width: 1129px) {
+  .flow-doc { padding-left: 56px; }
+}
+@media (max-width: 640px) {
+  .flow {
+    --page-pad: 18px;
+    --body-size: 15px;
+    --body-lh: 1.6;
+    --grid-gap: 14px;
+  }
+  .flow-doc { padding-left: 56px; padding-right: 18px; }
+  .flow-article + .flow-article { margin-top: 22px; padding-top: 18px; }
+  .flow-note-label,
+  .flow-quote-tag { padding: 7px 14px; font-size: 11px; }
+  .flow-note p { padding: 11px 14px 13px; font-size: 15px; line-height: 1.72; }
+  .flow-quote blockquote { padding: 11px 14px 0; font-size: 16px; line-height: 1.72; }
+  .flow-quote cite { padding: 6px 14px 12px; }
+  .flow-article-head { padding-bottom: 8px; margin-bottom: 12px; }
+  .flow-article-meta { font-size: 9px; margin-bottom: 2px; }
+  .flow-article-head h3 { font-size: 22px; line-height: 1.3; }
+  .flow-p { margin-bottom: 8px; }
+  .flow-list li { font-size: 14.5px; line-height: 1.62; }
+  .flow-subheading { font-size: 17px; margin: 12px 0 6px; }
+  .flow-lead { font-size: 16.5px; line-height: 1.64; }
+  .flow-row.is-split { --media-max: 130px; }
+  /* 图版：窄屏单列、图注并排，三张图压到可与开篇正文同屏 */
+  .flow[data-cols='1'] .flow-plate,
+  .flow[data-cols='2'] .flow-plate { grid-template-columns: 1fr; gap: 8px; }
+  .flow-plate { grid-template-columns: 1fr; gap: 8px; }
+  .flow-plate .flow-figure {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    column-gap: 10px;
+    align-items: start;
+  }
+  .flow-plate .flow-figure .flow-figure-media,
+  .flow-plate .flow-figure .flow-figure-media img { max-height: 72px; }
+  .flow-plate figcaption { padding-top: 0; }
+  .flow-plate .flow-figure-src { display: none; }
+  .flow-plate .flow-figure-title { font-size: 10.5px; line-height: 1.35; }
+  .flow-plate .flow-figure-caption { font-size: 10px; line-height: 1.42; }
+  .flow-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .flow-figure-caption { font-size: 11.5px; line-height: 1.55; }
+  .flow-figure-title { font-size: 12px; }
+  .flow-end-recap { grid-template-columns: 1fr; gap: 8px; margin: 14px 0; }
+}
+
+/* 栏数状态：只让 split 用两栏，其它行一律单栏，避免旧版侧栏网格回潮 */
+.flow[data-cols='2'] .flow-row,
+.flow[data-cols='1'] .flow-row {
+  display: block;
+  grid-template-columns: none;
+}
+.flow[data-cols='2'] .flow-row.is-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+}
+.flow[data-cols='1'] .flow-row.is-split {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.flow[data-cols='2'] .flow-article-head {
+  grid-template-columns: 56px minmax(0, 1fr);
+}
+.flow[data-cols='1'] .flow-article-head {
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 0;
+}
+.flow[data-cols='2'] .flow-article-head .flow-ordinal {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: left;
+  padding: 5px 0 0;
+  font-size: 17px;
+}
+.flow[data-cols='2'] .flow-article-titles { grid-column: 2; grid-row: 1; }
+.flow[data-cols='1'] .flow-article-head .flow-ordinal {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: left;
+  padding: 0 0 4px;
+  font-size: 16px;
+}
+.flow[data-cols='1'] .flow-article-titles { grid-column: 1; grid-row: 2; }
+.flow[data-cols='2'] .flow-col-main,
+.flow[data-cols='1'] .flow-col-main {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+.flow[data-cols='2'] .flow-carousel,
+.flow[data-cols='1'] .flow-carousel {
+  display: block;
+}

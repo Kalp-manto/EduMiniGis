@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-label="植物适宜性区划结果卡示意标注图">
+  <rect width="960" height="600" fill="#eef4ec"/>
+  <rect x="44" y="36" width="872" height="528" rx="18" fill="#ffffff" stroke="#dbe6d8"/>
+  <rect x="44" y="36" width="872" height="86" rx="18" fill="#f7faf5"/>
+  <rect x="44" y="108" width="872" height="14" fill="#f7faf5"/>
+  <circle cx="88" cy="80" r="22" fill="#def7d9" stroke="#9fd49a"/>
+  <text x="88" y="87" font-size="19" text-anchor="middle" font-family="Segoe UI Emoji">🌿</text>
+  <text x="122" y="74" font-size="20" font-weight="700" fill="#14532d" font-family="Microsoft YaHei, PingFang SC, sans-serif">适宜性区划结果</text>
+  <text x="122" y="98" font-size="13" fill="#637061" font-family="Microsoft YaHei, PingFang SC, sans-serif">植物生态因子 / 适宜性区划 · 植物生态</text>
+  <text x="880" y="82" font-size="12" fill="#8a9a86" text-anchor="end" font-family="Microsoft YaHei, PingFang SC, sans-serif">结果解读卡（示意标注）</text>
+
+  <text x="68" y="164" font-size="13" font-weight="700" fill="#115e59" font-family="Microsoft YaHei, PingFang SC, sans-serif">① 我做了什么</text>
+  <text x="68" y="190" font-size="13" fill="#38443a" font-family="Microsoft YaHei, PingFang SC, sans-serif">5 个评价因子按模板权重加权，Jenks 分 5 级，并叠加土地利用掩膜。</text>
+  <rect x="68" y="204" width="196" height="26" rx="6" fill="#f5f8f2" stroke="#e2eadd"/>
+  <text x="78" y="222" font-size="11" fill="#38443a" font-family="Microsoft YaHei, PingFang SC, sans-serif">高程 · 坡度 · 坡向</text>
+  <rect x="272" y="204" width="196" height="26" rx="6" fill="#f5f8f2" stroke="#e2eadd"/>
+  <text x="282" y="222" font-size="11" fill="#38443a" font-family="Microsoft YaHei, PingFang SC, sans-serif">土壤类型 · 土壤质地</text>
+  <rect x="476" y="204" width="180" height="26" rx="6" fill="#f5f8f2" stroke="#e2eadd"/>
+  <text x="486" y="222" font-size="11" fill="#38443a" font-family="Microsoft YaHei, PingFang SC, sans-serif">权重来源：模板</text>
+  <rect x="664" y="204" width="216" height="26" rx="6" fill="#f5f8f2" stroke="#e2eadd"/>
+  <text x="674" y="222" font-size="11" fill="#38443a" font-family="Microsoft YaHei, PingFang SC, sans-serif">输出 200 × 200 网格</text>
+  <line x1="68" y1="246" x2="880" y2="246" stroke="#e5ece2" stroke-dasharray="4 4"/>
+
+  <text x="68" y="274" font-size="13" font-weight="700" fill="#115e59" font-family="Microsoft YaHei, PingFang SC, sans-serif">② 关键数字</text>
+  <rect x="68" y="286" width="180" height="56" rx="8" fill="#f7faf5" stroke="#e5ece2"/>
+  <text x="78" y="304" font-size="10" fill="#637061" font-family="Microsoft YaHei, PingFang SC, sans-serif">参与因子</text>
+  <text x="78" y="326" font-size="15" font-weight="700" fill="#14532d" font-family="Microsoft YaHei, PingFang SC, sans-serif">5 / 5</text>
+  <text x="78" y="339" font-size="9" fill="#9aa995" font-family="Microsoft YaHei, PingFang SC, sans-serif">少于 2 个不能区划</text>
+
+  <rect x="256" y="286" width="180" height="56" rx="8" fill="#f7faf5" stroke="#e5ece2"/>
+  <text x="266" y="304" font-size="10" fill="#637061" font-family="Microsoft YaHei, PingFang SC, sans-serif">分级方法</text>
+  <text x="266" y="326" font-size="15" font-weight="700" fill="#14532d" font-family="Microsoft YaHei, PingFang SC, sans-serif">Jenks · 5 级</text>
+  <text x="266" y="339" font-size="9" fill="#9aa995" font-family="Microsoft YaHei, PingFang SC, sans-serif">级数越大划分越细</text>
+
+  <rect x="444" y="286" width="204" height="56" rx="8" fill="#f7faf5" stroke="#e5ece2"/>
+  <text x="454" y="304" font-size="10" fill="#637061" font-family="Microsoft YaHei, PingFang SC, sans-serif">综合得分值域</text>
+  <text x="454" y="326" font-size="15" font-weight="700" fill="#14532d" font-family="Microsoft YaHei, PingFang SC, sans-serif">0.18 – 0.92</text>
+  <text x="454" y="339" font-size="9" fill="#9aa995" font-family="Microsoft YaHei, PingFang SC, sans-serif">加权归一化后</text>
+
+  <rect x="656" y="286" width="224" height="56" rx="8" fill="#fdf3e3" stroke="#e5d1ad"/>
+  <text x="666" y="304" font-size="10" fill="#8a5a2b" font-family="Microsoft YaHei, PingFang SC, sans-serif">土地利用掩膜剔除</text>
+  <text x="666" y="326" font-size="15" font-weight="700" fill="#8a5a2b" font-family="Microsoft YaHei, PingFang SC, sans-serif">18.3%</text>
+  <text x="666" y="339" font-size="9" fill="#a8814f" font-family="Microsoft YaHei, PingFang SC, sans-serif">超过 60% 需核对类别码</text>
+  <line x1="68" y1="360" x2="880" y2="360" stroke="#e5ece2" stroke-dasharray="4 4"/>
+
+  <text x="68" y="388" font-size="13" font-weight="700" fill="#115e59" font-family="Microsoft YaHei, PingFang SC, sans-serif">③ 各类面积占比</text>
+  <rect x="68" y="402" width="152" height="34" rx="7" fill="#eaf5e4" stroke="#cfe6c4"/>
+  <text x="76" y="424" font-size="11" fill="#14532d" font-family="Microsoft YaHei, PingFang SC, sans-serif">Ⅰ 最适宜 22.4%</text>
+  <rect x="228" y="402" width="152" height="34" rx="7" fill="#dff0d8" stroke="#c3e0b6"/>
+  <text x="236" y="424" font-size="11" fill="#14532d" font-family="Microsoft YaHei, PingFang SC, sans-serif">Ⅱ 适宜 31.6%</text>
+  <rect x="388" y="402" width="152" height="34" rx="7" fill="#f6efc9" stroke="#e4d79b"/>
+  <text x="396" y="424" font-size="11" fill="#6b5a12" font-family="Microsoft YaHei, PingFang SC, sans-serif">Ⅲ 一般 26.8%</text>
+  <rect x="548" y="402" width="152" height="34" rx="7" fill="#fbe7d2" stroke="#eccba6"/>
+  <text x="556" y="424" font-size="11" fill="#7c4a12" font-family="Microsoft YaHei, PingFang SC, sans-serif">Ⅳ 较差 12.5%</text>
+  <rect x="708" y="402" width="172" height="34" rx="7" fill="#f6dcd8" stroke="#e5b8b1"/>
+  <text x="716" y="424" font-size="11" fill="#7a2a1f" font-family="Microsoft YaHei, PingFang SC, sans-serif">Ⅴ 不适宜 6.7%</text>
+
+  <text x="68" y="470" font-size="13" font-weight="700" fill="#115e59" font-family="Microsoft YaHei, PingFang SC, sans-serif">④ 怎么看这张图</text>
+  <text x="68" y="492" font-size="11.5" fill="#4d5a4a" font-family="Microsoft YaHei, PingFang SC, sans-serif">· 先看参与因子与权重来源，再看值域与各类占比；占比过小的类别不要单独出图例。</text>
+  <rect x="68" y="506" width="812" height="30" rx="7" fill="#fdf6e8" stroke="#ecd9b4"/>
+  <rect x="68" y="506" width="3" height="30" fill="#b7791f"/>
+  <text x="80" y="526" font-size="11" fill="#7c4a12" font-family="Microsoft YaHei, PingFang SC, sans-serif">⚠️ 权重和不为 1 或因子缺失时，区划只能作相对比较，不能当绝对适宜性结论。</text>
+
+  <text x="68" y="558" font-size="12" font-weight="700" fill="#115e59" font-family="Microsoft YaHei, PingFang SC, sans-serif">下一步：分类统计 · 专题图 · 布局出图 · 方案对比</text>
+</svg>

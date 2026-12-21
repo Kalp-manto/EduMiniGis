@@ -1,0 +1,29 @@
+# Render 部署配置（Blueprint）
+# 使用方式：Render 控制台 → New + → Blueprint → 连接本仓库，Render 会自动读取此文件
+services:
+  - type: web
+    name: minigis
+    runtime: node
+    plan: free
+    branch: main
+    # 构建：项目 preinstall 强制 pnpm，故先启用 pnpm，再执行跨平台构建
+    buildCommand: npm i -g pnpm@9 && pnpm install --frozen-lockfile && pnpm build
+    # 启动：scripts/start.cjs 默认设置生产模式，并读取平台注入的 PORT
+    startCommand: pnpm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.20.0
+      # 生产模式；pnpm start 也会默认设置 NODE_ENV=production
+      - key: NODE_ENV
+        value: production
+      - key: LLM_BASE_URL
+        value: https://open.bigmodel.cn/api/paas/v4
+      # 单次上游调用超时（毫秒），可按需调低以尽快暴露超时故障
+      - key: LLM_TIMEOUT_MS
+        value: 60000
+      # 密钥不在仓库中出现，需在 Render 控制台首次部署时手动填入；
+      # 未填 / 填错时 /api/chat、/api/npc/chat 会返回 503 或带 code 的 SSE error，
+      # 可通过 /api/llm/health?probe=1 自检（不泄露密钥）
+      - key: LLM_API_KEY
+        sync: false

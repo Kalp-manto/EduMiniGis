@@ -1,0 +1,444 @@
+/* ==========================================================================
+   山核桃情景任务 · 教学站问答与同步进度组件
+   只服务 s8 的进度总览与问答卡，沿用蓝白几何主题的配色与圆角体系。
+   ========================================================================== */
+
+.hickory-overview,
+.hickory-question {
+  margin: 26px 0;
+  border: 1px solid color-mix(in srgb, var(--sec, var(--blue)) 22%, var(--line, #c9d7e6));
+  border-radius: 16px;
+  background:
+    linear-gradient(155deg, color-mix(in srgb, var(--sec, var(--blue)) 6%, #ffffff 94%), rgba(255, 255, 255, 0.88));
+  box-shadow: 0 18px 40px -36px rgba(23, 43, 77, 0.4);
+}
+
+/* ------------------------------ 进度总览 ------------------------------ */
+.hickory-overview {
+  padding: 20px 22px;
+}
+
+.hickory-overview-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.hickory-overview-kicker {
+  margin: 0 0 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--sec, var(--blue));
+}
+
+.hickory-overview-head h4 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink, #1f2a37);
+}
+
+.hickory-connection {
+  flex: 0 0 auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line, #c9d7e6);
+  background: #fff;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-3, #718398);
+  white-space: nowrap;
+}
+
+.hickory-connection.is-on {
+  border-color: color-mix(in srgb, var(--sec, var(--blue)) 35%, transparent);
+  background: color-mix(in srgb, var(--sec, var(--blue)) 10%, #fff);
+  color: var(--sec, var(--blue));
+}
+
+.hickory-overview-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.hickory-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft, #e1eaf3);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.hickory-stat > span {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-3, #718398);
+}
+
+.hickory-stat > strong {
+  font-family: var(--mono, "Bahnschrift", "Consolas", monospace);
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--sec, var(--blue));
+}
+
+.hickory-stat > strong em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-3, #718398);
+}
+
+.hickory-stat > strong.hickory-stat-text {
+  font-family: var(--sans, sans-serif);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.hickory-stat > small {
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: var(--ink-3, #718398);
+}
+
+.hickory-overview-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 6px 12px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.hickory-overview-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--line-soft, #e1eaf3);
+  background: rgba(255, 255, 255, 0.62);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-2, #46596d);
+}
+
+.hickory-overview-item.is-done {
+  border-color: color-mix(in srgb, var(--sec, var(--blue)) 30%, transparent);
+  background: color-mix(in srgb, var(--sec, var(--blue)) 8%, #fff);
+  color: var(--ink, #1f2a37);
+}
+
+.hickory-overview-item.is-tried {
+  border-color: color-mix(in srgb, #d97706 26%, transparent);
+  background: rgba(255, 251, 235, 0.8);
+}
+
+.hickory-overview-mark {
+  width: 16px;
+  flex: 0 0 auto;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-3, #718398);
+}
+
+.hickory-overview-item.is-done .hickory-overview-mark {
+  color: var(--sec, var(--blue));
+}
+
+.hickory-overview-item.is-tried .hickory-overview-mark {
+  color: #b45309;
+}
+
+.hickory-overview-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hickory-overview-state {
+  flex: 0 0 auto;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-3, #718398);
+}
+
+.hickory-overview-item.is-done .hickory-overview-state {
+  color: var(--sec, var(--blue));
+}
+
+.hickory-overview-item.is-tried .hickory-overview-state {
+  color: #b45309;
+}
+
+.hickory-overview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.hickory-overview-tip {
+  flex: 1 1 240px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--ink-3, #718398);
+}
+
+.hickory-btn-primary,
+.hickory-btn-ghost {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.hickory-btn-primary {
+  border: 1px solid var(--sec, var(--blue));
+  background: var(--sec, var(--blue));
+  color: #fff;
+}
+
+.hickory-btn-primary:hover {
+  background: color-mix(in srgb, var(--sec, var(--blue)) 84%, #000);
+}
+
+.hickory-btn-ghost {
+  border: 1px solid var(--line, #c9d7e6);
+  background: #fff;
+  color: var(--ink-2, #46596d);
+}
+
+.hickory-btn-ghost:hover {
+  border-color: color-mix(in srgb, var(--sec, var(--blue)) 35%, var(--line, #c9d7e6));
+  color: var(--sec, var(--blue));
+}
+
+.hickory-error {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  color: #b91c1c;
+}
+
+/* ------------------------------ 问答卡 ------------------------------ */
+.hickory-question {
+  padding: 18px 20px;
+  border-left: 4px solid color-mix(in srgb, var(--sec, var(--blue)) 68%, #fff);
+}
+
+.hickory-question.is-done {
+  border-color: color-mix(in srgb, var(--sec, var(--blue)) 36%, var(--line, #c9d7e6));
+  border-left-color: var(--sec, var(--blue));
+}
+
+.hickory-question.is-tried {
+  border-left-color: #d97706;
+}
+
+.hickory-question-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.hickory-question-kicker {
+  margin: 0 0 3px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--sec, var(--blue));
+}
+
+.hickory-question-head h4 {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink, #1f2a37);
+}
+
+.hickory-status {
+  flex: 0 0 auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line, #c9d7e6);
+  background: #fff;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-3, #718398);
+  white-space: nowrap;
+}
+
+.hickory-status.is-done {
+  border-color: color-mix(in srgb, var(--sec, var(--blue)) 35%, transparent);
+  background: color-mix(in srgb, var(--sec, var(--blue)) 10%, #fff);
+  color: var(--sec, var(--blue));
+}
+
+.hickory-status.is-tried {
+  border-color: #f3c98b;
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.hickory-question-text {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink, #1f2a37);
+  font-weight: 500;
+}
+
+.hickory-options {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.hickory-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line, #c9d7e6);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.86);
+  text-align: left;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-2, #46596d);
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+}
+
+.hickory-option:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--sec, var(--blue)) 46%, var(--line, #c9d7e6));
+  background: color-mix(in srgb, var(--sec, var(--blue)) 6%, #fff);
+}
+
+.hickory-option:disabled {
+  cursor: default;
+  opacity: 0.82;
+}
+
+.hickory-option-id {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--paper-deep, #eaf1f8);
+  color: var(--ink-3, #718398);
+  font-family: var(--mono, "Bahnschrift", "Consolas", monospace);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.hickory-option.is-correct {
+  border-color: color-mix(in srgb, var(--sec, var(--blue)) 55%, transparent);
+  background: color-mix(in srgb, var(--sec, var(--blue)) 10%, #fff);
+  color: var(--ink, #1f2a37);
+}
+
+.hickory-option.is-correct .hickory-option-id {
+  background: var(--sec, var(--blue));
+  color: #fff;
+}
+
+.hickory-option.is-wrong {
+  border-color: #f1b3b3;
+  background: #fef2f2;
+  color: #7f1d1d;
+}
+
+.hickory-option.is-wrong .hickory-option-id {
+  background: #dc2626;
+  color: #fff;
+}
+
+.hickory-option.is-chosen {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sec, var(--blue)) 22%, transparent);
+}
+
+.hickory-feedback {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line-soft, #e1eaf3);
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--ink-2, #46596d);
+}
+
+.hickory-feedback p {
+  margin: 0;
+}
+
+.hickory-feedback.is-best {
+  border-color: color-mix(in srgb, var(--sec, var(--blue)) 28%, transparent);
+  background: color-mix(in srgb, var(--sec, var(--blue)) 6%, #fff);
+}
+
+.hickory-feedback.is-partial {
+  border-color: #f3c98b;
+  background: #fffbeb;
+}
+
+.hickory-feedback.is-wrong {
+  border-color: #f1b3b3;
+  background: #fef2f2;
+}
+
+.hickory-feedback-praise {
+  margin-top: 6px !important;
+  font-weight: 600;
+  color: var(--sec, var(--blue));
+}
+
+.hickory-feedback-tip {
+  margin-top: 5px !important;
+  font-size: 11.5px;
+  color: var(--ink-3, #718398);
+}
+
+.hickory-sync-line {
+  margin-top: 7px !important;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line-soft, #e1eaf3);
+  font-size: 10.5px;
+  color: var(--ink-3, #718398);
+}
+
+.hickory-hint {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--ink-3, #718398);
+}
+
+@media (max-width: 720px) {
+  .hickory-overview,
+  .hickory-question {
+    padding: 14px 14px;
+  }
+
+  .hickory-overview-head,
+  .hickory-question-head {
+    flex-direction: column;
+    gap: 6px;
+  }
+}

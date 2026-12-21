@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-label="坡度与坡向结果卡示意标注图">
+  <rect width="960" height="600" fill="#eef4ec"/>
+  <rect x="44" y="36" width="872" height="528" rx="18" fill="#ffffff" stroke="#dbe6d8"/>
+  <rect x="44" y="36" width="872" height="86" rx="18" fill="#f7faf5"/>
+  <rect x="44" y="108" width="872" height="14" fill="#f7faf5"/>
+  <circle cx="88" cy="80" r="22" fill="#f6e7c8" stroke="#e0c185"/>
+  <text x="88" y="87" font-size="19" text-anchor="middle" font-family="Segoe UI Emoji">⛰️</text>
+  <text x="122" y="74" font-size="20" font-weight="700" fill="#14532d" font-family="Microsoft YaHei, PingFang SC, sans-serif">坡度结果</text>
+  <text x="122" y="98" font-size="13" fill="#637061" font-family="Microsoft YaHei, PingFang SC, sans-serif">坡度 / 坡向 · DEM 与地形</text>
+  <text x="880" y="82" font-size="12" fill="#8a9a86" text-anchor="end" font-family="Microsoft YaHei, PingFang SC, sans-serif">结果解读卡（示意标注）</text>
+
+  <text x="68" y="164" font-size="13" font-weight="700" fill="#115e59" font-family="Microsoft YaHei, PingFang SC, sans-serif">① 我做了什么</text>
+  <text x="68" y="190" font-size="13" fill="#38443a" font-family="Microsoft YaHei, PingFang SC, sans-serif">用 Horn 3×3 差分逐像元计算坡度，输出为度数。</text>
+  <rect x="68" y="204" width="212" height="26" rx="6" fill="#f5f8f2" stroke="#e2eadd"/>
+  <text x="78" y="222" font-size="11" fill="#38443a" font-family="Microsoft YaHei, PingFang SC, sans-serif">DEM 200 × 200</text>
+  <rect x="288" y="204" width="212" height="26" rx="6" fill="#f5f8f2" stroke="#e2eadd"/>
+  <text x="298" y="222" font-size="11" fill="#38443a" font-family="Microsoft YaHei, PingFang SC, sans-serif">像元 220.7 × 276.4 m</text>
+  <rect x="508" y="204" width="180" height="26" rx="6" fill="#f5f8f2" stroke="#e2eadd"/>
+  <text x="518" y="222" font-size="11" fill="#38443a" font-family="Microsoft YaHei, PingFang SC, sans-serif">单位：度</text>
+  <rect x="696" y="204" width="184" height="26" rx="6" fill="#f5f8f2" stroke="#e2eadd"/>
+  <text x="706" y="222" font-size="11" fill="#38443a" font-family="Microsoft YaHei, PingFang SC, sans-serif">有效像元 39,680</text>
+  <line x1="68" y1="246" x2="880" y2="246" stroke="#e5ece2" stroke-dasharray="4 4"/>
+
+  <text x="68" y="274" font-size="13" font-weight="700" fill="#115e59" font-family="Microsoft YaHei, PingFang SC, sans-serif">② 关键数字</text>
+  <rect x="68" y="286" width="196" height="56" rx="8" fill="#f7faf5" stroke="#e5ece2"/>
+  <text x="78" y="304" font-size="10" fill="#637061" font-family="Microsoft YaHei, PingFang SC, sans-serif">平均坡度</text>
+  <text x="78" y="326" font-size="15" font-weight="700" fill="#14532d" font-family="Microsoft YaHei, PingFang SC, sans-serif">18.6°</text>
+  <text x="78" y="339" font-size="9" fill="#9aa995" font-family="Microsoft YaHei, PingFang SC, sans-serif">整体陡缓基准</text>
+
+  <rect x="272" y="286" width="196" height="56" rx="8" fill="#f7faf5" stroke="#e5ece2"/>
+  <text x="282" y="304" font-size="10" fill="#637061" font-family="Microsoft YaHei, PingFang SC, sans-serif">中位数坡度</text>
+  <text x="282" y="326" font-size="15" font-weight="700" fill="#14532d" font-family="Microsoft YaHei, PingFang SC, sans-serif">17.2°</text>
+  <text x="282" y="339" font-size="9" fill="#9aa995" font-family="Microsoft YaHei, PingFang SC, sans-serif">比均值更抗极端值</text>
+
+  <rect x="476" y="286" width="196" height="56" rx="8" fill="#f7faf5" stroke="#e5ece2"/>
+  <text x="486" y="304" font-size="10" fill="#637061" font-family="Microsoft YaHei, PingFang SC, sans-serif">最大坡度</text>
+  <text x="486" y="326" font-size="15" font-weight="700" fill="#14532d" font-family="Microsoft YaHei, PingFang SC, sans-serif">61.3°</text>
+  <text x="486" y="339" font-size="9" fill="#9aa995" font-family="Microsoft YaHei, PingFang SC, sans-serif">陡崖或边缘差分</text>
+
+  <rect x="680" y="286" width="200" height="56" rx="8" fill="#fdf3e3" stroke="#e5d1ad"/>
+  <text x="690" y="304" font-size="10" fill="#8a5a2b" font-family="Microsoft YaHei, PingFang SC, sans-serif">无效像元占比</text>
+  <text x="690" y="326" font-size="15" font-weight="700" fill="#8a5a2b" font-family="Microsoft YaHei, PingFang SC, sans-serif">0.8%</text>
+  <text x="690" y="339" font-size="9" fill="#a8814f" font-family="Microsoft YaHei, PingFang SC, sans-serif">边缘 NoData 与首末行</text>
+  <line x1="68" y1="360" x2="880" y2="360" stroke="#e5ece2" stroke-dasharray="4 4"/>
+
+  <text x="68" y="388" font-size="13" font-weight="700" fill="#115e59" font-family="Microsoft YaHei, PingFang SC, sans-serif">③ 怎么看这张图</text>
+  <text x="68" y="410" font-size="11.5" fill="#4d5a4a" font-family="Microsoft YaHei, PingFang SC, sans-serif">· 坡度只表示局部倾斜，不表示坡面长度；百分比单位在陡坡上增长更快，不要混用。</text>
+  <text x="68" y="430" font-size="11.5" fill="#4d5a4a" font-family="Microsoft YaHei, PingFang SC, sans-serif">· 边缘一圈是差分缺失区，统计与出图时应扣除；最大坡度常由 DEM 噪声抬高。</text>
+  <rect x="68" y="444" width="812" height="30" rx="7" fill="#fdf6e8" stroke="#ecd9b4"/>
+  <rect x="68" y="444" width="3" height="30" fill="#b7791f"/>
+  <text x="80" y="464" font-size="11" fill="#7c4a12" font-family="Microsoft YaHei, PingFang SC, sans-serif">⚠️ 像元尺寸决定坡度精度：像元越大，坡度被平滑，陡坡会被低估。</text>
+
+  <text x="68" y="498" font-size="13" font-weight="700" fill="#115e59" font-family="Microsoft YaHei, PingFang SC, sans-serif">坡向卡片补充</text>
+  <text x="68" y="520" font-size="11.5" fill="#4d5a4a" font-family="Microsoft YaHei, PingFang SC, sans-serif">· 主导坡向：西南（占比 21.4%）；平缓像元占比 4.9%，接近全平时应只看坡度。</text>
+
+  <text x="68" y="556" font-size="12" font-weight="700" fill="#115e59" font-family="Microsoft YaHei, PingFang SC, sans-serif">④ 下一步：坡度分级 · 适宜性因子 · 山体阴影底图 · 水文流向</text>
+  <rect x="708" y="538" width="172" height="30" rx="7" fill="#f2f8f6" stroke="#b9d9d2"/>
+  <text x="794" y="558" font-size="11" fill="#115e59" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif">📖 打开指南第 13 章</text>
+</svg>

@@ -1,0 +1,98 @@
+{
+  "name": "minigis-web",
+  "version": "1.0.0",
+  "private": false,
+  "description": "浏览器端轻量 GIS 地图编辑器与地理教学案例，基于 React、Leaflet、Vite 和 Express",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kalp-manto/EduMiniGis.git"
+  },
+  "homepage": "https://github.com/Kalp-manto/EduMiniGis#readme",
+  "bugs": {
+    "url": "https://github.com/Kalp-manto/EduMiniGis/issues"
+  },
+  "keywords": [
+    "gis",
+    "leaflet",
+    "geospatial",
+    "education",
+    "react",
+    "vite"
+  ],
+  "scripts": {
+    "dev": "tsx server/server.ts",
+    "dev:vite": "vite",
+    "build": "pnpm run build:client && pnpm run build:server",
+    "build:client": "vite build",
+    "build:server": "tsup server/server.ts --format cjs --platform node --target node20 --outDir dist-server --no-splitting --no-minify --external vite",
+    "build:serverless": "esbuild server/api-entry.ts --bundle --platform=node --format=esm --target=node20 --external:express --outfile=api/[[default]].js",
+    "preinstall": "npx only-allow pnpm",
+    "lint": "eslint src server tablet-bridge",
+    "lint:build": "eslint src server tablet-bridge --quiet",
+    "start": "node scripts/start.cjs",
+    "ts-check": "tsc -p tsconfig.json",
+    "validate": "pnpm run ts-check && pnpm run lint:build"
+  },
+  "dependencies": {
+    "@tmcw/togeojson": "^7.1.2",
+    "@turf/turf": "^7.3.4",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "geojson": "^0.5.0",
+    "georaster": "^1.6.0",
+    "html2canvas": "^1.4.1",
+    "jszip": "^3.10.2",
+    "leaflet": "^1.9.4",
+    "leaflet-draw": "^1.0.4",
+    "maplibre-gl": "^5.22.0",
+    "proj4": "^2.20.9",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "shpjs": "^6.2.0",
+    "simple-statistics": "^8.0.0",
+    "three": "0.186.0",
+    "topojson-client": "^3.1.0",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@types/express": "^5.0.0",
+    "@types/geojson": "^7946.0.16",
+    "@types/leaflet": "^1.9.21",
+    "@types/leaflet-draw": "^1.0.13",
+    "@types/node": "^22.10.5",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "0.186.0",
+    "@vitejs/plugin-react-swc": "^4.3.0",
+    "autoprefixer": "^10.4.20",
+    "esbuild": "^0.24.2",
+    "eslint": "^9",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "geotiff": "2",
+    "globals": "^16.5.0",
+    "only-allow": "^1.2.2",
+    "playwright": "1.63.0",
+    "pngjs": "7",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8",
+    "vite": "^7.2.4"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=20.19.0",
+    "pnpm": ">=9.0.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "esbuild": "^0.27.2",
+      "is-generator-function": "1.0.10"
+    }
+  }
+}

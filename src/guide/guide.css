@@ -1,0 +1,619 @@
+/* 使用指南弹窗样式：沿用项目墨绿 + 青玉 + 琥珀配色，全部类名以 guide- 前缀隔离 */
+.guide-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(12, 26, 16, 0.55);
+  backdrop-filter: blur(6px);
+  animation: guide-fade-in 180ms ease-out;
+}
+
+.guide-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(1120px, calc(100vw - 32px));
+  height: min(88vh, 880px);
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+  background: #fbfcf8;
+  border: 1px solid #c8d2c4;
+  border-radius: 18px;
+  box-shadow: 0 30px 70px rgba(12, 28, 16, 0.32);
+  animation: guide-pop-in 200ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.guide-dialog::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, #b7791f 0%, #d8a94a 42%, #0f766e 100%);
+  z-index: 2;
+}
+
+/* ---------- 头部 ---------- */
+.guide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px 16px;
+  background: linear-gradient(180deg, #fbfcf8 0%, #edf2ea 100%);
+  border-bottom: 1px solid #dbe6d8;
+  flex: 0 0 auto;
+}
+
+.guide-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.guide-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  font-size: 21px;
+  border-radius: 12px;
+  color: #6b4510;
+  background: linear-gradient(145deg, #f6e7c8 0%, #ecd4a0 100%);
+  border: 1px solid #e0c185;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.guide-brand h2 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #14532d;
+}
+
+.guide-brand p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #637061;
+}
+
+.guide-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+.guide-count {
+  padding: 4px 10px;
+  font-size: 11.5px;
+  color: #8a5a2b;
+  background: #f1e5d7;
+  border: 1px solid #e3cfb3;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.guide-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  font-size: 17px;
+  line-height: 1;
+  color: #14532d;
+  background: #fbfcf8;
+  border: 1px solid #c8d2c4;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.guide-close:hover {
+  color: #ffffff;
+  background: #14532d;
+  border-color: #14532d;
+}
+
+/* ---------- 主体 ---------- */
+.guide-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* 左侧章节导航 */
+.guide-nav {
+  flex: 0 0 232px;
+  padding: 12px 10px 16px;
+  overflow-y: auto;
+  background: #f5f8f2;
+  border-right: 1px solid #dbe6d8;
+}
+
+.guide-nav-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 9px 10px 9px 12px;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.guide-nav-item:hover {
+  background: #edf2ea;
+}
+
+.guide-nav-item.is-active {
+  background: #e2efeb;
+  border-color: #b9d9d2;
+  box-shadow: inset 3px 0 0 #0f766e;
+}
+
+.guide-nav-icon {
+  flex: 0 0 auto;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.guide-nav-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.guide-nav-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #182218;
+}
+
+.guide-nav-item.is-active .guide-nav-title {
+  color: #115e59;
+}
+
+.guide-nav-sub {
+  display: none;
+}
+
+.guide-nav-num {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding-top: 1px;
+  font-family: 'Consolas', 'Menlo', monospace;
+  font-size: 10.5px;
+  color: #a58a5e;
+}
+
+.guide-nav-item.is-active .guide-nav-num {
+  color: #0f766e;
+}
+
+/* 右侧内容 */
+.guide-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fbfcf8;
+}
+
+.guide-chapter {
+  padding: 24px 30px 28px;
+  animation: guide-fade-in 220ms ease-out;
+}
+
+.guide-chapter-head {
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e5ece2;
+}
+
+.guide-chapter-index {
+  display: inline-block;
+  margin-bottom: 7px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #8a5a2b;
+  background: #f1e5d7;
+  border-radius: 6px;
+}
+
+.guide-chapter-head h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #14532d;
+}
+
+.guide-chapter-head p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #637061;
+}
+
+/* 步骤 */
+.guide-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.guide-step {
+  display: flex;
+  gap: 12px;
+  padding: 11px 14px;
+  background: #ffffff;
+  border: 1px solid #e2eadd;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(22, 42, 25, 0.04);
+}
+
+.guide-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #8a5a2b;
+  background: #f6ead9;
+  border: 1px solid #e5d1ad;
+  border-radius: 50%;
+}
+
+.guide-step-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #182218;
+}
+
+.guide-step-detail {
+  margin-top: 3px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #4d5a4a;
+}
+
+/* 截图 */
+.guide-figure {
+  margin: 16px 0 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #dbe6d8;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(22, 42, 25, 0.08);
+}
+
+.guide-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #edf2ea;
+}
+
+.guide-figure figcaption {
+  padding: 8px 12px 9px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #637061;
+  background: #f5f8f2;
+  border-top: 1px solid #e5ece2;
+}
+
+/* 工具选择判断表 */
+.guide-table-wrap {
+  margin-top: 14px;
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid #dbe6d8;
+  border-radius: 10px;
+}
+
+.guide-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+
+.guide-table th {
+  padding: 7px 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #14532d;
+  text-align: left;
+  white-space: nowrap;
+  background: #f5f8f2;
+  border-bottom: 1px solid #e2eadd;
+}
+
+.guide-table td {
+  padding: 7px 10px;
+  line-height: 1.6;
+  color: #4d5a4a;
+  border-bottom: 1px dashed #e5ece2;
+}
+
+.guide-table tr:last-child td {
+  border-bottom: none;
+}
+
+.guide-table__action {
+  width: 62px;
+  text-align: right;
+}
+
+/* 指南内「去打开该工具」 */
+.guide-tool-btn {
+  margin-top: 6px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #115e59;
+  background: #f2f8f6;
+  border: 1px solid #b9d9d2;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.guide-tool-btn:hover {
+  color: #ffffff;
+  background: #0f766e;
+  border-color: #0f766e;
+}
+
+.guide-table__action .guide-tool-btn {
+  margin-top: 0;
+}
+
+/* 提示 */
+.guide-tip {
+  display: flex;
+  gap: 9px;
+  margin-top: 16px;
+  padding: 11px 14px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #14532d;
+  background: #eaf3ec;
+  border: 1px solid #cfe2d5;
+  border-left: 3px solid #0f766e;
+  border-radius: 10px;
+}
+
+.guide-tip span {
+  flex: 0 0 auto;
+}
+
+/* 翻页 */
+.guide-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed #dbe6d8;
+}
+
+.guide-pager button {
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #14532d;
+  background: #ffffff;
+  border: 1px solid #c8d2c4;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.guide-pager button:hover:not(:disabled) {
+  color: #ffffff;
+  background: #0f766e;
+  border-color: #0f766e;
+}
+
+.guide-pager button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.guide-pager span {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: #8a9a86;
+}
+
+/* 滚动条 */
+.guide-content::-webkit-scrollbar,
+.guide-nav::-webkit-scrollbar {
+  width: 8px;
+}
+
+.guide-content::-webkit-scrollbar-thumb,
+.guide-nav::-webkit-scrollbar-thumb {
+  background: #c8d2c4;
+  border-radius: 8px;
+}
+
+.guide-content::-webkit-scrollbar-thumb:hover,
+.guide-nav::-webkit-scrollbar-thumb:hover {
+  background: #9aa995;
+}
+
+/* ---------- 窄屏 / iframe 自适应 ---------- */
+@media (max-width: 900px) {
+  .guide-overlay {
+    padding: 10px;
+  }
+
+  .guide-dialog {
+    width: calc(100vw - 20px);
+    height: calc(100dvh - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+
+  .guide-header {
+    padding: 13px 16px 12px;
+  }
+
+  .guide-logo {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+
+  .guide-brand h2 {
+    font-size: 16px;
+  }
+
+  .guide-brand p {
+    font-size: 11px;
+  }
+
+  .guide-count {
+    display: none;
+  }
+
+  .guide-body {
+    flex-direction: column;
+  }
+
+  .guide-nav {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    padding: 8px 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-right: none;
+    border-bottom: 1px solid #dbe6d8;
+  }
+
+  .guide-nav-item {
+    width: auto;
+    min-width: max-content;
+    margin-bottom: 0;
+    padding: 7px 11px;
+    border-radius: 8px;
+  }
+
+  .guide-nav-item.is-active {
+    box-shadow: inset 0 -3px 0 #0f766e;
+  }
+
+  .guide-nav-text {
+    flex: 0 0 auto;
+  }
+
+  .guide-nav-num {
+    display: none;
+  }
+
+  .guide-nav-title {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .guide-chapter {
+    padding: 16px 16px 22px;
+  }
+
+  .guide-chapter-head h3 {
+    font-size: 17px;
+  }
+
+  .guide-chapter-head p {
+    font-size: 12px;
+  }
+
+  .guide-step {
+    padding: 10px 12px;
+  }
+
+  .guide-step-detail {
+    font-size: 12px;
+  }
+
+  .guide-figure {
+    margin-top: 12px;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .guide-brand p {
+    display: none;
+  }
+
+  .guide-table {
+    min-width: 420px;
+    font-size: 11px;
+  }
+
+  .guide-chapter-head h3 {
+    font-size: 16px;
+  }
+
+  .guide-step-title {
+    font-size: 12.5px;
+  }
+
+  .guide-pager button {
+    padding: 6px 10px;
+    font-size: 11.5px;
+  }
+}
+
+@keyframes guide-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes guide-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

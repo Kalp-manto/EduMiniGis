@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.tif binary
+*.tiff binary
+*.f32 binary
+*.geojson text eol=lf
+*.json text eol=lf
+*.svg text eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf

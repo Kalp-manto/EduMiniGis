@@ -1,0 +1,511 @@
+/* 「学习系统 → 结果分析」：时间轴 + 筛选工具栏（与诊断面板浅色主题一致） */
+.analysis-history {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: #ffffff;
+  color: #1f2937;
+}
+
+.analysis-history__toolbar {
+  flex: 0 0 auto;
+  padding: 10px 12px;
+  background: #f7faf5;
+  border-bottom: 1px solid #e2eadd;
+}
+
+.analysis-history__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.analysis-history__stat {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #374151;
+  background: #ffffff;
+  border: 1px solid #dbe6d8;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.analysis-history__stat.is-success {
+  color: #15803d;
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.analysis-history__stat.is-failure {
+  color: #b42318;
+  background: #fdf4f2;
+  border-color: #f0d0c8;
+}
+
+.analysis-history__stat.is-total {
+  color: #115e59;
+  background: #f2f8f6;
+  border-color: #b9d9d2;
+}
+
+.analysis-history__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.analysis-history__select,
+.analysis-history__search {
+  min-width: 0;
+  padding: 4px 7px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: #1f2937;
+  background: #ffffff;
+  border: 1px solid #dbe6d8;
+  border-radius: 7px;
+  outline: none;
+}
+
+.analysis-history__select {
+  flex: 1 1 108px;
+  max-width: 160px;
+}
+
+.analysis-history__search {
+  flex: 2 1 160px;
+}
+
+.analysis-history__select:focus-visible,
+.analysis-history__search:focus-visible {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.16);
+}
+
+.analysis-history__action {
+  flex: 0 0 auto;
+  padding: 4px 9px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: #115e59;
+  background: #ffffff;
+  border: 1px solid #b9d9d2;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.analysis-history__action:hover:not(:disabled),
+.analysis-history__action:focus-visible:not(:disabled) {
+  color: #ffffff;
+  background: #0f766e;
+  border-color: #0f766e;
+  outline: none;
+}
+
+.analysis-history__action.is-primary {
+  color: #ffffff;
+  background: #0f766e;
+  border-color: #0f766e;
+}
+
+.analysis-history__action.is-primary:hover:not(:disabled),
+.analysis-history__action.is-primary:focus-visible:not(:disabled) {
+  background: #115e59;
+  border-color: #115e59;
+}
+
+.analysis-history__action.is-danger {
+  color: #b42318;
+  border-color: #e8bdb4;
+  background: #ffffff;
+}
+
+.analysis-history__action.is-danger:hover:not(:disabled),
+.analysis-history__action.is-danger:focus-visible:not(:disabled) {
+  color: #ffffff;
+  background: #b42318;
+  border-color: #b42318;
+}
+
+.analysis-history__action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.analysis-history__hint {
+  margin: 7px 0 0;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #8a9a86;
+}
+
+.analysis-history__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+/* ---------- 时间轴 ---------- */
+.analysis-history__group + .analysis-history__group {
+  margin-top: 6px;
+}
+
+.analysis-history__group-label {
+  position: sticky;
+  top: -12px;
+  z-index: 1;
+  display: inline-block;
+  margin: 2px 0 8px;
+  padding: 1px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #115e59;
+  background: #eef4ec;
+  border: 1px solid #dbe6d8;
+  border-radius: 999px;
+}
+
+.analysis-history__row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+
+.analysis-history__rail {
+  position: relative;
+  flex: 0 0 14px;
+  width: 14px;
+}
+
+.analysis-history__rail::after {
+  content: '';
+  position: absolute;
+  top: 16px;
+  bottom: -6px;
+  left: 6px;
+  width: 2px;
+  background: #dbe6d8;
+}
+
+.analysis-history__row:last-child .analysis-history__rail::after {
+  display: none;
+}
+
+.analysis-history__dot {
+  position: absolute;
+  top: 10px;
+  left: 1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #dbe6d8;
+}
+
+.analysis-history__dot.is-success {
+  background: #0f766e;
+}
+
+.analysis-history__dot.is-failure {
+  background: #b42318;
+}
+
+.analysis-history__card {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-bottom: 8px;
+  background: #ffffff;
+  border: 1px solid #e2eadd;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.analysis-history__row.is-open .analysis-history__card {
+  border-color: #b9d9d2;
+  box-shadow: 0 3px 10px rgba(22, 42, 25, 0.06);
+}
+
+.analysis-history__summary {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.analysis-history__summary:hover,
+.analysis-history__summary:focus-visible {
+  background: #f9fbf7;
+  outline: none;
+}
+
+.analysis-history__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.analysis-history__tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #14532d;
+}
+
+.analysis-history__pill {
+  display: inline-flex;
+  padding: 0 6px;
+  font-size: 10px;
+  line-height: 1.7;
+  border-radius: 999px;
+}
+
+.analysis-history__pill.is-success {
+  color: #15803d;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.analysis-history__pill.is-failure {
+  color: #b42318;
+  background: #fdf4f2;
+  border: 1px solid #f0d0c8;
+}
+
+.analysis-history__pill.is-category {
+  color: #5b6152;
+  background: #f5f7ef;
+  border: 1px solid #e0e6d6;
+}
+
+/* 200 条上限下的按需渲染：屏幕外的行跳过布局/绘制 */
+.analysis-history__row {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 120px;
+}
+
+.analysis-history__time {
+  margin-left: auto;
+  font-size: 10.5px;
+  color: #8a9a86;
+  font-variant-numeric: tabular-nums;
+}
+
+.analysis-history__caret {
+  font-size: 11px;
+  color: #8a9a86;
+}
+
+.analysis-history__headline {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #38443a;
+  word-break: break-word;
+}
+
+.analysis-history__params {
+  display: block;
+  margin-top: 2px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #637061;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.analysis-history__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 4px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #8a9a86;
+}
+
+.analysis-history__meta-item {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 展开详情 ---------- */
+.analysis-history__details {
+  padding: 8px 10px 10px;
+  border-top: 1px dashed #e5ece2;
+  background: #fbfdf9;
+}
+
+.analysis-history__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.analysis-history__chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  max-width: 100%;
+  padding: 2px 6px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #38443a;
+  background: #ffffff;
+  border: 1px solid #e2eadd;
+  border-radius: 6px;
+  word-break: break-word;
+}
+
+.analysis-history__chip em {
+  font-style: normal;
+  font-weight: 600;
+  color: #8a9a86;
+}
+
+.analysis-history__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.analysis-history__metric {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 5px 7px;
+  background: #ffffff;
+  border: 1px solid #e5ece2;
+  border-radius: 7px;
+}
+
+.analysis-history__metric-label {
+  font-size: 9.5px;
+  line-height: 1.4;
+  color: #637061;
+}
+
+.analysis-history__metric-value {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #14532d;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.analysis-history__fixes {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #38443a;
+}
+
+.analysis-history__fixes li + li {
+  margin-top: 2px;
+}
+
+.analysis-history__warnings {
+  margin-top: 6px;
+  padding: 5px 8px;
+  background: #fdf6e8;
+  border: 1px solid #ecd9b4;
+  border-left: 3px solid #b7791f;
+  border-radius: 6px;
+}
+
+.analysis-history__warnings p {
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: #7c4a12;
+}
+
+.analysis-history__warnings p + p {
+  margin-top: 3px;
+}
+
+.analysis-history__method {
+  margin: 6px 0 0;
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: #637061;
+  word-break: break-word;
+}
+
+.analysis-history__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+/* ---------- 空态 ---------- */
+.analysis-history__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 36px 12px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.analysis-history__empty p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.analysis-history__empty-icon {
+  font-size: 30px;
+  line-height: 1;
+  opacity: 0.6;
+}
+
+/* 窄屏（390 / iframe）不横向溢出 */
+@media (max-width: 520px) {
+  .analysis-history__toolbar {
+    padding: 8px 10px;
+  }
+
+  .analysis-history__select {
+    flex: 1 1 calc(50% - 3px);
+    max-width: none;
+  }
+
+  .analysis-history__search {
+    flex: 1 1 100%;
+  }
+
+  .analysis-history__scroll {
+    padding: 10px;
+  }
+
+  .analysis-history__metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+}
