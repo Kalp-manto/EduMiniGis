@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect, useRef, useMemo, lazy } from 'react';
 import type { Feature, FeatureCollection, LineString } from 'geojson';
-import type { Layer, Symbol, DrawTool, Symbology, RoiSpec, SubsetType } from './types';
+import type { Layer, Symbol, DrawTool, Symbology, RoiSpec, SubsetType, DEMData } from './types';
 import MapComponent from './components/MapComponent';
 import { canEditLayer, layersForDisplay } from './utils/spatial/layerCrs';
 import { probeCount, probeBegin, probeEnd } from './utils/perfProbe';
@@ -144,6 +144,7 @@ const HydrologyPanelBody = lazy(() =>
 const SiteSelectionPanel = lazy(() => import('./components/SiteSelectionPanel'));
 const LayoutView = lazy(() => import('./components/LayoutView'));
 const GlobeView = lazy(() => import('./globe/GlobeView'));
+const HighResTerrainView = lazy(() => import('./globe/HighResTerrainView'));
 
 // 示例数据兜底清单已移至 ./app/demoSamples.ts
 
@@ -484,6 +485,8 @@ export default function App() {
   const [layoutOpen, setLayoutOpen] = useState(false);
   // 3D 地球浏览
   const [globeOpen, setGlobeOpen] = useState(false);
+  // 任意已加载 DEM 图层 → 3D 地形预览
+  const [dem3dSource, setDem3dSource] = useState<{ layerId: string; name: string; dem: DEMData } | null>(null);
   // 框选缩放（放大镜）模式：地图光标变放大镜，长按拖拽矩形放大
   const [boxZoomOn, setBoxZoomOn] = useState(false);
   const [layoutMode, setLayoutMode] = useState(false);
@@ -1047,6 +1050,25 @@ export default function App() {
     }
     return null;
   }, [store.addLayer, store.setSelectedLayerId, handleLoadPrecipitationDemo]);
+
+  // DEM 三维化：把已加载的任意 DEM 图层（导入 DEM、情景 DEM 等）转为 3D 地形
+  const handleOpenDem3D = useCallback((layer: Layer) => {
+    if (layer.type !== 'dem' || !layer.demData) {
+      setToast('当前图层不是有效的 DEM 高程数据，无法生成 3D 地形');
+      return;
+    }
+    setDem3dSource({ layerId: layer.id, name: layer.name, dem: layer.demData });
+  }, []);
+
+  // 示例数据库条目：加载 DEM 图层后进入 3D 地形预览
+  const handleViewSample3D = useCallback(async (item: SampleDataset) => {
+    if (item.category !== 'DEM' || item.placeholder || item.openSourceUnavailable) return;
+    setShowSampleDataModal(false);
+    const layer = await handleLoadSampleItem(item);
+    if (layer?.type === 'dem' && layer.demData) {
+      setDem3dSource({ layerId: layer.id, name: layer.name, dem: layer.demData });
+    }
+  }, [handleLoadSampleItem]);
 
   // 情景案例：一键加载天目山 DEM（内置示例数据，随构建静态内置）
   // 返回新入库的图层，供「AI 指令自动操作」（如自动生成等高线）继续处理
@@ -2449,6 +2471,7 @@ export default function App() {
             map={layoutMap}
             onZoomToLayer={handleZoomToLayer}
             onOpenGuide={openGuideChapter}
+            onOpen3D={handleOpenDem3D}
           />
         );
       case 'terrain':
@@ -3164,6 +3187,7 @@ export default function App() {
         isOpen={showSampleDataModal}
         onClose={() => setShowSampleDataModal(false)}
         onLoadSampleItem={handleLoadSampleItem}
+        onViewSample3D={handleViewSample3D}
       />
 
       {/* 工程库 / 启动历史工程选择 */}
@@ -3409,6 +3433,17 @@ export default function App() {
       {globeOpen && (
         <LazyBoundary fullscreen label="3D 地球">
           <GlobeView open={globeOpen} onClose={() => setGlobeOpen(false)} />
+        </LazyBoundary>
+      )}
+      {/* DEM 三维化：任意已加载 DEM 的高程 3D 地形预览 */}
+      {dem3dSource && (
+        <LazyBoundary fullscreen label="3D 地形">
+          <HighResTerrainView
+            dem={dem3dSource.dem}
+            demName={dem3dSource.name}
+            demId={dem3dSource.layerId}
+            onClose={() => setDem3dSource(null)}
+          />
         </LazyBoundary>
       )}
     </div>

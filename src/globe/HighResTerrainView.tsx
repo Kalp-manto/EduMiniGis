@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { HighResRegion } from './regionDefs';
-import { buildRegionTerrain, loadDem, type RegionTerrain } from './highres';
+import { buildRegionTerrain, loadDem, type LoadedDem, type RegionTerrain } from './highres';
+import { demToTerrainSource } from './dem3d';
+import type { DEMData } from '../types';
 import { diagnosisBus } from '../utils/diagnosisEventBus';
 import { ThemedIcon } from '../ui/FlatIcon';
 
@@ -16,13 +18,25 @@ interface Mark {
 
 const EXAG_STORAGE = 'globe.terrain.exaggeration';
 
+interface HighResTerrainViewProps {
+  /** 高精度预置区域（天目山等）：从 .f32 + meta 加载 */
+  region?: HighResRegion;
+  /** 或：任意已加载的 DEM 图层数据，直接 3D 化 */
+  dem?: DEMData;
+  demName?: string;
+  demIcon?: string;
+  demId?: string;
+  onClose: () => void;
+}
+
 export default function HighResTerrainView({
   region,
+  dem,
+  demName,
+  demIcon = '⛰️',
+  demId,
   onClose,
-}: {
-  region: HighResRegion;
-  onClose: () => void;
-}) {
+}: HighResTerrainViewProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const readoutRef = useRef<HTMLDivElement>(null);
   const terrainRef = useRef<RegionTerrain | null>(null);
@@ -32,7 +46,37 @@ export default function HighResTerrainView({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [marks, setMarks] = useState<Mark[]>([]);
+
+  const source: {
+    region: HighResRegion;
+    loadedDem: LoadedDem | null;
+    suggestedExaggeration: number;
+    validRatio: number;
+    isDem: boolean;
+  } = useMemo(() => {
+    if (dem) {
+      const name = demName ?? 'DEM 高程数据';
+      return {
+        ...demToTerrainSource(dem, name, demIcon, demId ?? `dem-${name}`),
+        isDem: true,
+      };
+    }
+    if (!region) throw new Error('缺少 3D 地形数据源');
+    return {
+      region,
+      loadedDem: null,
+      suggestedExaggeration: 12,
+      validRatio: 1,
+      isDem: false,
+    };
+  }, [dem, demName, demIcon, demId, region]);
+  const sourceKey = source.loadedDem
+    ? `dem:${source.region.id}:${source.region.bbox.join(',')}:${source.loadedDem.width}x${source.loadedDem.height}`
+    : source.region.id;
+  const maxExag = source.isDem ? 100 : 40;
+
   const [exag, setExag] = useState<number>(() => {
+    if (source.isDem) return source.suggestedExaggeration;
     const v = Number(localStorage.getItem(EXAG_STORAGE));
     return Number.isFinite(v) && v > 0 ? v : 12;
   });
@@ -88,6 +132,10 @@ export default function HighResTerrainView({
       sizeScaleRef.current = maxSpan;
       controls.target.copy(center);
       camera.position.set(center.x + maxSpan * 0.15, center.y + maxSpan * 0.9, center.z + maxSpan * 1.25);
+      // 大范围 DEM 水平跨度可达数百万米，远裁剪面必须随区域尺度放大
+      camera.near = Math.max(1, maxSpan * 0.0002);
+      camera.far = Math.max(2000000, maxSpan * 20);
+      camera.updateProjectionMatrix();
       controls.maxDistance = maxSpan * 6;
       controls.minDistance = maxSpan * 0.015;
       controls.update();
@@ -107,23 +155,28 @@ export default function HighResTerrainView({
     let terrain: RegionTerrain | null = null;
     (async () => {
       try {
-        const dem = await loadDem(region);
+        const loaded = source.loadedDem ?? (await loadDem(source.region));
         if (disposed) return;
-        terrain = buildRegionTerrain(region, dem, 180, exag);
+        terrain = buildRegionTerrain(source.region, loaded, 180, exag);
         terrainRef.current = terrain;
         scene.add(terrain.mesh);
         fitCamera(terrain);
-        // 打开高精度 3D 地形查看（情景案例第 2 幕解锁依据）
-        diagnosisBus.emit({
-          projectId: '',
-          action: 'CASE_3D_TERRAIN_OPEN',
-          target: 'globe',
-          parameters: { regionId: region.id },
-        });
+        if (!source.isDem) {
+          // 打开高精度 3D 地形查看（情景案例第 2 幕解锁依据）
+          diagnosisBus.emit({
+            projectId: '',
+            action: 'CASE_3D_TERRAIN_OPEN',
+            target: 'globe',
+            parameters: { regionId: source.region.id },
+          });
+        }
         setLoading(false);
       } catch (e) {
         console.error('高精地形加载失败', e);
-        if (!disposed) setError(`高精度地形加载失败：${e instanceof Error ? e.message : String(e)}`);
+        if (!disposed) {
+          const prefix = source.isDem ? '3D 地形生成失败' : '高精度地形加载失败';
+          setError(`${prefix}：${e instanceof Error ? e.message : String(e)}`);
+        }
       }
     })();
 
@@ -170,13 +223,15 @@ export default function HighResTerrainView({
       const mark: Mark = { id: Date.now() + Math.random(), lat, lng, elev: ev, root };
       markersRef.current.push(mark);
       setMarks([...markersRef.current]);
-      // 3D 地形打点（情景第 2 幕：统计海拔 ≥1400m 的高峰）
-      diagnosisBus.emit({
-        projectId: '',
-        action: 'CASE_PEAK_MARK',
-        target: 'globe',
-        parameters: { regionId: region.id, lat: Number(lat.toFixed(5)), lng: Number(lng.toFixed(5)), elev: Math.round(ev) },
-      });
+      if (!source.isDem) {
+        // 3D 地形打点（情景第 2 幕：统计海拔 ≥1400m 的高峰）
+        diagnosisBus.emit({
+          projectId: '',
+          action: 'CASE_PEAK_MARK',
+          target: 'globe',
+          parameters: { regionId: source.region.id, lat: Number(lat.toFixed(5)), lng: Number(lng.toFixed(5)), elev: Math.round(ev) },
+        });
+      }
     };
     canvas.addEventListener('pointermove', onMove);
     canvas.addEventListener('pointerdown', onDown);
@@ -204,16 +259,16 @@ export default function HighResTerrainView({
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [region.id]);
+  }, [sourceKey]);
 
   // 垂直夸张变化 → 重建地形 y + 法线，并让标记跟随
   useEffect(() => {
-    localStorage.setItem(EXAG_STORAGE, String(exag));
+    if (!source.isDem) localStorage.setItem(EXAG_STORAGE, String(exag));
     terrainRef.current?.setExaggeration(exag);
     markersRef.current.forEach((m) => {
       m.root.position.y = terrainRef.current?.elevToY(m.elev) ?? m.root.position.y;
     });
-  }, [exag]);
+  }, [exag, source.isDem]);
 
   const removeMark = (id: number) => {
     const m = markersRef.current.find((x) => x.id === id);
@@ -229,12 +284,24 @@ export default function HighResTerrainView({
   };
 
   return (
-    <div className="highres-root fixed inset-0 z-[2100] flex flex-col bg-surface">
+    <div
+      className="highres-root fixed inset-0 z-[2100] flex flex-col bg-surface"
+      data-case-guide="highres-root"
+      data-testid={source.isDem ? 'dem-3d-view' : 'highres-terrain-view'}
+    >
       {/* 顶栏 */}
       <div className="flex items-center justify-between gap-3 border-b border-outline-variant bg-surface-container px-4 py-2">
         <div className="flex items-center gap-2 text-primary">
-          <ThemedIcon emoji={region.icon} size={18} />
-          <span className="font-semibold tracking-wide">{region.name} · 高精度3D地形</span>
+          <ThemedIcon emoji={source.region.icon} size={18} />
+          <span className="font-semibold tracking-wide">
+            {source.region.name} · {source.isDem ? '3D 地形' : '高精度3D地形'}
+          </span>
+          {source.isDem && (
+            <span className="hidden text-xs text-on-surface-variant md:inline" data-testid="dem-3d-stats">
+              高程 {source.loadedDem!.meta.totalMin.toFixed(0)} ~ {source.loadedDem!.meta.totalMax.toFixed(0)} m
+              {' · '}有效像元 {Math.round(source.validRatio * 100)}%
+            </span>
+          )}
           <span className="hidden text-xs text-on-surface-variant sm:inline">单指/左键旋转 · 双指/滚轮缩放 · 双指拖动或右键平移 · 点击地形打点</span>
         </div>
         <div className="flex items-center gap-2">
@@ -243,13 +310,13 @@ export default function HighResTerrainView({
             <input
               type="range"
               min={2}
-              max={40}
+              max={maxExag}
               step={1}
               value={exag}
               onChange={(e) => setExag(Number(e.target.value))}
               className="w-28 accent-primary"
             />
-            <span className="w-8 text-right font-mono text-primary">{exag}×</span>
+            <span className="w-10 text-right font-mono text-primary">{exag}×</span>
           </label>
           <button
             onClick={clearMarks}
@@ -260,6 +327,7 @@ export default function HighResTerrainView({
           </button>
           <button
             onClick={onClose}
+            data-case-guide="highres-back"
             className="rounded bg-primary px-3 py-1 text-xs font-medium text-primary-foreground hover:bg-primary/90"
           >
             ← 返回
@@ -268,9 +336,10 @@ export default function HighResTerrainView({
       </div>
 
       {/* 3D 画布 */}
-      <div ref={mountRef} className="relative flex-1 cursor-crosshair">
+      <div ref={mountRef} className="relative flex-1 cursor-crosshair" data-case-guide="highres-canvas">
         <div
           ref={readoutRef}
+          data-case-guide="highres-readout"
           className="pointer-events-none absolute left-4 bottom-4 hidden rounded-lg border border-outline-variant bg-surface/90 px-3 py-2 font-mono text-xs text-primary shadow-card"
         />
         {/* 图例 */}
@@ -286,7 +355,9 @@ export default function HighResTerrainView({
         {/* 加载中 / 错误 */}
         {loading && !error && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <div className="animate-pulse text-sm text-on-surface-variant">正在加载高精度地形数据…</div>
+            <div className="animate-pulse text-sm text-on-surface-variant">
+              {source.isDem ? '正在生成 3D 地形…' : '正在加载高精度地形数据…'}
+            </div>
           </div>
         )}
         {error && (

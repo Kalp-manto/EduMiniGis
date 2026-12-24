@@ -38,6 +38,8 @@ interface DEMPanelProps {
   onZoomToLayer?: (layerId: string) => void;
   /** 打开使用指南对应章节 */
   onOpenGuide?: (chapterId: string) => void;
+  /** 将当前 DEM 转为可旋转的三维地形 */
+  onOpen3D?: (layer: Layer) => void;
 }
 
 const STYLE_LABEL: Record<DEMRenderStyle, string> = {
@@ -134,6 +136,7 @@ export default function DEMPanel({
   map,
   onZoomToLayer,
   onOpenGuide,
+  onOpen3D,
 }: DEMPanelProps) {
   const [contourInterval, setContourInterval] = useState(50);
   // 用户是否手动设置过等高距：手动设置后切换 DEM 图层不再自动覆盖
@@ -828,7 +831,28 @@ export default function DEMPanel({
         data-guide-anchor="dem-panel"
       >
         <h3 className="text-lg font-semibold mb-3">DEM 数据分析</h3>
-        
+
+        {onOpen3D && (
+          <div className="mb-3 rounded-lg border border-primary/40 bg-primary/5 p-2.5" data-testid="dem-3d-entry">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <div className="text-xs font-semibold text-on-surface">DEM 三维化</div>
+                <div className="mt-0.5 text-[11px] leading-relaxed text-on-surface-variant">
+                  将当前 DEM 高程转为可旋转、可悬停读数、可打点的 3D 地形
+                </div>
+              </div>
+              <button
+                type="button"
+                data-testid="dem-open-3d"
+                onClick={() => onOpen3D(activeLayer)}
+                className="shrink-0 rounded bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                ⛰️ 3D 地形预览
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* DEM 图层选择 */}
         {demLayers.length > 1 && (
           <div className="mb-3">
@@ -1041,7 +1065,7 @@ export default function DEMPanel({
         </div>
         
         {/* 等高线生成 */}
-        <div className="bg-surface-container rounded p-3 mb-3">
+        <div className="bg-surface-container rounded p-3 mb-3" data-case-guide="dem-contour-section">
           <h4 className="text-sm font-semibold mb-2 text-on-surface">等高线生成</h4>
           <div className="space-y-2">
             <div>
@@ -1196,6 +1220,7 @@ export default function DEMPanel({
             <div className="grid grid-cols-2 gap-2">
               <button
                 onClick={handleGenerateContours}
+                data-case-guide="dem-contour-run"
                 disabled={generating}
                 className="bg-surface-container-high hover:bg-surface-container-highest disabled:bg-surface-container text-on-surface text-sm py-1.5 rounded transition-colors"
               >

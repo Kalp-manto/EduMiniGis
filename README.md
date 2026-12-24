@@ -5,7 +5,7 @@
 - **MiniGIS**：地图编辑、矢量与栅格分析、DEM 与水文分析、专题制图、模型构建器和情景任务。
 - **地理教学站**（`web_learn/`）：教材阅读、术语解释、插图与前沿专题、学习进度、可选 AI 问答，以及嵌入式 GIS 实操。
 
-> 本仓库**包含五组情景教学数据，不含任何中国行政边界或全国尺度地图数据**（情景组为：天目山、山核桃、建德、乐山、上海五角场选址）。常规数据使用“全国 / 省 / 市”纯文本分级筛选表格，不附带常规数据几何文件。仓库不包含工作脚本、开发文档或隐私数据。
+> 本仓库**包含五组情景教学数据，不包含任何中国行政边界、全国尺度或省级地图数据**（情景组为：天目山、山核桃、建德、乐山、上海五角场选址）。常规数据使用“全国 / 省 / 市”纯文本分级筛选表格，不附带常规数据几何文件。仓库不包含工作脚本、开发文档或隐私数据。
 
 - 代码许可证：**AGPL-3.0-only**，详见 [LICENSE](LICENSE)。
 - 第三方依赖、教材内容、图片与数据说明见 [NOTICE.md](NOTICE.md) 与 [教学站素材说明](web_learn/NOTICE.md)。
@@ -62,7 +62,7 @@
 - 市级名称使用中文名（如“杭州市”“湖州市”），香港、澳门下属区名同样为中文；台湾省暂无下属市级名称清单。
 - 开源版不保留占位条目或来源受限的行政区衍生数据，清单中的条目均为可直接加载的数据。
 
-`public/demo-data/sample-manifest.json` 已登记五组情景教学数据（天目山/山核桃共用 6 个文件、建德 8 个、乐山 9 个、上海五角场选址 8 个，共 31 个数据文件，清单 31 条），均位于 `public/demo-data/` 根目录；常规数据文件与 `public/art/`、`public/globe/` 等素材暂未提交。各条目来源、数据性质与许可署名见清单字段及 [NOTICE.md](NOTICE.md)。
+`public/demo-data/sample-manifest.json` 已登记五组情景教学数据（天目山/山核桃共用 6 个文件、建德 8 个、乐山 9 个、上海五角场选址 8 个，共 31 个数据文件，清单 31 条），均位于 `public/demo-data/` 根目录；常规数据文件、原仓库艺术线稿及 `public/globe/` 静态高程素材暂未提交。各条目来源、数据性质与许可署名见清单字段及 [NOTICE.md](NOTICE.md)。
 
 ## 底图设置
 
@@ -109,7 +109,8 @@ EduMiniGis/
 │   ├── guide/              # 使用指南截图
 │   └── diagnosis/          # 诊断页头像
 ├── scripts/
-│   └── start.cjs           # 生产启动入口
+│   ├── start.cjs                 # 生产启动入口
+│   └── verify-no-map-data.mjs    # 地图数据门禁：31 个情景文件白名单、禁用标记与经纬度跨度校验
 ├── tablet-bridge/          # 平板 / 虚拟实验宿主桥接模块
 ├── web_learn/              # 地理教学站独立工程
 ├── start-all.cjs           # 双服务启动器
@@ -328,6 +329,7 @@ pnpm start
 | `pnpm lint` | 根目录 | 运行 ESLint |
 | `pnpm lint:build` | 根目录 | 仅检查 ESLint 错误 |
 | `pnpm validate` | 根目录 | 依次执行类型检查和错误级 ESLint |
+| `pnpm verify:no-map-data` | 根目录 | 地图数据门禁：扫描空间数据文件，校验 31 个情景数据白名单、禁用来源标记与单要素/栅格 bbox 经纬度跨度（> 6° 判失败） |
 | `pnpm dev` | `web_learn/` | 启动教学站开发服务 |
 | `pnpm typecheck` | `web_learn/` | 教学站 TypeScript 检查 |
 | `pnpm build` | `web_learn/` | 构建教学站前端 |
@@ -336,12 +338,15 @@ pnpm start
 提交前建议至少执行：
 
 ```bash
+pnpm verify:no-map-data
 pnpm validate
 pnpm build
 cd web_learn
 pnpm typecheck
 pnpm build
 ```
+
+仓库当前未配置 GitHub Actions 等 CI workflow，因此地图数据门禁不会在远端流水线自动运行；本地提交、合并或推送前请手动执行 `pnpm verify:no-map-data`（即 `node scripts/verify-no-map-data.mjs`）。该脚本基于 `git ls-files` 枚举受版本控制及未忽略的空间数据文件，不读取 `node_modules` 或构建产物，构建前后均可运行。
 
 ## 隐私与数据保护
 

@@ -32,6 +32,7 @@
     "lint:build": "eslint src server tablet-bridge --quiet",
     "start": "node scripts/start.cjs",
     "ts-check": "tsc -p tsconfig.json",
+    "verify:no-map-data": "node scripts/verify-no-map-data.mjs",
     "validate": "pnpm run ts-check && pnpm run lint:build"
   },
   "dependencies": {

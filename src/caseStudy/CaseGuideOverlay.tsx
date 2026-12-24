@@ -1,8 +1,9 @@
 /**
  * 平台内情景按键指引遮罩。
  *
- * 单一全屏暗层用 evenodd clip-path 挖出所有允许操作的目标区域；暗层不接收指针，
+ * 单一全屏暗层用 luminance mask 挖出所有允许操作区域的并集；暗层不接收指针，
  * document capture 再拦截目标区域之外的鼠标、滚轮与键盘，防止只靠视觉遮罩绕过。
+ * 主目标与附加允许区域分开记录：后者保持明亮，但金色轮廓只强调当前主目标。
  * 本组件不调用任何业务 action，也不写入完成事件。
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -122,6 +123,7 @@ interface RunnerProps {
 function CaseGuideRunner({ steps, goalMet, onClose }: RunnerProps) {
   const [index, setIndex] = useState(0);
   const [holes, setHoles] = useState<Rect[]>([]);
+  const [targetHoles, setTargetHoles] = useState<Rect[]>([]);
   const [tick, setTick] = useState(0);
   const [cardSize, setCardSize] = useState({ w: CARD_WIDTH, h: 0 });
   const [warn, setWarn] = useState('');
@@ -144,12 +146,15 @@ function CaseGuideRunner({ steps, goalMet, onClose }: RunnerProps) {
   const measure = useCallback(() => {
     const els = queryTargets(selectors);
     const rects = els.map(visibleRect).filter((r): r is Rect => !!r);
-    setHoles((prev) => {
-      const same = prev.length === rects.length && prev.every((r, i) =>
-        Math.abs(r.left - rects[i]!.left) < 0.5 && Math.abs(r.top - rects[i]!.top) < 0.5 &&
-        Math.abs(r.width - rects[i]!.width) < 0.5 && Math.abs(r.height - rects[i]!.height) < 0.5);
-      return same ? prev : rects;
-    });
+    const primaryRects = step?.target
+      ? queryTargets([step.target]).map(visibleRect).filter((r): r is Rect => !!r)
+      : [];
+    const sameRects = (prev: Rect[], next: Rect[]) =>
+      prev.length === next.length && prev.every((r, i) =>
+        Math.abs(r.left - next[i]!.left) < 0.5 && Math.abs(r.top - next[i]!.top) < 0.5 &&
+        Math.abs(r.width - next[i]!.width) < 0.5 && Math.abs(r.height - next[i]!.height) < 0.5);
+    setHoles((prev) => (sameRects(prev, rects) ? prev : rects));
+    setTargetHoles((prev) => (sameRects(prev, primaryRects) ? prev : primaryRects));
     // 目标已挂载但位于滚动容器外时，定时把它滚入视野；节流避免平滑滚动互相打断。
     const first = queryTargets(selectors)[0];
     if (first && !visibleRect(first) && performance.now() - lastScrollAtRef.current > 900) {
@@ -158,7 +163,7 @@ function CaseGuideRunner({ steps, goalMet, onClose }: RunnerProps) {
     }
     // 即使矩形不变也推进 tick：visible/dom-change 完成条件需要周期重评。
     setTick((n) => (n + 1) % 1_000_000);
-  }, [selectors]);
+  }, [selectors, step?.target]);
 
   useEffect(() => {
     advancingRef.current = false;
@@ -378,12 +383,6 @@ function CaseGuideRunner({ steps, goalMet, onClose }: RunnerProps) {
   // 仅“目标尚未挂载”才算缺失；已挂载但在滚动容器外时，measure 会先尝试滚动到它。
   const missing = !!step.target && !targetExists;
   const targetOffscreen = !!step.target && targetExists && !targetVisible;
-  const clipHoles = holes.map((r) => {
-    const right = r.left + r.width;
-    const bottom = r.top + r.height;
-    return `M ${r.left} ${r.top} H ${right} V ${bottom} H ${r.left} Z`;
-  }).join(' ');
-  const clipPath = `path(evenodd, "M 0 0 H ${vw} V ${vh} H 0 Z ${clipHoles}")`;
   const waitingText = missing
     ? '未检测到高亮目标。请按任务提示先打开对应面板；若目标确实不存在，可暂时跳过此段指引，任务门禁不会被跳过。'
     : targetOffscreen
@@ -394,15 +393,75 @@ function CaseGuideRunner({ steps, goalMet, onClose }: RunnerProps) {
 
   return createPortal(
     <div className="case-guide-root" data-case-guide-overlay>
-      <div className="case-guide-dark" style={{ clipPath, WebkitClipPath: clipPath }} aria-hidden="true" />
-      {holes.map((r, i) => (
-        <div
-          key={`${i}-${Math.round(r.left)}-${Math.round(r.top)}`}
-          className={`case-guide-ring${missing ? ' is-missing' : ''}`}
-          style={{ left: r.left, top: r.top, width: r.width, height: r.height }}
-          aria-hidden="true"
+      <svg
+        className="case-guide-visual"
+        width={vw}
+        height={vh}
+        viewBox={`0 0 ${vw} ${vh}`}
+        aria-hidden="true"
+      >
+        <defs>
+          {/* 蒙版中的黑色区域只会持续“挖空”，不会像 evenodd clip-path 那样，
+              在面板与其内部按钮重叠时因二次计数把按钮重新填黑。 */}
+          <mask
+            id="case-guide-cutout-mask"
+            maskUnits="userSpaceOnUse"
+            x={0}
+            y={0}
+            width={vw}
+            height={vh}
+          >
+            <rect x={0} y={0} width={vw} height={vh} fill="#ffffff" />
+            {holes.map((r, i) => (
+              <rect
+                key={`mask-${i}-${Math.round(r.left)}-${Math.round(r.top)}`}
+                data-case-guide-hole="true"
+                x={r.left}
+                y={r.top}
+                width={r.width}
+                height={r.height}
+                fill="#000000"
+              />
+            ))}
+          </mask>
+          {/* SourceAlpha 是所有矩形的并集；膨胀后减去原并集，只保留外轮廓，
+              因而嵌套面板 / 按钮之间不会出现一圈圈重复边框。 */}
+          <filter
+            id="case-guide-outline-filter"
+            filterUnits="userSpaceOnUse"
+            x={0}
+            y={0}
+            width={vw}
+            height={vh}
+          >
+            <feMorphology in="SourceAlpha" operator="dilate" radius="2.5" result="expanded" />
+            <feComposite in="expanded" in2="SourceAlpha" operator="out" result="outline" />
+            <feFlood floodColor={missing ? '#d99a4e' : '#f2c14e'} floodOpacity="0.96" result="color" />
+            <feComposite in="color" in2="outline" operator="in" />
+          </filter>
+        </defs>
+        <rect
+          x={0}
+          y={0}
+          width={vw}
+          height={vh}
+          fill="#080f0c"
+          fillOpacity={0.66}
+          mask="url(#case-guide-cutout-mask)"
         />
-      ))}
+        <g filter="url(#case-guide-outline-filter)" pointerEvents="none">
+          {(targetHoles.length > 0 ? targetHoles : holes).map((r, i) => (
+            <rect
+              key={`outline-${i}-${Math.round(r.left)}-${Math.round(r.top)}`}
+              x={r.left}
+              y={r.top}
+              width={r.width}
+              height={r.height}
+              fill="#ffffff"
+            />
+          ))}
+        </g>
+      </svg>
       <div
         ref={cardRef}
         className="case-guide-card"

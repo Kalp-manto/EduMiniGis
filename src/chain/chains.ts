@@ -638,22 +638,24 @@ export const leakResponseChain: ChainTemplate = {
       role: 'compute',
       purpose: '把 1 km 排查圈与沿河排查带合并成一张排查范围面。',
       inputs: {
+        // 端口类型以 toolCatalog 为准（vector-overlay 声明 vector-any）；收窄成 vector-polygon
+        // 会在图编辑器编译回链时丢失，造成内置链往返结构不等价。
         a: {
-          kind: 'vector-polygon',
+          kind: 'vector-any',
           required: true,
           label: '图层 A',
           hint: '接上一步「设定排查圈」。',
           autoFrom: 'roi',
         },
         b: {
-          kind: 'vector-polygon',
+          kind: 'vector-any',
           required: true,
           label: '图层 B',
           hint: '接「沿河排查带」的缓冲区。',
           autoFrom: 'buffer',
         },
       },
-      outputs: [{ slot: 'overlay', kind: 'vector-polygon', name: '叠加结果' }],
+      outputs: [{ slot: 'overlay', kind: 'vector-any', name: '叠加结果' }],
       params: [
         {
           key: 'operation',
@@ -701,8 +703,10 @@ export const leakResponseChain: ChainTemplate = {
       role: 'compute',
       purpose: '把排查范围裁到研究区边界内，保证面积口径一致。',
       inputs: {
+        // 同 buffer / overlay：待裁剪图层按 toolCatalog 的 vector-any 声明，
+        // 裁剪边界仍是面口；否则编译回链时端口类型会被目录值覆盖。
         input: {
-          kind: 'vector-polygon',
+          kind: 'vector-any',
           required: true,
           label: '待裁剪图层',
           hint: '接「圈 + 带并集」的叠加结果。',
@@ -715,7 +719,7 @@ export const leakResponseChain: ChainTemplate = {
           hint: '绑定预置的「研究区」面。',
         },
       },
-      outputs: [{ slot: 'clipped', kind: 'vector-polygon', name: '裁剪结果' }],
+      outputs: [{ slot: 'clipped', kind: 'vector-any', name: '裁剪结果' }],
       params: [
         {
           key: 'tolerance',

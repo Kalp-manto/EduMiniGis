@@ -92,6 +92,8 @@ interface SampleDataModalProps {
   isOpen: boolean;
   onClose: () => void;
   onLoadSampleItem: (item: SampleDataset) => void;
+  /** 仅 DEM 数据：加载为图层后进入 3D 地形预览 */
+  onViewSample3D?: (item: SampleDataset) => void | Promise<void>;
 }
 
 type Tab = 'regular' | 'scenario' | 'library';
@@ -447,11 +449,13 @@ function ScenarioItemCard({
   loading,
   onOpen,
   onLoad,
+  onView3D,
 }: {
   item: SampleDataset;
   loading: boolean;
   onOpen: () => void;
   onLoad: () => void;
+  onView3D?: () => void;
 }) {
   return (
     <div className="rounded-lg border border-outline-variant bg-surface p-2.5 transition-colors hover:border-primary/60">
@@ -474,14 +478,28 @@ function ScenarioItemCard({
       >
         {item.description}
       </p>
-      <button
-        type="button"
-        onClick={onLoad}
-        disabled={loading}
-        className="mt-2 w-full rounded bg-primary py-1 text-xs text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
-      >
-        {loading ? '加载中...' : '加载'}
-      </button>
+      <div className="mt-2 flex gap-1.5">
+        {onView3D && (
+          <button
+            type="button"
+            data-testid={`sample-3d-${item.id}`}
+            onClick={onView3D}
+            disabled={loading}
+            title="加载该 DEM 图层并进入 3D 地形预览"
+            className="shrink-0 rounded border border-primary/50 px-2 py-1 text-xs text-primary transition-colors hover:bg-primary/10 disabled:opacity-60"
+          >
+            3D 预览
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={onLoad}
+          disabled={loading}
+          className="flex-1 rounded bg-primary py-1 text-xs text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
+        >
+          {loading ? '加载中...' : '加载'}
+        </button>
+      </div>
     </div>
   );
 }
@@ -491,11 +509,13 @@ function ItemDetail({
   loading,
   onLoad,
   onBack,
+  onView3D,
 }: {
   item: SampleDataset;
   loading: boolean;
   onLoad: () => void;
   onBack: () => void;
+  onView3D?: () => void;
 }) {
   return (
     <div className="p-4">
@@ -691,14 +711,27 @@ function ItemDetail({
           该条为占位说明：缺少可加载的源数据文件，平台不提供可加载文件，也不填充估计值。
         </p>
       ) : (
-        <button
-          type="button"
-          onClick={onLoad}
-          disabled={loading}
-          className="mt-4 w-full rounded bg-primary py-2 text-sm text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
-        >
-          {loading ? '加载中...' : '加载此数据'}
-        </button>
+        <div className="mt-4 space-y-2">
+          {onView3D && (
+            <button
+              type="button"
+              data-testid={`sample-detail-3d-${item.id}`}
+              onClick={onView3D}
+              disabled={loading}
+              className="w-full rounded border border-primary bg-primary/10 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/15 disabled:opacity-60"
+            >
+              ⛰️ 加载并 3D 预览高程
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onLoad}
+            disabled={loading}
+            className="w-full rounded bg-primary py-2 text-sm text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
+          >
+            {loading ? '加载中...' : '加载此数据'}
+          </button>
+        </div>
       )}
     </div>
   );
@@ -708,6 +741,7 @@ export default function SampleDataModal({
   isOpen,
   onClose,
   onLoadSampleItem,
+  onViewSample3D,
 }: SampleDataModalProps) {
   const [tab, setTab] = useState<Tab>('regular');
   const [keyword, setKeyword] = useState('');
@@ -1064,6 +1098,18 @@ export default function SampleDataModal({
 
   if (!isOpen) return null;
 
+  const handleView3D = (item: SampleDataset) => {
+    if (!onViewSample3D || item.placeholder || item.openSourceUnavailable || item.category !== 'DEM') return;
+    setLoadingId(item.id);
+    try {
+      void Promise.resolve(onViewSample3D(item)).finally(() => {
+        window.setTimeout(() => setLoadingId(null), 400);
+      });
+    } catch {
+      window.setTimeout(() => setLoadingId(null), 400);
+    }
+  };
+
   const handleLoad = (item: SampleDataset) => {
     if (item.placeholder || item.openSourceUnavailable) return;
     setLoadingId(item.id);
@@ -1361,6 +1407,11 @@ export default function SampleDataModal({
                             loading={loadingId === item.id}
                             onOpen={() => setActive(item)}
                             onLoad={() => handleLoad(item)}
+                            onView3D={
+                              onViewSample3D && item.category === 'DEM' && !item.placeholder && !item.openSourceUnavailable
+                                ? () => handleView3D(item)
+                                : undefined
+                            }
                           />
                         ))}
                       </div>
@@ -1519,6 +1570,11 @@ export default function SampleDataModal({
                   loading={loadingActive}
                   onLoad={() => handleLoad(active)}
                   onBack={() => setActive(null)}
+                  onView3D={
+                    onViewSample3D && active.category === 'DEM' && !active.placeholder && !active.openSourceUnavailable
+                      ? () => handleView3D(active)
+                      : undefined
+                  }
                 />
               ) : tab === 'regular' ? (
                 <div className="p-4">{renderRegularList()}</div>

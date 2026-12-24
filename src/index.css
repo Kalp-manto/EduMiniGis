@@ -1523,25 +1523,13 @@ input:focus, select:focus, textarea:focus {
   z-index: 3600;
   pointer-events: none;
 }
-.case-guide-dark {
+.case-guide-visual {
   position: fixed;
   inset: 0;
-  background: rgba(8, 15, 12, 0.66);
-  pointer-events: none;
-}
-.case-guide-ring {
-  position: fixed;
   z-index: 1;
-  border: 2px solid #f2c14e;
-  border-radius: 8px;
-  box-shadow: 0 0 0 2px rgba(20, 35, 27, 0.55), 0 0 18px rgba(242, 193, 78, 0.75);
+  display: block;
+  overflow: visible;
   pointer-events: none;
-  transition: left 120ms linear, top 120ms linear, width 120ms linear, height 120ms linear;
-}
-.case-guide-ring.is-missing {
-  border-style: dashed;
-  border-color: #d99a4e;
-  box-shadow: none;
 }
 .case-guide-card {
   position: fixed;

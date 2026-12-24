@@ -8,7 +8,7 @@ MiniGIS 与教学站源代码按 **GNU Affero General Public License v3.0 only�
 
 ## 当前随包内容与来源
 
-本仓库**包含五组情景教学数据，不含任何中国行政边界或全国尺度地图数据**。`public/demo-data/` 仅提供天目山、山核桃、建德、乐山、上海五角场选址五组情景教学数据（共 31 个数据文件，清单见 `sample-manifest.json` 的 31 条 `dataClass: "scenario"` 记录），不含全国/省级行政边界几何、DataV.GeoAtlas 派生几何、按省裁剪栅格或全国尺度地图素材；`region-tree.json` 仅为纯文本名称与代码索引。本仓库不托管地图瓦片。
+本仓库**包含五组情景教学数据，不包含任何中国行政边界、全国尺度或省级地图数据**。`public/demo-data/` 仅提供天目山、山核桃、建德、乐山、上海五角场选址五组情景教学数据（共 31 个数据文件，清单见 `sample-manifest.json` 的 31 条 `dataClass: "scenario"` 记录），不含全国/省级行政边界几何、DataV.GeoAtlas 派生几何、按省裁剪栅格或全国尺度地图素材；`region-tree.json` 仅为纯文本名称与代码索引。本仓库不托管地图瓦片。
 
 | 资源 | 来源与性质 | 使用要求 |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ MiniGIS 与教学站源代码按 **GNU Affero General Public License v3.0 only�
 
 ## 未随本次提交的内容
 
-- 常规分级数据文件、含省级行政边界的文件（如 `jiande_admin.geojson`）、全国主要城市点/河流线/人口密度案例，以及 `public/art/`、`public/globe/` 等素材均未提交；`public/demo-data/` 仅保留上述五组情景教学数据。
+- 常规分级数据文件、含省级行政边界的文件（如 `jiande_admin.geojson`）、全国主要城市点/河流线/人口密度案例，以及原仓库艺术线稿、`public/globe/` 静态高程等素材均未提交；`public/demo-data/` 仅保留上述五组情景教学数据。
 - `art/` 源图、数据生成脚本、验证脚本、设计文档与开发过程文档不属于公开功能代码，不随本次提交。
 - 本仓库包含五组情景教学数据，不含任何中国行政边界或全国尺度地图数据；后续也不会添加全国或省级行政边界素材。
 

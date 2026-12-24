@@ -28,6 +28,8 @@ export interface LoadedDem {
   grid: Float32Array;
   width: number;
   height: number;
+  /** 可选有效像元掩膜（1=有效，0=NoData/区域外）；缺省视为全部有效 */
+  mask?: Uint8Array;
   meta: { totalMin: number; totalMax: number; range: number };
 }
 
@@ -74,6 +76,7 @@ export function buildRegionTerrain(
   const positions = new Float32Array(W * W * 3);
   const colors = new Float32Array(W * W * 3);
   const elevM = new Float32Array(W * W);
+  const valid = new Uint8Array(W * W);
   const xOf = (lng: number): number => (lng - west) * mPerLng;
   const zOf = (lat: number): number => (lat - south) * M_PER_DEG_LAT;
 
@@ -107,9 +110,40 @@ export function buildRegionTerrain(
     for (let i = 0; i < W; i++) {
       const lng = west + ((east - west) * i) / seg;
       const idx = j * W + i;
-      const gi = Math.min(dem.width - 1, Math.round((i / seg) * (dem.width - 1)));
-      const gj = Math.min(dem.height - 1, Math.round((j / seg) * (dem.height - 1)));
-      const e = dem.grid[gj * dem.width + gi];
+      let e = totalMin;
+      if (dem.mask) {
+        // 带掩膜的 DEM（用户导入或局部裁剪）：双线性采样并跳过无效像元，减轻粗网格的锯齿与尖刺
+        const fx = (i / seg) * (dem.width - 1);
+        const fy = (j / seg) * (dem.height - 1);
+        const x0 = Math.floor(fx);
+        const y0 = Math.floor(fy);
+        const x1 = Math.min(x0 + 1, dem.width - 1);
+        const y1 = Math.min(y0 + 1, dem.height - 1);
+        const tx = fx - x0;
+        const ty = fy - y0;
+        let wSum = 0;
+        let vSum = 0;
+        const acc = (si: number, w: number) => {
+          if (w > 0 && dem.mask![si]) {
+            wSum += w;
+            vSum += dem.grid[si] * w;
+          }
+        };
+        acc(y0 * dem.width + x0, (1 - tx) * (1 - ty));
+        acc(y0 * dem.width + x1, tx * (1 - ty));
+        acc(y1 * dem.width + x0, (1 - tx) * ty);
+        acc(y1 * dem.width + x1, tx * ty);
+        if (wSum > 0) {
+          valid[idx] = 1;
+          e = vSum / wSum;
+        }
+      } else {
+        const gi = Math.min(dem.width - 1, Math.round((i / seg) * (dem.width - 1)));
+        const gj = Math.min(dem.height - 1, Math.round((j / seg) * (dem.height - 1)));
+        const srcIdx = gj * dem.width + gi;
+        e = dem.grid[srcIdx];
+        valid[idx] = 1;
+      }
       elevM[idx] = e;
       positions[idx * 3] = xOf(lng);
       positions[idx * 3 + 1] = 0;
@@ -131,7 +165,9 @@ export function buildRegionTerrain(
       const b = a + 1;
       const c = a + W;
       const d = a + W + 1;
-      index.push(a, c, b, b, c, d);
+      // 区域外/NoData 像元不参与成面，避免出现区域外矩形低地或边界垂挂尖刺
+      if (valid[a] && valid[b] && valid[c]) index.push(a, c, b);
+      if (valid[b] && valid[c] && valid[d]) index.push(b, c, d);
     }
   }
   geometry.setIndex(index);

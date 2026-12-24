@@ -110,7 +110,7 @@ export default function GlobeView({ open, onClose }: GlobeViewProps) {
 
   return (
     <>
-      <div className="globe-root fixed inset-0 z-[2000] flex flex-col bg-surface">
+      <div className="globe-root fixed inset-0 z-[2000] flex flex-col bg-surface" data-testid="globe-root">
         {/* 顶部工具栏 */}
         <div className="flex items-center justify-between gap-3 border-b border-outline-variant bg-surface-container px-4 py-2">
           <div className="flex items-center gap-2 text-primary">
@@ -118,6 +118,18 @@ export default function GlobeView({ open, onClose }: GlobeViewProps) {
             <span className="font-semibold tracking-wide">地理科学 · 三维地球</span>
             <span className="hidden text-xs text-on-surface-variant sm:inline">拖拽旋转 · 滚轮缩放 · 数字键 1-6 切换 · 点击区域入口进入高精地形</span>
           </div>
+          {HIGH_RES_REGIONS.map((region) => (
+            <button
+              key={region.id}
+              type="button"
+              data-case-globe-region={region.id}
+              onClick={() => setOpenRegion(region)}
+              className="rounded-md border border-primary/50 px-3 py-1 text-xs text-primary transition hover:bg-primary/10"
+              title={`进入${region.name}高精度地形（与地球上的区域入口等效）`}
+            >
+              {region.name}高精度地形
+            </button>
+          ))}
           <button
             data-testid="globe-close"
             onClick={onClose}
