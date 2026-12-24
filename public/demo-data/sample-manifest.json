@@ -1,5 +1,811 @@
 {
   "version": 1,
-  "note": "当前仓库先提供功能性代码，示例数据文件将在后续补充；本仓库不包含任何中国地图、边界几何或坐标。",
-  "datasets": []
+  "note": "包含五组情景教学数据，不含任何中国行政边界或全国尺度地图数据",
+  "datasets": [
+    {
+      "id": "tianmu-study-area",
+      "name": "天目山调查区边界",
+      "category": "矢量面",
+      "icon": "🗺️",
+      "format": "GeoJSON",
+      "sizeKB": 0.8,
+      "description": "天目山山核桃调查区范围面（依据天目山 DEM 范围适当内缩绘制，EPSG:4326/WGS84，约 119.35°E~119.73°E、30.24°N~30.52°N，含名称、面积、省份属性）。用于明确研究区域、裁切与统计范围，是适宜性评价的第一步基础资料。",
+      "url": "/demo-data/tianmu_study_area.geojson",
+      "action": "DATA_IMPORT",
+      "source": "仓库内置教学示例（public/demo-data/tianmu_study_area.geojson）",
+      "fields": [
+        "name",
+        "area_km2",
+        "province",
+        "note"
+      ],
+      "dataClass": "scenario",
+      "dataNature": "ai-derived-sample",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "type": "vector",
+      "scenarioGroups": [
+        "tianmu",
+        "hickory"
+      ]
+    },
+    {
+      "id": "dem-hangzhou-tianmu",
+      "name": "杭州天目山 DEM",
+      "category": "DEM",
+      "icon": "⛰️",
+      "format": "GeoTIFF",
+      "sizeKB": 3609.3,
+      "description": "杭州天目山区域数字高程模型（GeoTIFF 单波段，坐标系 EPSG:4326/WGS84，范围约 119.33°E~119.75°E、30.21°N~30.54°N，分辨率 1529×1206，约 30m，高程 23~1582m）。地形起伏显著、山脊沟谷分明，适合演练等高线生成、坡度/坡向、高程剖面与完整水文分析（填洼/流向/汇流/河网提取/集水区/矢量化）。",
+      "url": "/demo-data/dem_hangzhou_tianmu.tif",
+      "action": "DEM_LOAD",
+      "source": "仓库内置教学示例（public/demo-data/dem_hangzhou_tianmu.tif）",
+      "fields": [],
+      "dataClass": "scenario",
+      "dataNature": "ai-derived-sample",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "scenarioGroups": [
+        "tianmu",
+        "hickory"
+      ],
+      "type": "raster"
+    },
+    {
+      "id": "tianmu-landuse-2020",
+      "name": "天目山地区土地利用类型",
+      "category": "其他栅格",
+      "icon": "🧩",
+      "format": "GeoTIFF",
+      "sizeKB": 1575.4,
+      "description": "天目山地区 2020 年土地利用类型栅格（GlobeLand30 十类编码，单波段类别码 GeoTIFF，EPSG:4326/WGS84，范围约 119.33°E~119.75°E、30.21°N~30.54°N，分辨率 1429×1127，约 30m）。码值：10 耕地 / 20 林地 / 30 草地 / 40 灌木地 / 50 湿地 / 60 水体 / 70 苔原 / 80 人造地表 / 90 裸地 / 100 冰川。载入后按类别自动配色，右键图层色带可切换预设色板或自定义各地类颜色。",
+      "url": "/demo-data/tianmu_landuse_2020.tif",
+      "action": "DATA_IMPORT",
+      "source": "仓库内置教学示例（public/demo-data/tianmu_landuse_2020.tif）",
+      "fields": [],
+      "dataClass": "scenario",
+      "dataNature": "ai-derived-sample",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "type": "raster",
+      "scenarioGroups": [
+        "tianmu",
+        "hickory"
+      ]
+    },
+    {
+      "id": "tianmu-soil-type-sim",
+      "name": "天目山模拟土壤类型",
+      "category": "其他栅格",
+      "icon": "🟫",
+      "format": "GeoTIFF",
+      "sizeKB": 1801.2,
+      "description": "天目山地区教学模拟土壤类型栅格（单波段类别码 GeoTIFF，EPSG:4326/WGS84，范围与网格与天目山 DEM 完全一致，1529×1206，约 30m。本数据为教学模拟，非实测）。码值：1 红壤 / 2 黄壤 / 3 棕壤 / 4 潮土 / 5 水稻土 / 6 粗骨土 / 7 石灰岩土 / 8 钙质黑色土 / 9 钙质紫砂土 / 10 滨海盐土。载入后按类别自动配色，可用于植物生态分析 C8 土壤类型因子。",
+      "url": "/demo-data/tianmu_soil_type_sim.tif",
+      "action": "DATA_IMPORT",
+      "source": "仓库内置教学示例（public/demo-data/tianmu_soil_type_sim.tif）",
+      "fields": [],
+      "dataClass": "scenario",
+      "dataNature": "ai-derived-sample",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "type": "raster",
+      "scenarioGroups": [
+        "tianmu",
+        "hickory"
+      ]
+    },
+    {
+      "id": "tianmu-soil-type-real",
+      "name": "天目山真实土壤类型",
+      "category": "其他栅格",
+      "icon": "🟤",
+      "format": "GeoTIFF",
+      "sizeKB": 2.2,
+      "description": "天目山真实土壤类型栅格（RESDC《1:100 万中华人民共和国土壤图》1km 栅格亚类编码，单波段类别码 GeoTIFF，EPSG:4326/WGS84，范围 119.32°E~119.76°E、30.20°N~30.54°N，44×35 像元，约 1km）。码值（名称按全国 VAT 面积与高程分带推断，低置信亚类待核实）：219 红壤 / 224 黄壤 / 176 水稻土 / 220 黄红壤 / 121 粗骨土 / 104 石灰岩土 / 112 紫色土 / 7 山地草甸土 / 107 黄壤性土 / 223 渗育水稻土 / 179 棕红壤。载入后按类别自动配色，可用于植物生态分析 C8 土壤类型因子（C8 会按名称映射分值）。",
+      "url": "/demo-data/tianmu_soil_type_real.tif",
+      "action": "DATA_IMPORT",
+      "source": "仓库内置教学示例（public/demo-data/tianmu_soil_type_real.tif）",
+      "fields": [],
+      "dataClass": "scenario",
+      "dataNature": "ai-derived-sample",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "type": "raster",
+      "scenarioGroups": [
+        "tianmu",
+        "hickory"
+      ]
+    },
+    {
+      "id": "tianmu-soil-texture-sim",
+      "name": "天目山模拟土壤质地",
+      "category": "其他栅格",
+      "icon": "🪨",
+      "format": "GeoTIFF",
+      "sizeKB": 1801.2,
+      "description": "天目山地区教学模拟土壤质地栅格（单波段类别码 GeoTIFF，EPSG:4326/WGS84，范围与网格与天目山 DEM 完全一致，1529×1206，约 30m。本数据为教学模拟，非实测）。码值：1 壤土 / 2 黏壤土 / 3 砂质壤土 / 4 砾质土 / 5 壤质砂土 / 6 黏土 / 7 壤质黏土。载入后按类别自动配色，可用于植物生态分析 C9 土壤质地因子。",
+      "url": "/demo-data/tianmu_soil_texture_sim.tif",
+      "action": "DATA_IMPORT",
+      "source": "仓库内置教学示例（public/demo-data/tianmu_soil_texture_sim.tif）",
+      "fields": [],
+      "dataClass": "scenario",
+      "dataNature": "ai-derived-sample",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "type": "raster",
+      "scenarioGroups": [
+        "tianmu",
+        "hickory"
+      ]
+    },
+    {
+      "id": "jiande-dem-30m",
+      "name": "建德—富阳新安江流域 DEM 30m",
+      "category": "DEM",
+      "icon": "⛰️",
+      "format": "GeoTIFF",
+      "sizeKB": 15320.6,
+      "description": "建德新安江泄漏情景研究区数字高程模型（GeoTIFF 单波段，EPSG:4326/WGS84，范围 119.1998°E~120.0401°E、29.3998°N~30.1201°N，3025×2593 像元，约 30m，Int16，Nodata=-32767，高程 -7~1242m（按像元实测））。由浙江省 30m DEM 按研究区外框裁切，未重采样，与原图逐像元一致。可用于等高线、坡度坡向、剖面、填洼/流向/汇流/河网提取等完整水文分析。",
+      "url": "/demo-data/jiande_dem_30m.tif",
+      "action": "DEM_LOAD",
+      "source": "仓库内置教学示例（public/demo-data/jiande_dem_30m.tif）",
+      "fields": [],
+      "dataClass": "scenario",
+      "dataNature": "ai-derived-sample",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "type": "raster",
+      "scenarioGroups": [
+        "jiande"
+      ]
+    },
+    {
+      "id": "jiande-dem-tonglu",
+      "name": "建德—桐庐轻量 DEM 30m",
+      "category": "DEM",
+      "icon": "🗻",
+      "format": "GeoTIFF",
+      "sizeKB": 7348.8,
+      "description": "建德—桐庐段轻量版数字高程模型（GeoTIFF 单波段，EPSG:4326/WGS84，范围 119.1998°E~119.7800°E、29.3998°N~29.9001°N，2089×1801=3,762,289 像元，约 30m，Int16，Nodata=-32767）。当全量版在低配置设备上载入较慢时的备选底图，覆盖新安江干流建德城区至桐庐段的主要演练范围。",
+      "url": "/demo-data/jiande_dem_tonglu.tif",
+      "action": "DEM_LOAD",
+      "source": "仓库内置教学示例（public/demo-data/jiande_dem_tonglu.tif）",
+      "fields": [],
+      "dataClass": "scenario",
+      "dataNature": "ai-derived-sample",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "type": "raster",
+      "scenarioGroups": [
+        "jiande"
+      ]
+    },
+    {
+      "id": "jiande-landcover-2020",
+      "name": "研究区 2020 年地表覆盖（CLCD 30m）",
+      "category": "其他栅格",
+      "icon": "🧩",
+      "format": "GeoTIFF",
+      "sizeKB": 372.6,
+      "description": "研究区 2020 年地表覆盖栅格（武汉大学 CLCD 30m，单波段类别码 GeoTIFF，EPSG:4326/WGS84，范围与网格与 jiande-dem-30m 完全一致，3025×2593，约 30m）。已由 CLCD 九类重映射到平台十类：1 耕地→10、2 林地→20、3 草地→30、4 灌木→40、5 湿地/水体→60、6 水域→60、7 冰雪→100、8 人造地表→80、9 裸地→90。实际占比：林地 80.06%、耕地 13.57%、人造地表 4.59%、水体 1.78%。载入后按类别自动配色。",
+      "url": "/demo-data/jiande_landcover_2020.tif",
+      "action": "DATA_IMPORT",
+      "source": "仓库内置教学示例（public/demo-data/jiande_landcover_2020.tif）",
+      "fields": [],
+      "dataClass": "scenario",
+      "dataNature": "ai-derived-sample",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "type": "raster",
+      "scenarioGroups": [
+        "jiande"
+      ]
+    },
+    {
+      "id": "jiande-river-main",
+      "name": "新安江—富春江主河道线",
+      "category": "矢量线",
+      "icon": "🌊",
+      "format": "GeoJSON",
+      "sizeKB": 327,
+      "description": "新安江干流及主要支流、溪流线要素（OSM 水系，EPSG:4326/WGS84，251 条线，含 name 名称、type 类型属性）。干流自建德梅城以下按实际河段记为富春江；分水江、兰江等主要支流均已纳入。用于污染物沿河推演、河网连通与沿江要素筛选。",
+      "url": "/demo-data/jiande_river_main.geojson",
+      "action": "DATA_IMPORT",
+      "source": "仓库内置教学示例（public/demo-data/jiande_river_main.geojson）",
+      "fields": [
+        "name",
+        "type"
+      ],
+      "dataClass": "scenario",
+      "dataNature": "ai-derived-sample",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "type": "vector",
+      "scenarioGroups": [
+        "jiande"
+      ]
+    },
+    {
+      "id": "jiande-settlements",
+      "name": "沿江居民点",
+      "category": "矢量点",
+      "icon": "🏘️",
+      "format": "GeoJSON",
+      "sizeKB": 26.7,
+      "description": "干流与分水江沿线 3km 缓冲范围内的村镇居民点（OSM place=town/village/hamlet，EPSG:4326/WGS84，146 个点），含 name 名称、place OSM 点位类型、category 类型中文、dist_river_km 距干流距离（km）属性；people 仅 2 条有值，且为县级总量（建德市 149,700、桐庐县 193,299），不是村庄人口，勿用于村级暴露统计。用于泄漏情景下的人口暴露与告警范围分析。",
+      "url": "/demo-data/jiande_settlements.geojson",
+      "action": "DATA_IMPORT",
+      "source": "仓库内置教学示例（public/demo-data/jiande_settlements.geojson）",
+      "fields": [
+        "name",
+        "people",
+        "category",
+        "place",
+        "dist_river_km"
+      ],
+      "dataClass": "scenario",
+      "dataNature": "ai-derived-sample",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "type": "vector",
+      "scenarioGroups": [
+        "jiande"
+      ]
+    },
+    {
+      "id": "jiande-facilities",
+      "name": "研究区学校与医院",
+      "category": "矢量点",
+      "icon": "🏥",
+      "format": "GeoJSON",
+      "sizeKB": 28.5,
+      "description": "研究区内学校、幼儿园、医院、卫生院点要素（OSM amenity=school/kindergarten/hospital/clinic，EPSG:4326/WGS84，154 个点：学校 98、幼儿园 29、医院 24、卫生院 3），含 name 名称、category 类型、amenity OSM 设施类别、operator 运营方属性；本数据集不含 people 字段。OSM 覆盖在桐庐、富阳沿江一带偏稀疏，用于教学演示而非完整普查。",
+      "url": "/demo-data/jiande_facilities.geojson",
+      "action": "DATA_IMPORT",
+      "source": "仓库内置教学示例（public/demo-data/jiande_facilities.geojson）",
+      "fields": [
+        "name",
+        "category",
+        "amenity",
+        "operator"
+      ],
+      "dataClass": "scenario",
+      "dataNature": "ai-derived-sample",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "type": "vector",
+      "scenarioGroups": [
+        "jiande"
+      ]
+    },
+    {
+      "id": "jiande-study-area",
+      "name": "建德新安江研究区边界",
+      "category": "矢量面",
+      "icon": "🗺️",
+      "format": "GeoJSON",
+      "sizeKB": 0.5,
+      "description": "建德新安江泄漏情景研究区范围面（与 jiande-dem-30m 完全同框，EPSG:4326/WGS84，119.1998°E~120.0401°E、29.3998°N~30.1201°N，面积约 6,496 km²），含名称、面积、省份属性。用于明确演练范围、裁切与统计。",
+      "url": "/demo-data/jiande_study_area.geojson",
+      "action": "DATA_IMPORT",
+      "source": "仓库内置教学示例（public/demo-data/jiande_study_area.geojson）",
+      "fields": [
+        "name",
+        "province",
+        "area_km2",
+        "lon_min",
+        "lon_max",
+        "lat_min",
+        "lat_max",
+        "note"
+      ],
+      "dataClass": "scenario",
+      "dataNature": "ai-derived-sample",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "type": "vector",
+      "scenarioGroups": [
+        "jiande"
+      ]
+    },
+    {
+      "id": "jiande-leak-sites",
+      "name": "情景点位（7 点）",
+      "category": "矢量点",
+      "icon": "📍",
+      "format": "GeoJSON",
+      "sizeKB": 2.8,
+      "description": "建德新安江泄漏情景的 7 个关键点位（EPSG:4326/WGS84），首要素为事故点：事故点、江湾村、江湾小学、梅城三江口、桐庐取水口、分水江汇入口、富阳取水口。字段统一为 name/category/people/note；取水口与部分村镇为教学示例位置，已在 note 中写明依据的影像特征与精度估计。",
+      "url": "/demo-data/jiande_leak_sites.geojson",
+      "action": "DATA_IMPORT",
+      "source": "仓库内置教学示例（public/demo-data/jiande_leak_sites.geojson）",
+      "fields": [
+        "name",
+        "category",
+        "people",
+        "note"
+      ],
+      "dataClass": "scenario",
+      "dataNature": "ai-derived-sample",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "type": "vector",
+      "scenarioGroups": [
+        "jiande"
+      ]
+    },
+    {
+      "id": "leshan-dem-30m",
+      "name": "乐山三江汇流研究区 DEM 30m",
+      "category": "DEM",
+      "icon": "⛰️",
+      "format": "GeoTIFF",
+      "sizeKB": 2571.6,
+      "description": "乐山三江汇流研究区数字高程模型（Copernicus DEM GLO-30，单波段 Int16，EPSG:4326/WGS84，范围 103.4999°E~103.9501°E、29.3499°N~29.8001°N，1621×1621 像元，约 30m，Nodata=-32767，高程 334~1734m，均值 434m）。由 GLO-30 瓦片 N29E103 按研究区外框裁剪，未重采样。注意：GLO-30 为 DSM（含建筑与植被高度）。可用于等高线、坡度坡向、填洼/流向/汇流/河网提取、HAND 与洪水淹没分析。来源：© ESA / Copernicus DEM（GLO-30），许可：Copernicus DEM 免费使用（需署名），获取日期 2026-11-22。",
+      "url": "/demo-data/leshan_dem_30m.tif",
+      "action": "DEM_LOAD",
+      "source": "仓库内置教学示例（public/demo-data/leshan_dem_30m.tif）",
+      "fields": [],
+      "dataClass": "scenario",
+      "dataNature": "internal-test",
+      "disclaimer": "内部测试数据，仅供参考",
+      "type": "raster",
+      "scenarioGroups": [
+        "leshan"
+      ],
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0"
+    },
+    {
+      "id": "leshan-landcover-2020",
+      "name": "乐山研究区 2020 年地表覆盖（ESA WorldCover 30m）",
+      "category": "其他栅格",
+      "icon": "🧩",
+      "format": "GeoTIFF",
+      "sizeKB": 423.8,
+      "description": "研究区 2020 年地表覆盖栅格（ESA WorldCover 2020 v100 10m，CC BY 4.0；按众数重采样到 30m DEM 网格，单波段 uint8 类别码，EPSG:4326，1621×1621，与 DEM 逐像元对齐）。已映射到平台十类：10 耕地 24.88%、20 林地 56.57%、30 草地 0.22%、40 灌木 0.00%、50 湿地 0.00%、60 水体 3.34%、80 人造地表 6.96%、90 裸地 8.03%。说明：ESA 将部分在建工地/裸岩归为裸地，裸地占比偏高，用于风险区划前建议目视抽查。获取日期 2026-11-22。",
+      "url": "/demo-data/leshan_landcover_2020.tif",
+      "action": "DATA_IMPORT",
+      "source": "仓库内置教学示例（public/demo-data/leshan_landcover_2020.tif）",
+      "fields": [],
+      "dataClass": "scenario",
+      "dataNature": "internal-test",
+      "disclaimer": "内部测试数据，仅供参考",
+      "type": "raster",
+      "scenarioGroups": [
+        "leshan"
+      ],
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0"
+    },
+    {
+      "id": "leshan-admin",
+      "name": "乐山研究区行政区划",
+      "category": "矢量面",
+      "icon": "🏛️",
+      "format": "GeoJSON",
+      "sizeKB": 25,
+      "description": "研究区涉及行政边界面（OSM 行政边界，ODbL 1.0，EPSG:4326/WGS84，共 10 个面：地级市 2（乐山市、眉山市）、区县 8）。含 name、name_en、level、admin_level、osm_id、source 属性。已按研究区 bbox 裁切，用于按行政区统计与地图定位。",
+      "url": "/demo-data/leshan_admin.geojson",
+      "action": "DATA_IMPORT",
+      "source": "仓库内置教学示例（public/demo-data/leshan_admin.geojson）",
+      "fields": [
+        "name",
+        "name_en",
+        "level",
+        "admin_level",
+        "osm_id",
+        "source"
+      ],
+      "dataClass": "scenario",
+      "dataNature": "internal-test",
+      "disclaimer": "内部测试数据，仅供参考",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+      "type": "vector",
+      "scenarioGroups": [
+        "leshan"
+      ]
+    },
+    {
+      "id": "leshan-river-main",
+      "name": "乐山主河道线",
+      "category": "矢量线",
+      "icon": "🌊",
+      "format": "GeoJSON",
+      "sizeKB": 64.5,
+      "description": "研究区主要河道线要素（OSM waterway=river/canal 及具名溪流，ODbL 1.0，EPSG:4326/WGS84，135 条）。含 name、waterway、osm_id；岷江、大渡河、青衣江、峨眉河、茫溪河等干支流已纳入。用于沿河分析、HAND 参考与出图。",
+      "url": "/demo-data/leshan_river_main.geojson",
+      "action": "DATA_IMPORT",
+      "source": "仓库内置教学示例（public/demo-data/leshan_river_main.geojson）",
+      "fields": [
+        "name",
+        "waterway",
+        "osm_id"
+      ],
+      "dataClass": "scenario",
+      "dataNature": "internal-test",
+      "disclaimer": "内部测试数据，仅供参考",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+      "type": "vector",
+      "scenarioGroups": [
+        "leshan"
+      ]
+    },
+    {
+      "id": "leshan-roads",
+      "name": "乐山道路",
+      "category": "矢量线",
+      "icon": "🛣️",
+      "format": "GeoJSON",
+      "sizeKB": 345.4,
+      "description": "研究区主要道路（OSM highway=motorway/trunk/primary/secondary，ODbL 1.0，EPSG:4326/WGS84，1653 条）。含 name、highway、osm_id；用于淹没影响道路识别与出图参考，不含三级及以下道路。",
+      "url": "/demo-data/leshan_roads.geojson",
+      "action": "DATA_IMPORT",
+      "source": "仓库内置教学示例（public/demo-data/leshan_roads.geojson）",
+      "fields": [
+        "name",
+        "highway",
+        "osm_id"
+      ],
+      "dataClass": "scenario",
+      "dataNature": "internal-test",
+      "disclaimer": "内部测试数据，仅供参考",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+      "type": "vector",
+      "scenarioGroups": [
+        "leshan"
+      ]
+    },
+    {
+      "id": "leshan-settlements",
+      "name": "乐山居民点",
+      "category": "矢量点",
+      "icon": "🏘️",
+      "format": "GeoJSON",
+      "sizeKB": 70.4,
+      "description": "研究区居民点（OSM place=city/town/village/hamlet，ODbL 1.0，EPSG:4326/WGS84，369 个去重点）。含 name、place、category（居民点）、source。用于淹没范围内居民点暴露统计；OSM 在城区外围覆盖偏稀疏，教学用途。",
+      "url": "/demo-data/leshan_settlements.geojson",
+      "action": "DATA_IMPORT",
+      "source": "仓库内置教学示例（public/demo-data/leshan_settlements.geojson）",
+      "fields": [
+        "name",
+        "place",
+        "category",
+        "source"
+      ],
+      "dataClass": "scenario",
+      "dataNature": "internal-test",
+      "disclaimer": "内部测试数据，仅供参考",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+      "type": "vector",
+      "scenarioGroups": [
+        "leshan"
+      ]
+    },
+    {
+      "id": "leshan-residential",
+      "name": "乐山建成区",
+      "category": "矢量面",
+      "icon": "🏙️",
+      "format": "GeoJSON",
+      "sizeKB": 89.5,
+      "description": "研究区建成区/居民地面（OSM landuse=residential，ODbL 1.0，EPSG:4326/WGS84，177 个面）。含 name、category、source；作为承灾体（建成区）面，用于淹没面积与风险分区统计。",
+      "url": "/demo-data/leshan_residential.geojson",
+      "action": "DATA_IMPORT",
+      "source": "仓库内置教学示例（public/demo-data/leshan_residential.geojson）",
+      "fields": [
+        "name",
+        "category",
+        "source"
+      ],
+      "dataClass": "scenario",
+      "dataNature": "internal-test",
+      "disclaimer": "内部测试数据，仅供参考",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+      "type": "vector",
+      "scenarioGroups": [
+        "leshan"
+      ]
+    },
+    {
+      "id": "leshan-study-area",
+      "name": "乐山三江汇流研究区边界",
+      "category": "矢量面",
+      "icon": "🗺️",
+      "format": "GeoJSON",
+      "sizeKB": 0.5,
+      "description": "乐山三江汇流洪水研究区范围面（与 DEM 完全同框，EPSG:4326/WGS84，103.4999°E~103.9501°E、29.3499°N~29.8001°N，面积约 2,177.6 km²）。含 name、area_km2、source、note 属性；用于明确演练范围、裁切与统计。",
+      "url": "/demo-data/leshan_study_area.geojson",
+      "action": "DATA_IMPORT",
+      "source": "仓库内置教学示例（public/demo-data/leshan_study_area.geojson）",
+      "fields": [
+        "name",
+        "area_km2",
+        "source",
+        "note"
+      ],
+      "dataClass": "scenario",
+      "dataNature": "internal-test",
+      "disclaimer": "内部测试数据，仅供参考",
+      "type": "vector",
+      "scenarioGroups": [
+        "leshan"
+      ],
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0"
+    },
+    {
+      "id": "leshan-flood-ref-points",
+      "name": "乐山洪水参考点（7 点）",
+      "category": "矢量点",
+      "icon": "📍",
+      "format": "GeoJSON",
+      "sizeKB": 2.6,
+      "description": "乐山洪水情景的 7 个参考点（EPSG:4326/WGS84）：乐山大佛、乐山港（码头）、安谷镇、冠英镇、苏稽镇、五通桥区城区、夹江县城。字段 name/category/source/note/uncertainty，note 写明选取依据与水平精度估计，uncertainty 给出不确定程度。用于核对模拟淹没范围是否触及已知低洼地标；点位取自 OSM 节点，并非实测洪水痕迹。",
+      "url": "/demo-data/leshan_flood_ref_points.geojson",
+      "action": "DATA_IMPORT",
+      "source": "仓库内置教学示例（public/demo-data/leshan_flood_ref_points.geojson）",
+      "fields": [
+        "name",
+        "category",
+        "source",
+        "note",
+        "uncertainty"
+      ],
+      "dataClass": "scenario",
+      "dataNature": "internal-test",
+      "disclaimer": "内部测试数据，仅供参考",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+      "type": "vector",
+      "scenarioGroups": [
+        "leshan"
+      ]
+    },
+    {
+      "id": "wjc-osm-study-area",
+      "name": "上海五角场—大学路选址研究区",
+      "category": "矢量面",
+      "icon": "🗺️",
+      "format": "GeoJSON",
+      "sizeKB": 0.7,
+      "description": "沿政立路—国权路—黄兴路/国定路一带整理的研究区边界（约 4.8 km²，基于 OpenStreetMap 道路与片区边界整理），用于裁剪候选地块与限定分析范围。",
+      "url": "/demo-data/wujiaochang_study_area.geojson",
+      "action": "DATA_IMPORT",
+      "source": "OpenStreetMap 公开地理数据整理（© OpenStreetMap contributors，ODbL）",
+      "fields": [
+        "name",
+        "area_note",
+        "source"
+      ],
+      "dataClass": "scenario",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "scenarioGroups": [
+        "coffee"
+      ],
+      "sourceMeta": {
+        "org": "OpenStreetMap（© OpenStreetMap contributors）",
+        "dataset": "上海五角场—大学路咖啡店选址教学情景数据（OpenStreetMap 整理）",
+        "license": "ODbL 1.0（Open Database License）；教学整理版本仅用于教学测试与检索参考",
+        "notes": "由 OSM 道路、地铁站、建筑/用地轮廓、公园水系等要素整理；租金、户数等属性为教学估算值；部分商场内品牌门店为建筑轮廓内示意点位"
+      },
+      "dataNature": "ai-derived-sample",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+      "type": "vector"
+    },
+    {
+      "id": "wjc-osm-parcels",
+      "name": "候选地块（30 块）",
+      "category": "矢量面",
+      "icon": "🧩",
+      "format": "GeoJSON",
+      "sizeKB": 29.9,
+      "description": "五角场—大学路片区 30 个候选地块（依据 OpenStreetMap 真实用地/建筑轮廓裁剪整理，互不重叠），字段包含 parcel_id、name、land_use（商业/办公/居住/教育/绿地/水域）、buildable、rent_yuan_m2_day（教学估算日租金）、area_ha、source。",
+      "url": "/demo-data/wujiaochang_parcels.geojson",
+      "action": "DATA_IMPORT",
+      "source": "OpenStreetMap 公开地理数据整理（© OpenStreetMap contributors，ODbL）",
+      "fields": [
+        "parcel_id",
+        "name",
+        "land_use",
+        "buildable",
+        "rent_yuan_m2_day",
+        "area_ha",
+        "source"
+      ],
+      "dataClass": "scenario",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "scenarioGroups": [
+        "coffee"
+      ],
+      "sourceMeta": {
+        "org": "OpenStreetMap（© OpenStreetMap contributors）",
+        "dataset": "上海五角场—大学路咖啡店选址教学情景数据（OpenStreetMap 整理）",
+        "license": "ODbL 1.0（Open Database License）；教学整理版本仅用于教学测试与检索参考",
+        "notes": "由 OSM 道路、地铁站、建筑/用地轮廓、公园水系等要素整理；租金、户数等属性为教学估算值；部分商场内品牌门店为建筑轮廓内示意点位"
+      },
+      "dataNature": "ai-derived-sample",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+      "type": "vector"
+    },
+    {
+      "id": "wjc-osm-roads",
+      "name": "主干道与次干道（OSM 路网）",
+      "category": "矢量线",
+      "icon": "🛣️",
+      "format": "GeoJSON",
+      "sizeKB": 22.9,
+      "description": "五角场—大学路片区 15 条真实道路（中环路、淞沪路、邯郸路、四平路、黄兴路、翔殷路、政立路、国和路、国定路、国权路、国顺路、国定东路、大学路、智星路、政通路），依据 OpenStreetMap 路网几何整理，用于 150 m 道路可达性评分。",
+      "url": "/demo-data/wujiaochang_roads.geojson",
+      "action": "DATA_IMPORT",
+      "source": "OpenStreetMap 公开地理数据整理（© OpenStreetMap contributors，ODbL）",
+      "fields": [
+        "road_id",
+        "name",
+        "road_class",
+        "segment_count",
+        "source"
+      ],
+      "dataClass": "scenario",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "scenarioGroups": [
+        "coffee"
+      ],
+      "sourceMeta": {
+        "org": "OpenStreetMap（© OpenStreetMap contributors）",
+        "dataset": "上海五角场—大学路咖啡店选址教学情景数据（OpenStreetMap 整理）",
+        "license": "ODbL 1.0（Open Database License）；教学整理版本仅用于教学测试与检索参考",
+        "notes": "由 OSM 道路、地铁站、建筑/用地轮廓、公园水系等要素整理；租金、户数等属性为教学估算值；部分商场内品牌门店为建筑轮廓内示意点位"
+      },
+      "dataNature": "ai-derived-sample",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+      "type": "vector"
+    },
+    {
+      "id": "wjc-osm-metro",
+      "name": "地铁站点",
+      "category": "矢量点",
+      "icon": "🚇",
+      "format": "GeoJSON",
+      "sizeKB": 1.7,
+      "description": "五角场—大学路片区 4 个真实地铁站（五角场站 10 号线、江湾体育场站 10 号线、国权路站 10/18 号线、复旦大学站 18 号线），坐标取自 OpenStreetMap，用于地铁站 600 m 缓冲可达性评分。",
+      "url": "/demo-data/wujiaochang_metro.geojson",
+      "action": "DATA_IMPORT",
+      "source": "OpenStreetMap 公开地理数据整理（© OpenStreetMap contributors，ODbL）",
+      "fields": [
+        "station_id",
+        "name",
+        "line",
+        "exit_count",
+        "source"
+      ],
+      "dataClass": "scenario",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "scenarioGroups": [
+        "coffee"
+      ],
+      "sourceMeta": {
+        "org": "OpenStreetMap（© OpenStreetMap contributors）",
+        "dataset": "上海五角场—大学路咖啡店选址教学情景数据（OpenStreetMap 整理）",
+        "license": "ODbL 1.0（Open Database License）；教学整理版本仅用于教学测试与检索参考",
+        "notes": "由 OSM 道路、地铁站、建筑/用地轮廓、公园水系等要素整理；租金、户数等属性为教学估算值；部分商场内品牌门店为建筑轮廓内示意点位"
+      },
+      "dataNature": "ai-derived-sample",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+      "type": "vector"
+    },
+    {
+      "id": "wjc-osm-competitors",
+      "name": "现有咖啡/奶茶店",
+      "category": "矢量点",
+      "icon": "☕",
+      "format": "GeoJSON",
+      "sizeKB": 6,
+      "description": "五角场—大学路片区 12 家现有咖啡/奶茶门店（8 家取自 OpenStreetMap 实采 POI，4 家为万达广场/合生汇内公开品牌门店的建筑轮廓内示意点位），用于 200 m 避让限制条件。",
+      "url": "/demo-data/wujiaochang_competitors.geojson",
+      "action": "DATA_IMPORT",
+      "source": "OpenStreetMap 公开地理数据整理（© OpenStreetMap contributors，ODbL）",
+      "fields": [
+        "shop_id",
+        "name",
+        "category",
+        "status",
+        "source"
+      ],
+      "dataClass": "scenario",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "scenarioGroups": [
+        "coffee"
+      ],
+      "sourceMeta": {
+        "org": "OpenStreetMap（© OpenStreetMap contributors）",
+        "dataset": "上海五角场—大学路咖啡店选址教学情景数据（OpenStreetMap 整理）",
+        "license": "ODbL 1.0（Open Database License）；教学整理版本仅用于教学测试与检索参考",
+        "notes": "由 OSM 道路、地铁站、建筑/用地轮廓、公园水系等要素整理；租金、户数等属性为教学估算值；部分商场内品牌门店为建筑轮廓内示意点位"
+      },
+      "dataNature": "ai-derived-sample",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+      "type": "vector"
+    },
+    {
+      "id": "wjc-osm-demand",
+      "name": "需求点：高校/商圈/写字楼",
+      "category": "矢量点",
+      "icon": "🎓",
+      "format": "GeoJSON",
+      "sizeKB": 3.8,
+      "description": "五角场—大学路片区 9 个真实高校、商圈、写字楼与文体设施需求点（复旦大学、同济大学四平路校区、上海财经大学、上海开放大学、万达广场、合生汇、百联又一城、创智天地、江湾体育场），用于 400 m 需求覆盖评分。",
+      "url": "/demo-data/wujiaochang_demand.geojson",
+      "action": "DATA_IMPORT",
+      "source": "OpenStreetMap 公开地理数据整理（© OpenStreetMap contributors，ODbL）",
+      "fields": [
+        "name",
+        "demand_type",
+        "weight",
+        "source"
+      ],
+      "dataClass": "scenario",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "scenarioGroups": [
+        "coffee"
+      ],
+      "sourceMeta": {
+        "org": "OpenStreetMap（© OpenStreetMap contributors）",
+        "dataset": "上海五角场—大学路咖啡店选址教学情景数据（OpenStreetMap 整理）",
+        "license": "ODbL 1.0（Open Database License）；教学整理版本仅用于教学测试与检索参考",
+        "notes": "由 OSM 道路、地铁站、建筑/用地轮廓、公园水系等要素整理；租金、户数等属性为教学估算值；部分商场内品牌门店为建筑轮廓内示意点位"
+      },
+      "dataNature": "ai-derived-sample",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+      "type": "vector"
+    },
+    {
+      "id": "wjc-osm-residential",
+      "name": "居住区/社区",
+      "category": "矢量面",
+      "icon": "🏘️",
+      "format": "GeoJSON",
+      "sizeKB": 7.4,
+      "description": "五角场—大学路片区 8 个真实居住区（依据 OpenStreetMap landuse=residential 轮廓整理，含政立路580弄小区、创智坊3北区、国顺小区、四平路2100弄、北茶园小区、东方家园、林绿家园、皇朝新城），households 为教学估算户数，用于 400 m 缓冲社区覆盖评分。",
+      "url": "/demo-data/wujiaochang_residential.geojson",
+      "action": "DATA_IMPORT",
+      "source": "OpenStreetMap 公开地理数据整理（© OpenStreetMap contributors，ODbL）",
+      "fields": [
+        "name",
+        "res_type",
+        "households",
+        "area_ha",
+        "source"
+      ],
+      "dataClass": "scenario",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "scenarioGroups": [
+        "coffee"
+      ],
+      "sourceMeta": {
+        "org": "OpenStreetMap（© OpenStreetMap contributors）",
+        "dataset": "上海五角场—大学路咖啡店选址教学情景数据（OpenStreetMap 整理）",
+        "license": "ODbL 1.0（Open Database License）；教学整理版本仅用于教学测试与检索参考",
+        "notes": "由 OSM 道路、地铁站、建筑/用地轮廓、公园水系等要素整理；租金、户数等属性为教学估算值；部分商场内品牌门店为建筑轮廓内示意点位"
+      },
+      "dataNature": "ai-derived-sample",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+      "type": "vector"
+    },
+    {
+      "id": "wjc-osm-restricted",
+      "name": "水域与绿地限制区",
+      "category": "矢量面",
+      "icon": "🌳",
+      "format": "GeoJSON",
+      "sizeKB": 6.4,
+      "description": "五角场—大学路片区 4 块真实水域与生态绿地限制区（虬江河道蓝线 15 m 缓冲、江湾体育场水域、叶家花园、创智农园），依据 OpenStreetMap 水系与公园轮廓整理，用于 0 m 直接擦除（禁止建设区）。",
+      "url": "/demo-data/wujiaochang_restricted.geojson",
+      "action": "DATA_IMPORT",
+      "source": "OpenStreetMap 公开地理数据整理（© OpenStreetMap contributors，ODbL）",
+      "fields": [
+        "name",
+        "restrict_type",
+        "buffer_note",
+        "source"
+      ],
+      "dataClass": "scenario",
+      "disclaimer": "AI 处理生成的示例数据，仅供参考，不保证真实性与科学性",
+      "scenarioGroups": [
+        "coffee"
+      ],
+      "sourceMeta": {
+        "org": "OpenStreetMap（© OpenStreetMap contributors）",
+        "dataset": "上海五角场—大学路咖啡店选址教学情景数据（OpenStreetMap 整理）",
+        "license": "ODbL 1.0（Open Database License）；教学整理版本仅用于教学测试与检索参考",
+        "notes": "由 OSM 道路、地铁站、建筑/用地轮廓、公园水系等要素整理；租金、户数等属性为教学估算值；部分商场内品牌门店为建筑轮廓内示意点位"
+      },
+      "dataNature": "ai-derived-sample",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+      "type": "vector"
+    }
+  ]
 }
